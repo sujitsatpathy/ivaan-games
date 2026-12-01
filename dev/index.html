@@ -272,6 +272,13 @@
         .tile.reasoning .tile-eyebrow { color: #15803d; }
         .tile.reasoning .tile-subtitle { color: #6e6e73; }
 
+        .tile.science {
+            background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%);
+            color: #1d1d1f;
+        }
+        .tile.science .tile-eyebrow { color: #6d28d9; }
+        .tile.science .tile-subtitle { color: #6e6e73; }
+
         /* ───── Card Grid ───── */
         .card-grid {
             display: grid;
@@ -365,6 +372,9 @@
 
         .card.pattern .card-icon { background: #ede9fe; }
         .card.pattern .card-badge { color: #5b21b6; background: #ede9fe; }
+
+        .card.science .card-icon { background: #f5f3ff; }
+        .card.science .card-badge { color: #6d28d9; background: #f5f3ff; }
 
         /* ───── CTA link beneath cards ───── */
         .tile-cta {
@@ -566,6 +576,24 @@
         </div>
     </section>
 
+    <!-- ─── Science ─── -->
+    <section class="tile science">
+        <div class="tile-inner">
+            <p class="tile-eyebrow reveal">Science</p>
+            <h2 class="reveal reveal-delay-1">Explore the elements.</h2>
+            <p class="tile-subtitle reveal reveal-delay-2">Test your knowledge of the periodic table — symbols, atomic numbers, and element names.</p>
+
+            <div class="card-grid">
+                <a href="landing/periodic-table.html" class="card science reveal" id="card-periodic">
+                    <div class="card-icon">⚗️</div>
+                    <div class="card-title">Periodic Table</div>
+                    <div class="card-desc">Elements, symbols &amp; numbers</div>
+                    <div class="card-badge" id="best-periodic"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- ─── Footer ─── -->
     <footer class="site-footer">
         <p>Ivaan's Learning Centre &middot; Built with ❤️ &middot; <a href="index.html">Refresh</a></p>
@@ -629,6 +657,7 @@
             { id: 'best-verbal',         key: 'ivaan_best_verbal' },
             { id: 'best-nonverbal',      key: 'ivaan_best_nonverbal' },
             { id: 'best-flags',          key: 'ivaan_best_flags' },
+            { id: 'best-periodic',       key: 'ivaan_best_periodic' },
         ];
 
         GAME_KEYS.forEach(({ id, key }) => {
