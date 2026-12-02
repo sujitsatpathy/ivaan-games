@@ -1,0 +1,72 @@
+/* Shared look for Daily Quest, Word of the Day and Alphabet Ninja */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+    color: #222;
+}
+.wrap { max-width: 620px; margin: 0 auto; }
+.panel {
+    background: white; border-radius: 28px;
+    padding: 28px 24px; margin-bottom: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+.page-title { text-align: center; color: white; font-size: 34px; text-shadow: 2px 2px 8px rgba(0,0,0,0.25); margin-bottom: 4px; }
+.page-sub { text-align: center; color: rgba(255,255,255,0.9); font-size: 17px; margin-bottom: 20px; }
+.back-link { display: block; text-align: center; margin-top: 14px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 15px; }
+.back-link:hover { color: white; }
+.big-btn {
+    display: block; width: 100%; border: none; cursor: pointer;
+    padding: 18px 24px; border-radius: 18px; font-size: 21px; font-weight: bold;
+    color: white; background: linear-gradient(135deg, #f7971e, #ffd200);
+    box-shadow: 0 6px 18px rgba(247,151,30,0.35); transition: transform 0.15s, opacity 0.2s;
+    font-family: inherit; text-decoration: none; text-align: center;
+}
+.big-btn:hover { transform: translateY(-2px); }
+.big-btn.secondary { background: #f1f5f9; color: #334155; box-shadow: none; font-size: 17px; padding: 14px; }
+.big-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+.hidden { display: none !important; }
+
+/* ── quiz ── */
+.lc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.lc-score { font-size: 20px; font-weight: bold; }
+.lc-count { font-size: 15px; color: #999; font-weight: bold; }
+.lc-progress { width: 100%; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin-bottom: 14px; }
+.lc-fill { height: 100%; width: 0; background: linear-gradient(90deg, #43e97b, #38f9d7); transition: width 0.4s; }
+.lc-badge { display: inline-block; background: #eef2ff; color: #4338ca; font-size: 13px; font-weight: bold; padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; }
+.lc-badge.rematch { background: #fff7ed; color: #c2410c; }
+.lc-visual { text-align: center; }
+.lc-clock { width: 190px; height: 190px; margin: 4px auto 10px; display: block; }
+.lc-qrow { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 22px; }
+.lc-question { flex: 1; font-size: 22px; font-weight: bold; line-height: 1.5; white-space: pre-line; text-align: center; min-height: 60px; }
+.lc-speak { border: none; background: #f1f5f9; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; flex-shrink: 0; }
+.lc-speak:hover { background: #e2e8f0; }
+.lc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.lc-options.single { grid-template-columns: 1fr; }
+.lc-opt {
+    padding: 16px 12px; font-size: 20px; font-weight: bold; font-family: inherit;
+    border: 3px solid #e2e8f0; border-radius: 16px; background: #f8fafc; color: #333;
+    cursor: pointer; transition: all 0.15s; line-height: 1.3;
+}
+.lc-options.single .lc-opt { font-size: 17px; text-align: left; padding: 14px 16px; }
+.lc-opt:hover:not(:disabled) { border-color: #818cf8; background: #eef2ff; transform: scale(1.02); }
+.lc-opt:disabled { cursor: default; }
+.lc-opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+.lc-opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+.lc-feedback { text-align: center; font-size: 22px; font-weight: bold; min-height: 32px; }
+.lc-feedback.good { color: #15803d; }
+.lc-feedback.bad { color: #b91c1c; font-size: 19px; }
+.lc-explain { display: none; background: #fffbeb; border: 2px dashed #fbbf24; border-radius: 14px; padding: 12px 14px; margin: 10px 0; font-size: 17px; line-height: 1.5; color: #5b4300; }
+.lc-next { display: none; margin: 10px auto 0; border: none; border-radius: 14px; padding: 14px 34px; font-size: 19px; font-weight: bold; color: white; background: #6366f1; cursor: pointer; font-family: inherit; }
+
+/* ── end screen ── */
+.end { text-align: center; }
+.end .big-emoji { font-size: 84px; margin: 6px 0; }
+.end h2 { font-size: 30px; margin-bottom: 8px; }
+.end .stars-row { font-size: 34px; letter-spacing: 5px; margin: 8px 0 14px; }
+.end p { font-size: 19px; color: #555; margin-bottom: 8px; }
+.end .new-best { color: #15803d; font-weight: bold; }
+.end .big-btn { margin-top: 14px; }
+.celebrate { animation: pop 0.6s ease; }
+@keyframes pop { 0% { transform: scale(0.4); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
