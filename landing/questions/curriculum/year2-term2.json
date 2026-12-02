@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "title": "Term 2 Year 2 Curriculum Expansion Pack",
+    "term": 2,
+    "total_term2_questions": 25,
+    "note": "Because the previous container session reset between turns, this JSON contains all 24 newly added Term 2 questions ready to merge into your main quiz JSON."
+  },
+  "term2_questions_by_category": {
+    "science": [
+      {
+        "id": "sci_t2_01",
+        "term": 2,
+        "topic": "Term 2: Uses of Everyday Materials & Suitability",
+        "question": "Which material is best for making a clear window pane that lets sunlight through while keeping rain out?",
+        "options": [
+          "Glass",
+          "Cardboard",
+          "Wool fabric",
+          "Raw clay"
+        ],
+        "answer": "Glass",
+        "hint": "Look for a material that is transparent (see-through) and waterproof.",
+        "explanation": "Glass is transparent so light passes through and waterproof to keep weather out."
+      },
+      {
+        "id": "sci_t2_02",
+        "term": 2,
+        "topic": "Term 2: Material Properties & Uses",
+        "question": "Why is metal often used to make a cooking saucepan?",
+        "options": [
+          "Metal is strong and conducts heat well from the hob or cooker",
+          "Metal dissolves in water when heated",
+          "Metal is soft and floppy like string",
+          "Metal is see-through like a window"
+        ],
+        "answer": "Metal is strong and conducts heat well from the hob or cooker",
+        "hint": "Pans need to stay sturdy and pass heat to the food inside.",
+        "explanation": "Metals are strong and conduct heat effectively, making them suitable for cooking pots and pans."
+      },
+      {
+        "id": "sci_t2_03",
+        "term": 2,
+        "topic": "Term 2: Changing Shapes of Solid Objects",
+        "question": "Which of these objects can be stretched easily and then snap back toward its shape?",
+        "options": [
+          "An elastic band",
+          "A brick",
+          "A glass cup",
+          "A ceramic plate"
+        ],
+        "answer": "An elastic band",
+        "hint": "Think about which solid material stretches without breaking.",
+        "explanation": "An elastic band is flexible and stretchy, unlike rigid materials such as brick or glass."
+      },
+      {
+        "id": "sci_t2_04",
+        "term": 2,
+        "topic": "Term 2: Comparing Suitability of Materials",
+        "question": "Why is wood a good choice for a sturdy table or chair, rather than tissue paper?",
+        "options": [
+          "Wood is hard and strong enough to hold weight without ripping",
+          "Wood floats away in a gentle breeze",
+          "Wood melts in warm tea",
+          "Wood is invisible"
+        ],
+        "answer": "Wood is hard and strong enough to hold weight without ripping",
+        "hint": "Compare how strong and rigid wood is compared to thin paper.",
+        "explanation": "Wood is hard, strong, and durable, making it suitable for furniture."
+      }
+    ],
+    "history": [
+      {
+        "id": "his_t2_01",
+        "term": 2,
+        "topic": "Term 2: Great Fire of London (1666) — Fighting the Fire",
+        "question": "How did people in 1666 try to stop the Great Fire of London from spreading further?",
+        "options": [
+          "Using leather buckets of water, fire hooks, and pulling down houses to make gaps",
+          "Calling 999 for modern fire engines with sirens",
+          "Spraying water from aeroplanes",
+          "Waiting for a hurricane"
+        ],
+        "answer": "Using leather buckets of water, fire hooks, and pulling down houses to make gaps",
+        "hint": "There were no modern fire brigades in 1666—people worked together with buckets and hooks.",
+        "explanation": "In 1666, people passed leather buckets of water and pulled down houses in the fire's path to create gaps."
+      },
+      {
+        "id": "his_t2_02",
+        "term": 2,
+        "topic": "Term 2: Great Fire of London — How London Changed",
+        "question": "What changed about how houses were built in London after the Great Fire of 1666?",
+        "options": [
+          "Houses were rebuilt more often with brick and stone and wider streets",
+          "Houses were made out of straw and paper",
+          "Streets were made even narrower with overhanging wooden roofs",
+          "Nobody was allowed to build houses again"
+        ],
+        "answer": "Houses were rebuilt more often with brick and stone and wider streets",
+        "hint": "Brick and stone do not catch fire as easily as dry wood.",
+        "explanation": "After 1666, safer building rules encouraged brick and stone buildings and wider streets to reduce fire risk."
+      },
+      {
+        "id": "his_t2_03",
+        "term": 2,
+        "topic": "Term 2: Significant Events & Remembrance",
+        "question": "In autumn/winter term events, why do people in the UK wear red poppies around Remembrance Day in November?",
+        "options": [
+          "To remember soldiers and people who served and died in wars",
+          "To celebrate the start of the football season",
+          "Because poppies only grow in November",
+          "To mark the Queen's birthday"
+        ],
+        "answer": "To remember soldiers and people who served and died in wars",
+        "hint": "Poppies grew on battlefields and became a symbol of remembrance.",
+        "explanation": "The red poppy is a symbol of remembrance for armed forces personnel and others affected by war."
+      }
+    ],
+    "geography": [
+      {
+        "id": "geo_t2_01",
+        "term": 2,
+        "topic": "Term 2: UK Countries, Capitals & Surrounding Seas",
+        "question": "Which body of water lies between Great Britain and Ireland?",
+        "options": [
+          "The Irish Sea",
+          "The Red Sea",
+          "The Black Sea",
+          "The Dead Sea"
+        ],
+        "answer": "The Irish Sea",
+        "hint": "It sits between the island of Great Britain and the island of Ireland.",
+        "explanation": "The Irish Sea separates Great Britain and Ireland."
+      },
+      {
+        "id": "geo_t2_02",
+        "term": 2,
+        "topic": "Term 2: Hot and Cold Places (North & South Poles)",
+        "question": "How is a place near the North Pole or South Pole different from a place near the Equator?",
+        "options": [
+          "The poles are much colder and often covered in ice and snow",
+          "The poles are tropical rainforests all year round",
+          "The poles have no oceans or ice",
+          "The poles are closer to the Sun's direct rays"
+        ],
+        "answer": "The poles are much colder and often covered in ice and snow",
+        "hint": "Think about freezing temperatures at the top and bottom of the globe.",
+        "explanation": "The North and South Poles receive less direct sunlight than the Equator, making them icy and cold."
+      },
+      {
+        "id": "geo_t2_03",
+        "term": 2,
+        "topic": "Term 2: Local Area & Weather/Seasons",
+        "question": "In the UK, what weather changes do we often notice as autumn moves toward winter?",
+        "options": [
+          "Shorter daylight hours, cooler temperatures, and more wind or rain",
+          "Longer nights in summer and palm trees everywhere",
+          "Temperatures rising to 50°C every day",
+          "No clouds in the sky all winter"
+        ],
+        "answer": "Shorter daylight hours, cooler temperatures, and more wind or rain",
+        "hint": "Think about getting dark earlier in the afternoon and needing a warm coat.",
+        "explanation": "Moving from autumn into winter brings shorter days, cooler weather, and often rain, wind, or frost."
+      }
+    ],
+    "maths": [
+      {
+        "id": "mat_t2_01",
+        "term": 2,
+        "topic": "Term 2: Addition & Subtraction (Crossing 10 / 2-Digit)",
+        "question": "What is 28 + 15?",
+        "options": [
+          "43",
+          "33",
+          "42",
+          "313"
+        ],
+        "answer": "43",
+        "hint": "28 + 10 = 38, and then add 5 more: 38 + 5 = 43.",
+        "explanation": "Adding 10 gives 38, and adding 5 more gives 43."
+      },
+      {
+        "id": "mat_t2_02",
+        "term": 2,
+        "topic": "Term 2: Addition & Subtraction (2-Digit Subtracting)",
+        "question": "What is 46 - 19?",
+        "options": [
+          "27",
+          "37",
+          "23",
+          "33"
+        ],
+        "answer": "27",
+        "hint": "Take away 20 to get 26, then add 1 back because you took away 1 too many!",
+        "explanation": "46 - 20 = 26, and 26 + 1 = 27."
+      },
+      {
+        "id": "mat_t2_03",
+        "term": 2,
+        "topic": "Term 2: Money — Pounds and Pence",
+        "question": "You buy a sticker book for 65p and pay with a £1 coin (100p). How much change should you get?",
+        "options": [
+          "35p",
+          "45p",
+          "25p",
+          "75p"
+        ],
+        "answer": "35p",
+        "hint": "Count on from 65p to 100p: 65p + 5p = 70p, plus 30p = £1.",
+        "explanation": "100p - 65p = 35p change."
+      },
+      {
+        "id": "mat_t2_04",
+        "term": 2,
+        "topic": "Term 2: 2D and 3D Shapes — Lines of Symmetry",
+        "question": "Which of these shapes has a vertical line of symmetry (the left and right halves match)?",
+        "options": [
+          "A regular square or heart shape",
+          "A scalene (uneven) triangle",
+          "A lightning bolt",
+          "A random squiggle"
+        ],
+        "answer": "A regular square or heart shape",
+        "hint": "Imagine folding the shape straight down the middle so both sides line up.",
+        "explanation": "A square and a symmetrical heart have matching halves along a line of symmetry."
+      }
+    ],
+    "english": [
+      {
+        "id": "eng_t2_01",
+        "term": 2,
+        "topic": "Term 2: Expanded Noun Phrases",
+        "question": "Which phrase is an EXPANDED NOUN PHRASE (using two adjectives before a noun)?",
+        "options": [
+          "The tall, smoky tower",
+          "Ran quickly away",
+          "Because it rained",
+          "Who is there?"
+        ],
+        "answer": "The tall, smoky tower",
+        "hint": "Look for two describing words (adjectives) giving more detail about a noun ('tower').",
+        "explanation": "'The tall, smoky tower' uses adjectives ('tall', 'smoky') to describe the noun 'tower'."
+      },
+      {
+        "id": "eng_t2_02",
+        "term": 2,
+        "topic": "Term 2: Commas in a List",
+        "question": "Which sentence uses commas correctly in a list?",
+        "options": [
+          "In my bag I packed a ruler, a pencil, an eraser, and a book.",
+          "In my bag, I packed a ruler a pencil an eraser and a book.",
+          "In my bag I packed, a ruler, a pencil, an eraser, and, a book.",
+          "In my bag I packed a ruler; a pencil; an eraser."
+        ],
+        "answer": "In my bag I packed a ruler, a pencil, an eraser, and a book.",
+        "hint": "Commas separate items in a list so they don't all run together.",
+        "explanation": "Commas separate each item in the list clearly."
+      },
+      {
+        "id": "eng_t2_03",
+        "term": 2,
+        "topic": "Term 2: Suffixes (-ment, -ness, -less)",
+        "question": "What does the suffix '-less' do to a word like 'hopeless' or 'careless'?",
+        "options": [
+          "It means 'without' (for example, careless means without care)",
+          "It means 'full of'",
+          "It means 'happened yesterday'",
+          "It makes the word plural (more than one)"
+        ],
+        "answer": "It means 'without' (for example, careless means without care)",
+        "hint": "Think of 'fearless' (without fear) or 'endless' (without end).",
+        "explanation": "The suffix '-less' means 'without'."
+      },
+      {
+        "id": "eng_t2_04",
+        "term": 2,
+        "topic": "Term 2: Present & Past Progressive Verbs",
+        "question": "Which sentence shows an action happening right now (present progressive)?",
+        "options": [
+          "The children are singing carols in the hall.",
+          "The children sang carols last week.",
+          "The children will sing carols next month.",
+          "The children sing carols every day."
+        ],
+        "answer": "The children are singing carols in the hall.",
+        "hint": "Look for 'are' + a verb ending in '-ing'.",
+        "explanation": "'Are singing' shows an ongoing action happening now."
+      }
+    ],
+    "computing": [
+      {
+        "id": "com_t2_01",
+        "term": 2,
+        "topic": "Term 2: Digital Photography & Framing",
+        "question": "Why is it helpful to hold a tablet or camera steady and frame your subject before taking a photo?",
+        "options": [
+          "So the picture is clearer and the main object is nicely in frame",
+          "So the battery runs out faster",
+          "So the screen turns upside down",
+          "So nobody can see what is in the photo"
+        ],
+        "answer": "So the picture is clearer and the main object is nicely in frame",
+        "hint": "A steady hand reduces blur, and framing chooses what goes inside the shot.",
+        "explanation": "Holding the camera steady and framing carefully helps create clear, well-composed photos."
+      },
+      {
+        "id": "com_t2_02",
+        "term": 2,
+        "topic": "Term 2: Keeping Passwords & Personal Info Private",
+        "question": "Which of these is a safe rule for passwords and personal information?",
+        "options": [
+          "Keep passwords secret from strangers and never share your home address online",
+          "Write your password on a poster outside your front door",
+          "Tell everyone your full name, school, and address in a public chat",
+          "Use '1234' for every account and share it with anyone"
+        ],
+        "answer": "Keep passwords secret from strangers and never share your home address online",
+        "hint": "Personal details and passwords should stay private.",
+        "explanation": "Protecting passwords and private details helps keep your accounts and personal safety secure."
+      }
+    ],
+    "re_and_values": [
+      {
+        "id": "val_t2_01",
+        "term": 2,
+        "topic": "Term 2: Diwali (Festival of Lights)",
+        "question": "Why do Hindus and Sikhs light diva (diya) lamps during Diwali?",
+        "options": [
+          "As a symbol of light overcoming darkness and good overcoming evil",
+          "Because there is no electricity anywhere in the world",
+          "To tell boats when to stop sailing",
+          "To celebrate the start of summer holidays"
+        ],
+        "answer": "As a symbol of light overcoming darkness and good overcoming evil",
+        "hint": "Diwali is known as the Festival of Lights.",
+        "explanation": "Diva lamps symbolize light, knowledge, and good winning over darkness."
+      },
+      {
+        "id": "val_t2_02",
+        "term": 2,
+        "topic": "Term 2: Christmas & Special Celebrations",
+        "question": "In the Christian Christmas story, who visited baby Jesus after following a bright star?",
+        "options": [
+          "Shepherds and wise men (Magi)",
+          "Astronauts and pirates",
+          "Vikings and knights",
+          "Dinosaurs and dragons"
+        ],
+        "answer": "Shepherds and wise men (Magi)",
+        "hint": "Think about the traditional nativity story.",
+        "explanation": "Shepherds and wise men are key figures in the traditional Christian nativity story."
+      },
+      {
+        "id": "val_t2_03",
+        "term": 2,
+        "topic": "Term 2: Chantry RECIPE Values — Respect & Care",
+        "question": "How can you show 'Respect' and 'Care' toward classmates during group work or play?",
+        "options": [
+          "Use kind words, listen when others speak, and treat shared equipment gently",
+          "Interrupt people whenever they talk",
+          "Break shared crayons or books on purpose",
+          "Leave everyone else to tidy up alone"
+        ],
+        "answer": "Use kind words, listen when others speak, and treat shared equipment gently",
+        "hint": "Respect and care mean valuing other people and looking after shared things.",
+        "explanation": "Listening kindly and looking after shared resources show respect and care."
+      }
+    ],
+    "art_dt_music": [
+      {
+        "id": "art_t2_01",
+        "term": 2,
+        "topic": "Term 2: Design & Technology — Mechanisms (Sliders & Levers / Wheels)",
+        "question": "In Design & Technology, what makes a wheel move around smoothly?",
+        "options": [
+          "An axle passing through its centre",
+          "Glue sticking it flat to the table",
+          "A piece of string tied to the ceiling",
+          "A heavy rock sitting on top"
+        ],
+        "answer": "An axle passing through its centre",
+        "hint": "Wheels need an axle to turn cleanly.",
+        "explanation": "An axle supports a wheel so it can rotate smoothly."
+      },
+      {
+        "id": "art_t2_02",
+        "term": 2,
+        "topic": "Term 2: Music — Pitch & Rhythm",
+        "question": "In music, what is the difference between 'pitch' and 'rhythm'?",
+        "options": [
+          "Pitch is how high or low a sound is; rhythm is the pattern of long and short sounds and beats",
+          "Pitch is the colour of a drum; rhythm is the price of a ticket",
+          "Pitch is how fast you walk; rhythm is how loud you shout",
+          "They mean the exact same thing in every song"
+        ],
+        "answer": "Pitch is how high or low a sound is; rhythm is the pattern of long and short sounds and beats",
+        "hint": "A bird tweet has a high pitch; clapping a steady or patterned beat is rhythm.",
+        "explanation": "Pitch describes highness or lowness of sound, while rhythm is the pattern of beats and note lengths."
+      }
+    ]
+  }
+}
