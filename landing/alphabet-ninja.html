@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥷 Alphabet Ninja</title>
+    <link rel="stylesheet" href="shared/learning-core.css">
+    <style>
+        body { background: linear-gradient(135deg, #232526 0%, #414345 100%); }
+        .belts { display: grid; gap: 12px; }
+        .belt {
+            display: flex; align-items: center; gap: 14px; width: 100%;
+            border: 3px solid #e2e8f0; border-radius: 18px; padding: 14px 16px;
+            background: #f8fafc; cursor: pointer; text-align: left; font-family: inherit;
+            transition: transform 0.15s;
+        }
+        .belt:hover:not(:disabled) { transform: translateX(4px); border-color: #94a3b8; }
+        .belt:disabled { opacity: 0.55; cursor: default; }
+        .belt .swatch { width: 54px; height: 22px; border-radius: 6px; border: 2px solid #333; flex-shrink: 0; position: relative; }
+        .belt .swatch::after { content: ''; position: absolute; left: 22px; top: -4px; width: 8px; height: 26px; background: inherit; border: 2px solid #333; border-radius: 3px; }
+        .belt .info { flex: 1; }
+        .belt .name { font-size: 19px; font-weight: bold; color: #222; }
+        .belt .what { font-size: 14px; color: #64748b; margin-top: 2px; }
+        .belt .best { font-size: 14px; font-weight: bold; color: #15803d; white-space: nowrap; }
+        .rule { text-align: center; color: #475569; font-size: 15px; margin-top: 14px; line-height: 1.5; }
+        .alpha-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: -8px 0 16px; }
+        .alpha-strip span { width: 30px; text-align: center; font-weight: bold; font-size: 15px; background: #f1f5f9; border-radius: 6px; padding: 4px 0; color: #334155; }
+        .alpha-strip span small { display: block; font-size: 10px; color: #94a3b8; font-weight: normal; }
+        .alpha-strip span.check { background: #fef3c7; }
+        .peek { display: block; margin: -8px auto 14px; border: none; background: #f1f5f9; border-radius: 12px; padding: 8px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1 class="page-title">🥷 Alphabet Ninja</h1>
+    <p class="page-sub">Master the alphabet and crack secret codes. Earn every belt!</p>
+
+    <div class="panel" id="menu">
+        <div class="belts" id="belts"></div>
+        <p class="rule">Score <b>8 or more out of 10</b> to earn the next belt. 🥋<br>
+        Quick alphabet skills are the secret weapon for 11+ code questions!</p>
+    </div>
+    <div class="panel hidden" id="quiz"></div>
+    <div class="panel end hidden" id="end"></div>
+
+    <a href="../index.html" class="back-link">← Learning Centre</a>
+</div>
+
+<script src="shared/learning-core.js"></script>
+<script>
+const NINJA_KEY = 'ivaan_ninja';
+const BEST_KEY = 'ivaan_best_ninja';
+const PASS = 8;
+
+/* strip: 'full' always visible, 'peek' hidden behind a button.
+   Numbers are shown on the strip only for the Orange belt practice. */
+const BELTS = [
+    { id: 'white',  name: 'White Belt',  colour: '#ffffff', what: 'Which letter comes before or after?', strip: 'full', make: () => LC.gen.alphaNext() },
+    { id: 'yellow', name: 'Yellow Belt', colour: '#facc15', what: 'Jump 2 or 3 letters forwards or back', strip: 'full', make: () => LC.gen.alphaJump(3) },
+    { id: 'orange', name: 'Orange Belt', colour: '#fb923c', what: 'Letter numbers: A = 1, B = 2 …', strip: 'peek', make: () => LC.gen.alphaPosition() },
+    { id: 'green',  name: 'Green Belt',  colour: '#22c55e', what: 'Letter patterns and bigger jumps', strip: 'peek', make: () => LC.pick([LC.gen.alphaSequence, () => LC.gen.alphaJump(5), LC.gen.alphaPosition])() },
+    { id: 'black',  name: 'Black Belt',  colour: '#111111', what: 'Crack the secret codes!', strip: 'peek', make: () => LC.pick([LC.gen.alphaCode, LC.gen.alphaCode, LC.gen.alphaSequence])() },
+];
+
+const state = () => LC.load(NINJA_KEY, { unlocked: 1, best: {} });
+
+function stripHtml(withNumbers) {
+    const checkpoints = [5, 10, 15, 20, 25];
+    return '<div class="alpha-strip">' + [...LC.ALPHA].map((L, i) =>
+        `<span class="${withNumbers && checkpoints.includes(i + 1) ? 'check' : ''}">${L}${withNumbers ? `<small>${i + 1}</small>` : ''}</span>`).join('') + '</div>';
+}
+
+function renderMenu() {
+    const st = state();
+    const box = document.getElementById('belts');
+    box.innerHTML = '';
+    BELTS.forEach((b, i) => {
+        const locked = i >= st.unlocked;
+        const best = st.best[b.id];
+        const btn = document.createElement('button');
+        btn.className = 'belt';
+        btn.disabled = locked;
+        btn.innerHTML = `
+            <span class="swatch" style="background:${b.colour}"></span>
+            <span class="info"><div class="name">${locked ? '🔒 ' : ''}${b.name}</div><div class="what">${b.what}</div></span>
+            <span class="best">${best !== undefined ? (best >= PASS ? '🥋 ' : '') + best + '/10' : ''}</span>`;
+        btn.onclick = () => startBelt(i);
+        box.appendChild(btn);
+    });
+}
+
+function startBelt(i) {
+    const belt = BELTS[i];
+    const qs = [];
+    const seen = new Set();
+    while (qs.length < 10) {
+        const q = belt.make();
+        if (seen.has(q.q)) continue;
+        seen.add(q.q); qs.push(q);
+    }
+    let helper = '';
+    if (belt.strip === 'full') helper = stripHtml(false);
+    if (belt.strip === 'peek') helper = `<button class="peek" onclick="this.nextElementSibling.classList.toggle('hidden')">👀 Peek at the alphabet</button><div class="hidden">${stripHtml(belt.id === 'orange')}</div>`;
+    document.getElementById('menu').classList.add('hidden');
+    document.getElementById('end').classList.add('hidden');
+    const quiz = document.getElementById('quiz');
+    quiz.classList.remove('hidden');
+    LC.runQuiz(quiz, qs, { helperHtml: helper, onFinish: score => finish(i, score) });
+}
+
+function finish(i, score) {
+    const belt = BELTS[i];
+    const st = state();
+    st.best[belt.id] = Math.max(st.best[belt.id] || 0, score);
+    let unlockedNow = null;
+    if (score >= PASS && st.unlocked === i + 1 && i + 1 < BELTS.length) {
+        st.unlocked = i + 2;
+        unlockedNow = BELTS[i + 1];
+    }
+    LC.save(NINJA_KEY, st);
+    LC.bumpBest(BEST_KEY, score);
+
+    document.getElementById('quiz').classList.add('hidden');
+    const end = document.getElementById('end');
+    end.classList.remove('hidden');
+    let msg;
+    if (unlockedNow) msg = `<p class="new-best">🎉 You earned the ${unlockedNow.name}! 🥋</p>`;
+    else if (score >= PASS && i === BELTS.length - 1) msg = `<p class="new-best">🥷 BLACK BELT MASTER! You are a true Alphabet Ninja!</p>`;
+    else if (score >= PASS) msg = `<p class="new-best">🥋 ${belt.name} passed!</p>`;
+    else msg = `<p>You need ${PASS} to pass — only ${PASS - score} more next time! 💪</p>`;
+    end.innerHTML = `
+        <div class="big-emoji celebrate">${score >= PASS ? '🥷' : '🙂'}</div>
+        <div class="stars-row">${LC.starsFor(score, 10)}</div>
+        <h2>${belt.name}: ${score} / 10</h2>
+        ${msg}
+        <button class="big-btn" id="again">Try ${belt.name} Again 🔄</button>
+        ${unlockedNow ? `<button class="big-btn" id="nextbelt">Try the ${unlockedNow.name} ➜</button>` : ''}
+        <button class="big-btn secondary" id="menu-btn">🥋 All belts</button>`;
+    document.getElementById('again').onclick = () => startBelt(i);
+    if (unlockedNow) document.getElementById('nextbelt').onclick = () => startBelt(i + 1);
+    document.getElementById('menu-btn').onclick = () => {
+        end.classList.add('hidden');
+        document.getElementById('menu').classList.remove('hidden');
+        renderMenu();
+    };
+}
+
+renderMenu();
+</script>
+</body>
+</html>
