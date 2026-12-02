@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗺️ Daily Quest</title>
+    <link rel="stylesheet" href="shared/learning-core.css">
+    <style>
+        body { background: linear-gradient(160deg, #4facfe 0%, #00c9a7 100%); }
+        .hero { text-align: center; }
+        .avatar { font-size: 96px; line-height: 1; }
+        .avatar-name { font-size: 22px; font-weight: bold; margin: 6px 0 14px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .stat { background: #f8fafc; border-radius: 16px; padding: 10px 6px; }
+        .stat b { display: block; font-size: 26px; }
+        .stat span { font-size: 13px; color: #64748b; }
+        .next-unlock { font-size: 15px; color: #475569; margin-bottom: 16px; }
+        .week { display: flex; justify-content: space-between; margin-top: 16px; }
+        .day { text-align: center; font-size: 13px; color: #64748b; font-weight: bold; }
+        .day i { display: block; font-style: normal; font-size: 24px; margin-top: 4px; }
+        .day.today { color: #0ea5e9; }
+        h3 { font-size: 21px; margin-bottom: 4px; }
+        .h3-sub { color: #64748b; font-size: 14px; margin-bottom: 14px; }
+        .map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; background: linear-gradient(180deg, #ecfeff, #f0fdf4); border-radius: 20px; padding: 14px; }
+        .stone {
+            aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 16px; background: #e2e8f0; color: #94a3b8; position: relative;
+            border: 3px solid transparent;
+        }
+        .stone.done { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #78350f; }
+        .stone.here { border-color: #0ea5e9; background: white; font-size: 30px; animation: bob 1.6s ease-in-out infinite; }
+        .stone.prize { font-size: 24px; }
+        .stone.prize:not(.done) { filter: grayscale(1); opacity: 0.6; }
+        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .islands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .island { display: block; text-decoration: none; color: #222; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 18px; padding: 14px; text-align: center; transition: transform 0.15s; }
+        .island:hover { transform: translateY(-3px); }
+        .island .ico { font-size: 36px; }
+        .island .nm { font-weight: bold; margin-top: 4px; }
+        .island .ds { font-size: 13px; color: #64748b; }
+        details.parent summary { cursor: pointer; font-size: 19px; font-weight: bold; list-style: none; }
+        details.parent summary::-webkit-details-marker { display: none; }
+        .topic { margin: 10px 0; }
+        .topic-top { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; }
+        .bar { height: 12px; background: #f1f5f9; border-radius: 6px; overflow: hidden; }
+        .bar div { height: 100%; border-radius: 6px; }
+        .note { font-size: 14px; color: #475569; line-height: 1.5; margin-top: 12px; }
+        .flag { color: #b91c1c; font-weight: bold; font-size: 13px; }
+        .history { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .history span { background: #f1f5f9; border-radius: 8px; padding: 4px 8px; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1 class="page-title">🗺️ Daily Quest</h1>
+    <p class="page-sub">10 questions a day. Keep your streak going and grow your explorer!</p>
+
+    <div id="home">
+        <div class="panel hero">
+            <div class="avatar" id="avatar">🥚</div>
+            <div class="avatar-name" id="avatar-name"></div>
+            <div class="stats">
+                <div class="stat"><b id="streak">0</b><span>🔥 day streak</span></div>
+                <div class="stat"><b id="stars">0</b><span>⭐ stars</span></div>
+                <div class="stat"><b id="quests">0</b><span>🗺️ quests done</span></div>
+            </div>
+            <div class="next-unlock" id="next-unlock"></div>
+            <button class="big-btn" id="start">🚀 Start today's quest</button>
+            <div class="week" id="week"></div>
+        </div>
+
+        <div class="panel">
+            <h3 id="map-title">🗺️ The Adventure Map</h3>
+            <p class="h3-sub">Every quest moves you one stone along. Reach a 🎁 stone to unlock a new explorer!</p>
+            <div class="map" id="map"></div>
+        </div>
+
+        <div class="panel">
+            <h3>🏝️ Explore the islands</h3>
+            <p class="h3-sub">Extra practice whenever you like.</p>
+            <div class="islands">
+                <a class="island" href="word-of-the-day.html"><div class="ico">📖</div><div class="nm">Word Forest</div><div class="ds">Word of the Day</div></a>
+                <a class="island" href="alphabet-ninja.html"><div class="ico">🥷</div><div class="nm">Ninja Dojo</div><div class="ds">Alphabet Ninja</div></a>
+                <a class="island" href="multiplication.html"><div class="ico">⛰️</div><div class="nm">Maths Mountain</div><div class="ds">Times tables</div></a>
+                <a class="island" href="non-verbal-reasoning.html"><div class="ico">🔷</div><div class="nm">Shape Island</div><div class="ds">Patterns</div></a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <details class="parent" id="parent">
+                <summary>👨‍👩‍👦 Parent Corner ▾</summary>
+                <div id="parent-body"></div>
+            </details>
+        </div>
+    </div>
+
+    <div class="panel hidden" id="quiz"></div>
+    <div class="panel end hidden" id="end"></div>
+
+    <a href="../index.html" class="back-link">← Learning Centre</a>
+</div>
+
+<script src="questions/words.js"></script>
+<script src="shared/learning-core.js"></script>
+<script>
+const QUEST_KEY = 'ivaan_quest';
+const STONES = 30;
+/* Explorer unlocks — the number is how many quests it takes. */
+const AVATARS = [
+    { at: 0,  e: '🥚', name: 'Mystery Egg' },
+    { at: 3,  e: '🐣', name: 'Little Chick' },
+    { at: 7,  e: '🐥', name: 'Brave Chick' },
+    { at: 12, e: '🦊', name: 'Clever Fox' },
+    { at: 18, e: '🦉', name: 'Wise Owl' },
+    { at: 25, e: '🦁', name: 'Lion Learner' },
+    { at: 35, e: '🐬', name: 'Super Dolphin' },
+    { at: 50, e: '🐉', name: 'Dragon Scholar' },
+    { at: 75, e: '🦄', name: 'Unicorn Genius' },
+    { at: 100, e: '🚀', name: '11+ Rocket Legend' },
+];
+
+const quest = () => LC.load(QUEST_KEY, { history: {}, streak: 0, bestStreak: 0, lastDate: null, stars: 0, days: 0 });
+const avatarFor = days => [...AVATARS].reverse().find(a => days >= a.at);
+const nextAvatar = days => AVATARS.find(a => a.at > days);
+
+function liveStreak(q) {
+    return (q.lastDate === LC.todayKey() || q.lastDate === LC.daysAgoKey(1)) ? q.streak : 0;
+}
+
+function renderHome() {
+    const q = quest();
+    const av = avatarFor(q.days);
+    document.getElementById('avatar').textContent = av.e;
+    document.getElementById('avatar-name').textContent = `Explorer Ivaan the ${av.name}`;
+    document.getElementById('streak').textContent = liveStreak(q);
+    document.getElementById('stars').textContent = q.stars;
+    document.getElementById('quests').textContent = q.days;
+    const nx = nextAvatar(q.days);
+    document.getElementById('next-unlock').textContent = nx
+        ? `${nx.at - q.days} more quest${nx.at - q.days === 1 ? '' : 's'} to unlock ${nx.e} ${nx.name}!`
+        : 'You have unlocked every explorer! 🏆';
+
+    const doneToday = !!q.history[LC.todayKey()];
+    document.getElementById('start').textContent = doneToday ? "✅ Today's quest done! Play a bonus round" : "🚀 Start today's quest";
+
+    // last 7 days
+    const week = document.getElementById('week');
+    week.innerHTML = '';
+    const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    for (let k = 6; k >= 0; k--) {
+        const d = new Date(); d.setDate(d.getDate() - k);
+        const key = LC.dateKey(d);
+        const div = document.createElement('div');
+        div.className = 'day' + (k === 0 ? ' today' : '');
+        div.innerHTML = `${k === 0 ? 'Today' : names[d.getDay()]}<i>${q.history[key] !== undefined ? '✅' : (k === 0 ? '⭕' : '·')}</i>`;
+        week.appendChild(div);
+    }
+
+    // adventure map — a winding path of 30 stones per chapter
+    const chapter = Math.floor(q.days / STONES);
+    const doneHere = q.days % STONES;
+    document.getElementById('map-title').textContent = `🗺️ The Adventure Map · Chapter ${chapter + 1}`;
+    const prizeAt = {};
+    AVATARS.forEach(a => { if (a.at > 0) prizeAt[a.at] = a.e; });
+    const map = document.getElementById('map');
+    map.innerHTML = '';
+    const cols = 5;
+    for (let row = 0; row < STONES / cols; row++) {
+        for (let c = 0; c < cols; c++) {
+            const n = row * cols + (row % 2 === 0 ? c : cols - 1 - c) + 1; // snake path
+            const global = chapter * STONES + n;
+            const s = document.createElement('div');
+            s.className = 'stone';
+            if (n <= doneHere) s.classList.add('done');
+            if (prizeAt[global]) { s.classList.add('prize'); s.textContent = n <= doneHere ? prizeAt[global] : '🎁'; }
+            else s.textContent = n <= doneHere ? '⭐' : n;
+            if (n === doneHere + 1) { s.className = 'stone here'; s.textContent = avatarFor(q.days).e; }
+            map.appendChild(s);
+        }
+    }
+    renderParent(q);
+}
+
+function renderParent(q) {
+    const stats = LC.getTopicStats();
+    const topics = Object.entries(stats).sort((a, b) => a[1].right / a[1].total - b[1].right / b[1].total);
+    const mistakes = LC.getMistakes().length;
+    let html = '';
+    if (!topics.length) html += '<p class="note">No answers yet — results by topic will appear here after the first quest.</p>';
+    topics.forEach(([name, s]) => {
+        const pct = Math.round(s.right / s.total * 100);
+        const col = pct >= 80 ? '#22c55e' : pct >= 60 ? '#f59e0b' : '#ef4444';
+        const flag = pct < 60 && s.total >= 5 ? ' <span class="flag">needs practice</span>' : '';
+        html += `<div class="topic"><div class="topic-top"><span>${LC.esc(name)}${flag}</span><span>${pct}% (${s.right}/${s.total})</span></div>
+                 <div class="bar"><div style="width:${pct}%;background:${col}"></div></div></div>`;
+    });
+    const hist = Object.entries(q.history).sort().slice(-14).reverse()
+        .map(([d, sc]) => `<span>${d.slice(5)}: ${sc}/10</span>`).join('');
+    html += `<p class="note">🔁 <b>${mistakes}</b> question${mistakes === 1 ? '' : 's'} in the mistake bank. Up to 2 come back in each quest until they're answered correctly.</p>`;
+    html += `<p class="note">🔥 Best streak: <b>${q.bestStreak}</b> days.</p>`;
+    if (hist) html += `<p class="note"><b>Recent quests</b></p><div class="history">${hist}</div>`;
+    html += `<p class="note">💡 <b>Teacher tip:</b> little and often beats long sessions. One quest a day plus 15 minutes of reading builds the vocabulary and number fluency the 11+ rewards most.</p>`;
+    document.getElementById('parent-body').innerHTML = html;
+}
+
+/* ── build today's 10 questions ── */
+function wordPool() {
+    const names = new Set(LC.load('ivaan_word_wallet', []));
+    const today = LC.dayNumber();
+    for (let k = 0; k <= 14; k++) names.add(WORDS[((today - k) % WORDS.length + WORDS.length) % WORDS.length].w);
+    return LC.shuffle(WORDS.filter(w => names.has(w.w)));
+}
+function buildQuest() {
+    const ninja = LC.load('ivaan_ninja', { unlocked: 1 });
+    const alphaGens = [LC.gen.alphaNext, () => LC.gen.alphaJump(3), LC.gen.alphaPosition];
+    if (ninja.unlocked >= 4) alphaGens.push(LC.gen.alphaSequence);
+    if (ninja.unlocked >= 5) alphaGens.push(LC.gen.alphaCode);
+    const words = wordPool();
+    const qs = [
+        LC.gen.missingNumber(), LC.gen.money(), LC.gen.sequence(), LC.gen.clock(),
+        LC.gen.word(words[0]), LC.gen.word(words[1]), LC.gen.word(words[2]),
+        LC.pick(alphaGens)(), LC.pick(alphaGens)(),
+        LC.pick([LC.gen.missingNumber, LC.gen.clock, LC.gen.money])(),
+    ];
+    // swap in up to 2 rematches from the mistake bank (replacing the last items)
+    const rematch = LC.shuffle(LC.getMistakes()).slice(0, 2)
+        .map(m => ({ ...m, options: LC.shuffle(m.options), fromMistakes: true }));
+    rematch.forEach((m, k) => { qs[qs.length - 1 - k] = m; });
+    return LC.shuffle(qs);
+}
+
+function start() {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('end').classList.add('hidden');
+    const quiz = document.getElementById('quiz');
+    quiz.classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+    LC.runQuiz(quiz, buildQuest(), { onFinish: finish });
+}
+
+function finish(score) {
+    const q = quest();
+    const today = LC.todayKey();
+    const before = avatarFor(q.days);
+    const first = q.history[today] === undefined;
+    if (first) {
+        q.history[today] = score;
+        q.streak = q.lastDate === LC.daysAgoKey(1) ? q.streak + 1 : 1;
+        q.bestStreak = Math.max(q.bestStreak, q.streak);
+        q.lastDate = today;
+        q.stars += score;
+        q.days += 1;
+        LC.save(QUEST_KEY, q);
+    }
+    const after = avatarFor(q.days);
+    const evolved = first && after.at !== before.at;
+
+    document.getElementById('quiz').classList.add('hidden');
+    const end = document.getElementById('end');
+    end.classList.remove('hidden');
+    end.innerHTML = `
+        <div class="big-emoji celebrate">${evolved ? after.e : score >= 8 ? '🏆' : score >= 5 ? '🎉' : '💪'}</div>
+        <div class="stars-row">${LC.starsFor(score, 10)}</div>
+        <h2>${first ? 'Quest complete!' : 'Bonus round done!'}</h2>
+        <p>You got ${score} out of 10.</p>
+        ${first ? `<p>🔥 Streak: <b>${q.streak}</b> day${q.streak === 1 ? '' : 's'} · ⭐ +${score} stars</p>` : '<p>Bonus rounds are for extra practice — today\'s quest already counted. 🌟</p>'}
+        ${evolved ? `<p class="new-best">🎉 Your explorer grew into a ${after.e} ${after.name}!</p>` : ''}
+        ${first ? '<p>See you tomorrow for the next stone on the map! 🗺️</p>' : ''}
+        <button class="big-btn" id="home-btn">🗺️ Back to the map</button>`;
+    document.getElementById('home-btn').onclick = () => {
+        end.classList.add('hidden');
+        document.getElementById('home').classList.remove('hidden');
+        renderHome();
+        window.scrollTo({ top: 0 });
+    };
+}
+
+document.getElementById('start').onclick = start;
+renderHome();
+</script>
+</body>
+</html>

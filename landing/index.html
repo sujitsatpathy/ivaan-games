@@ -64,6 +64,23 @@
     </div>
 
     <div class="grid">
+        <a href="daily-quest.html" class="card verbal">
+            <span class="icon">🗺️</span>
+            <div class="title">Daily Quest</div>
+            <div class="desc">10 a day · keep your streak!</div>
+        </a>
+        <a href="word-of-the-day.html" class="card verbal">
+            <span class="icon">📖</span>
+            <div class="title">Word of the Day</div>
+            <div class="desc">New word every day</div>
+            <span class="best-badge" id="best-words"></span>
+        </a>
+        <a href="alphabet-ninja.html" class="card pattern">
+            <span class="icon">🥷</span>
+            <div class="title">Alphabet Ninja</div>
+            <div class="desc">Letters &amp; secret codes</div>
+            <span class="best-badge" id="best-ninja"></span>
+        </a>
         <a href="multiplication.html" class="card math">
             <span class="icon">✖️</span>
             <div class="title">Multiplication</div>
@@ -128,6 +145,8 @@
         { id: 'best-nonverbal',      key: 'ivaan_best_nonverbal' },
         { id: 'best-flags',          key: 'ivaan_best_flags' },
         { id: 'best-curriculum',     key: 'ivaan_best_curriculum' },
+        { id: 'best-words',          key: 'ivaan_best_words' },
+        { id: 'best-ninja',          key: 'ivaan_best_ninja' },
     ];
     GAME_KEYS.forEach(({ id, key }) => {
         const saved = JSON.parse(localStorage.getItem(key) || 'null');
