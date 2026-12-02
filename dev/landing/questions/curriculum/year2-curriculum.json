@@ -1,0 +1,1778 @@
+{
+  "meta": {
+    "title": "Ivaan's Year 2 Curriculum & Explorer Question Bank",
+    "school_reference": "Chantry Community Primary School (Gravesend, Kent) — Year 2 (Key Stage 1)",
+    "age_group": "6-7 years (Year 2)",
+    "curriculum_alignment": [
+      "England Key Stage 1 National Curriculum (Year 2)",
+      "Chantry Community Primary School Year 2 Schemes (Power Maths, Twinkl Phonics, Power of Reading, Local Gravesend Heritage, Learning Journeys)"
+    ],
+    "categories": [
+      "science",
+      "history",
+      "geography",
+      "maths",
+      "english",
+      "computing",
+      "re_and_values",
+      "art_dt_music",
+      "bonus_interests"
+    ],
+    "total_questions": 112,
+    "term3_included": true
+  },
+  "categories": [
+    {
+      "id": "science",
+      "name": "Science",
+      "icon": "🔬",
+      "description": "Year 2 Science: Living Things & Habitats, Plants, Animals Including Humans, and Uses of Everyday Materials.",
+      "questions": [
+        {
+          "id": "sci_01",
+          "topic": "Living Things & Habitats",
+          "question": "Which of these is alive right now?",
+          "options": [
+            "A wooden spoon",
+            "A dandelion plant",
+            "A metal fork",
+            "A plastic toy car"
+          ],
+          "answer": "A dandelion plant",
+          "hint": "Living things grow, need food and water, and make new living things.",
+          "explanation": "A dandelion plant is alive because it grows, uses sunlight and water, and makes seeds.",
+          "term": "general"
+        },
+        {
+          "id": "sci_02",
+          "topic": "Living Things & Habitats",
+          "question": "Which of these objects was once alive, even though it is not alive now?",
+          "options": [
+            "A glass marble",
+            "A wooden pencil",
+            "A metal coin",
+            "A plastic bottle"
+          ],
+          "answer": "A wooden pencil",
+          "hint": "Think about where wood comes from.",
+          "explanation": "Wood comes from trees, which were once living plants!",
+          "term": "general"
+        },
+        {
+          "id": "sci_03",
+          "topic": "Living Things & Habitats",
+          "question": "Why does a polar bear have thick white fur and a layer of fat?",
+          "options": [
+            "To help it climb tall trees",
+            "To keep it warm and camouflaged in the icy Arctic",
+            "To help it fly south in winter",
+            "To help it breathe underwater"
+          ],
+          "answer": "To keep it warm and camouflaged in the icy Arctic",
+          "hint": "Think about the cold, snowy habitat where polar bears live.",
+          "explanation": "Animals are suited to their habitats. Thick fur and blubber keep polar bears warm in freezing snow and ice.",
+          "term": "general"
+        },
+        {
+          "id": "sci_04",
+          "topic": "Living Things & Habitats",
+          "question": "Where would you most likely find a woodlouse in a garden microhabitat?",
+          "options": [
+            "On top of a sunny metal slide",
+            "Under a damp log or stone",
+            "Floating in the middle of a deep pond",
+            "High up in the clouds"
+          ],
+          "answer": "Under a damp log or stone",
+          "hint": "Woodlice like dark, cool, damp hiding places.",
+          "explanation": "Under a damp log or stone is a cool, dark microhabitat that keeps woodlice safe and moist.",
+          "term": "general"
+        },
+        {
+          "id": "sci_05",
+          "topic": "Living Things & Habitats",
+          "question": "In the food chain: Grass → Rabbit → Fox, what does the arrow mean?",
+          "options": [
+            "Is eaten by",
+            "Is bigger than",
+            "Lives next to",
+            "Runs faster than"
+          ],
+          "answer": "Is eaten by",
+          "hint": "Energy moves from the grass into the rabbit, and then into the fox.",
+          "explanation": "In a food chain, the arrow shows the flow of energy and means 'is eaten by'.",
+          "term": "general"
+        },
+        {
+          "id": "sci_06",
+          "topic": "Plants",
+          "question": "What do seeds and bulbs need in order to germinate (start sprouting)?",
+          "options": [
+            "Water and the right warmth",
+            "Chocolate and lemonade",
+            "Loud music and darkness",
+            "Freezing ice and snow"
+          ],
+          "answer": "Water and the right warmth",
+          "hint": "Seeds have a food store inside them, so they first need moisture and warmth to wake up.",
+          "explanation": "Seeds and bulbs need water and a suitable temperature to germinate and start growing.",
+          "term": "general"
+        },
+        {
+          "id": "sci_07",
+          "topic": "Plants",
+          "question": "What happens to a healthy green plant if you keep it in a completely dark cupboard for weeks?",
+          "options": [
+            "It turns pale yellow and becomes weak",
+            "It grows stronger and greener than ever",
+            "It turns into a mushroom",
+            "It grows bright blue flowers overnight"
+          ],
+          "answer": "It turns pale yellow and becomes weak",
+          "hint": "Plants need light to stay healthy and green.",
+          "explanation": "Without light, plants cannot make their own food properly, so their leaves turn yellow and spindly.",
+          "term": "general"
+        },
+        {
+          "id": "sci_08",
+          "topic": "Plants",
+          "question": "Which part of a plant anchors it in the soil and takes in water?",
+          "options": [
+            "The roots",
+            "The petals",
+            "The leaves",
+            "The seeds"
+          ],
+          "answer": "The roots",
+          "hint": "This part grows underground.",
+          "explanation": "Roots hold the plant steady in the soil and absorb water and nutrients.",
+          "term": "general"
+        },
+        {
+          "id": "sci_09",
+          "topic": "Animals Including Humans",
+          "question": "What are the three basic things all animals (including humans) need to survive?",
+          "options": [
+            "Water, food, and air",
+            "Toys, television, and beds",
+            "Shoes, hats, and coats",
+            "Books, pencils, and paper"
+          ],
+          "answer": "Water, food, and air",
+          "hint": "Think about what every living animal needs to stay alive.",
+          "explanation": "All animals need water, food, and air to survive.",
+          "term": "general"
+        },
+        {
+          "id": "sci_10",
+          "topic": "Animals Including Humans",
+          "question": "What is the baby offspring of a frog called before it grows legs?",
+          "options": [
+            "A tadpole",
+            "A caterpillar",
+            "A lamb",
+            "A cygnet"
+          ],
+          "answer": "A tadpole",
+          "hint": "It hatches from frogspawn and swims in ponds.",
+          "explanation": "Frogs lay eggs (frogspawn) that hatch into tadpoles before growing into adult frogs.",
+          "term": "general"
+        },
+        {
+          "id": "sci_11",
+          "topic": "Animals Including Humans",
+          "question": "Why is it important for humans to exercise, eat balanced meals, and wash their hands?",
+          "options": [
+            "To keep our bodies healthy and stop germs spreading",
+            "So we never need to sleep",
+            "To turn our hair green",
+            "So we can breathe underwater"
+          ],
+          "answer": "To keep our bodies healthy and stop germs spreading",
+          "hint": "Think about hygiene, nutrition, and staying fit.",
+          "explanation": "Exercise, healthy food, and good hygiene keep our bodies strong and protect us from illness.",
+          "term": "general"
+        },
+        {
+          "id": "sci_12",
+          "topic": "Uses of Everyday Materials",
+          "question": "Why is glass a great material for making classroom windows?",
+          "options": [
+            "It is transparent (see-through) and waterproof",
+            "It is soft and stretchy like wool",
+            "It bends easily like paper",
+            "It is absorbent like a sponge"
+          ],
+          "answer": "It is transparent (see-through) and waterproof",
+          "hint": "We want sunlight to come in, but rain to stay out!",
+          "explanation": "Glass is transparent so light passes through, and waterproof so rain stays outside.",
+          "term": "general"
+        },
+        {
+          "id": "sci_13",
+          "topic": "Uses of Everyday Materials",
+          "question": "Which action can change the shape of a lump of modelling clay or a rubber band?",
+          "options": [
+            "Squashing, bending, twisting, or stretching",
+            "Shining a torch on it",
+            "Singing a song to it",
+            "Looking at it with a magnifying glass"
+          ],
+          "answer": "Squashing, bending, twisting, or stretching",
+          "hint": "Year 2 scientists test four ways of changing solid shapes with their hands.",
+          "explanation": "Solid objects made from flexible materials can change shape by squashing, bending, twisting, or stretching.",
+          "term": "general"
+        },
+        {
+          "id": "sci_14",
+          "topic": "Uses of Everyday Materials",
+          "question": "Why would a raincoat made of paper be a bad idea?",
+          "options": [
+            "Paper is not waterproof and tears easily when wet",
+            "Paper is too heavy to lift",
+            "Paper is transparent like glass",
+            "Paper is magnetic"
+          ],
+          "answer": "Paper is not waterproof and tears easily when wet",
+          "hint": "Think about what happens when water hits paper.",
+          "explanation": "Raincoats need waterproof materials like plastic or treated fabric so rain runs off.",
+          "term": "general"
+        },
+        {
+          "id": "sci_t3_01",
+          "term": 3,
+          "topic": "Term 3: Living Things & Movement",
+          "question": "Why is movement important for living things?",
+          "options": [
+            "It helps them find food, escape danger, or turn toward light",
+            "It turns non-living rocks into animals",
+            "It stops plants from ever growing",
+            "It makes water disappear"
+          ],
+          "answer": "It helps them find food, escape danger, or turn toward light",
+          "hint": "Animals move around to find food and shelter, and plants can even grow or turn toward light.",
+          "explanation": "Movement helps living things get what they need to survive and stay safe."
+        },
+        {
+          "id": "sci_t3_02",
+          "term": 3,
+          "topic": "Term 3: Alive, Dead and Never Alive",
+          "question": "A dry fallen leaf lying on the ground in winter is best described as...",
+          "options": [
+            "Once alive / dead (no longer living)",
+            "Never alive like a plastic toy",
+            "Still growing leaves right now",
+            "A brand-new metal tool"
+          ],
+          "answer": "Once alive / dead (no longer living)",
+          "hint": "It used to be part of a living tree, so it was once alive.",
+          "explanation": "A fallen leaf was once alive on a tree, whereas something like glass or plastic was never alive."
+        },
+        {
+          "id": "sci_t3_03",
+          "term": 3,
+          "topic": "Term 3: Plant Habitats",
+          "question": "Why is a cactus well suited to a hot, dry desert habitat?",
+          "options": [
+            "It can store water in its thick stem and has spines to protect it",
+            "It needs to sit underwater all day",
+            "It grows huge wide leaves to lose water fast",
+            "It only grows in deep snow"
+          ],
+          "answer": "It can store water in its thick stem and has spines to protect it",
+          "hint": "Deserts get very little rain, so a desert plant needs to save water.",
+          "explanation": "Cacti are suited to dry habitats because they store water and have features that help protect them."
+        },
+        {
+          "id": "sci_t3_04",
+          "term": 3,
+          "topic": "Term 3: Microhabitats",
+          "question": "Which of these is a small microhabitat you might find in a garden?",
+          "options": [
+            "Under a flowerpot or inside a bush",
+            "The whole Pacific Ocean",
+            "The Sahara Desert",
+            "Outer space"
+          ],
+          "answer": "Under a flowerpot or inside a bush",
+          "hint": "A microhabitat is a small, specific spot inside a larger habitat.",
+          "explanation": "A microhabitat is a small habitat—like under a rock, log, or flowerpot—where minibeasts live."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "icon": "🏰",
+      "description": "Year 2 History: Significant events beyond living memory (Great Fire of London), famous historical figures, and local Gravesend heritage (Pocahontas, River Thames).",
+      "questions": [
+        {
+          "id": "his_01",
+          "topic": "Great Fire of London",
+          "question": "In which year did the Great Fire of London happen?",
+          "options": [
+            "1666",
+            "1966",
+            "1066",
+            "2016"
+          ],
+          "answer": "1666",
+          "hint": "It was over 350 years ago, in the 17th century.",
+          "explanation": "The Great Fire of London started in September 1666.",
+          "term": "general"
+        },
+        {
+          "id": "his_02",
+          "topic": "Great Fire of London",
+          "question": "Where did the Great Fire of London start?",
+          "options": [
+            "Thomas Farriner's bakery on Pudding Lane",
+            "Buckingham Palace",
+            "Tower Bridge",
+            "A train station"
+          ],
+          "answer": "Thomas Farriner's bakery on Pudding Lane",
+          "hint": "It started overnight in a baker's shop!",
+          "explanation": "The fire began early on Sunday 2 September 1666 in Thomas Farriner's bakery on Pudding Lane.",
+          "term": "general"
+        },
+        {
+          "id": "his_03",
+          "topic": "Great Fire of London",
+          "question": "Why did the fire spread so quickly across London in 1666?",
+          "options": [
+            "Houses were made of wood and built very close together",
+            "There was heavy snow all week",
+            "All the houses were made of brick and stone",
+            "There were modern fire engines everywhere"
+          ],
+          "answer": "Houses were made of wood and built very close together",
+          "hint": "Think about the building materials in 1666 and the narrow streets.",
+          "explanation": "Timber-framed houses packed closely along narrow streets, plus a dry summer and strong wind, helped the fire spread fast.",
+          "term": "general"
+        },
+        {
+          "id": "his_04",
+          "topic": "Great Fire of London",
+          "question": "Who wrote a famous diary describing what happened during the Great Fire of London?",
+          "options": [
+            "Samuel Pepys",
+            "William Shakespeare",
+            "Charles Dickens",
+            "Isaac Newton"
+          ],
+          "answer": "Samuel Pepys",
+          "hint": "He even buried his Parmesan cheese and wine in his garden to save them!",
+          "explanation": "Samuel Pepys kept a detailed diary that helps historians know what happened during the fire.",
+          "term": "general"
+        },
+        {
+          "id": "his_05",
+          "topic": "Local Gravesend History",
+          "question": "Which famous Native American historical figure died in Gravesend in 1617 and is remembered at St George's Church?",
+          "options": [
+            "Pocahontas",
+            "Sacagawea",
+            "Queen Victoria",
+            "Boudicca"
+          ],
+          "answer": "Pocahontas",
+          "hint": "There is a famous bronze statue of her in Gravesend!",
+          "explanation": "Pocahontas visited England and died in Gravesend in 1617; her memorial statue stands at St George's Church.",
+          "term": "general"
+        },
+        {
+          "id": "his_06",
+          "topic": "Local Gravesend History",
+          "question": "Why has the River Thames been so important to Gravesend's history?",
+          "options": [
+            "Ships, ferries, and river pilots used it for travel and trade",
+            "It is the highest mountain in Kent",
+            "It is a dry desert road",
+            "It only appeared last year"
+          ],
+          "answer": "Ships, ferries, and river pilots used it for travel and trade",
+          "hint": "Gravesend sits right on the south bank of the River Thames.",
+          "explanation": "Gravesend has a rich maritime history on the River Thames, welcoming ships, ferries, and river pilots for centuries.",
+          "term": "general"
+        },
+        {
+          "id": "his_07",
+          "topic": "Significant Individuals",
+          "question": "How did Florence Nightingale and Mary Seacole help people in the past?",
+          "options": [
+            "They cared for wounded soldiers and improved nursing",
+            "They flew the first aeroplane across the ocean",
+            "They built the first steam train",
+            "They walked on the Moon"
+          ],
+          "answer": "They cared for wounded soldiers and improved nursing",
+          "hint": "Both women are famous heroes of medicine and hospital care.",
+          "explanation": "Florence Nightingale and Mary Seacole cared for injured soldiers during the Crimean War and changed nursing forever.",
+          "term": "general"
+        },
+        {
+          "id": "his_08",
+          "topic": "Significant Individuals",
+          "question": "Who became the first human to walk on the Moon in 1969?",
+          "options": [
+            "Neil Armstrong",
+            "Tim Peake",
+            "Christopher Columbus",
+            "Amelia Earhart"
+          ],
+          "answer": "Neil Armstrong",
+          "hint": "He travelled on the Apollo 11 spacecraft.",
+          "explanation": "Neil Armstrong stepped onto the Moon on 20 July 1969 during the Apollo 11 mission.",
+          "term": "general"
+        },
+        {
+          "id": "his_09",
+          "topic": "Changes Within Living Memory",
+          "question": "How were children's toys 100 years ago often different from toys today?",
+          "options": [
+            "They were mostly made of wood, tin, or cloth without batteries",
+            "They all had touchscreens and Wi-Fi",
+            "They were powered by solar panels",
+            "Nobody played with toys in the past"
+          ],
+          "answer": "They were mostly made of wood, tin, or cloth without batteries",
+          "hint": "Think about materials before plastic and electronics became common.",
+          "explanation": "Older toys were usually crafted from wood, metal, porcelain, or fabric and moved by hand or clockwork.",
+          "term": "general"
+        },
+        {
+          "id": "his_10",
+          "topic": "Historical Sources",
+          "question": "Which of these is a historical source that helps us learn about the past?",
+          "options": [
+            "Old photographs, diaries, and museum objects",
+            "A weather forecast for tomorrow",
+            "A brand-new shopping list",
+            "A blank piece of paper"
+          ],
+          "answer": "Old photographs, diaries, and museum objects",
+          "hint": "Historians look for clues left behind from earlier times.",
+          "explanation": "Diaries, letters, old photos, maps, and artefacts help us find out how people lived in the past.",
+          "term": "general"
+        },
+        {
+          "id": "his_t3_01",
+          "term": 3,
+          "topic": "Term 3: Communication Then and Now",
+          "question": "How has communication changed between the past and today?",
+          "options": [
+            "People used to rely more on letters and landline phones, while today we also use emails, video calls, and texts",
+            "Nobody ever talked or sent messages in the past",
+            "Video calls were invented before writing",
+            "Communication has not changed at all"
+          ],
+          "answer": "People used to rely more on letters and landline phones, while today we also use emails, video calls, and texts",
+          "hint": "Compare sending a letter by post with sending a message or video call right away.",
+          "explanation": "Modern technology lets us share messages and see people far away much faster than in the past."
+        },
+        {
+          "id": "his_t3_02",
+          "term": 3,
+          "topic": "Term 3: Alexander Graham Bell",
+          "question": "What is Alexander Graham Bell famous for in the history of communication?",
+          "options": [
+            "His work inventing and developing the telephone",
+            "Painting the Mona Lisa",
+            "Discovering gravity under an apple tree",
+            "Building the first pyramid"
+          ],
+          "answer": "His work inventing and developing the telephone",
+          "hint": "His invention helped people speak to each other over long distances.",
+          "explanation": "Alexander Graham Bell is famous for his early telephone work that changed long-distance communication."
+        },
+        {
+          "id": "his_t3_03",
+          "term": 3,
+          "topic": "Term 3: History of Cameras & Early Photography",
+          "question": "What was one challenge of early photography compared with taking photos today?",
+          "options": [
+            "People often had to stay still for a long time and cameras were bulky",
+            "Every phone had a built-in digital screen",
+            "Photos appeared on a screen in one second",
+            "Cameras were smaller than a grain of rice"
+          ],
+          "answer": "People often had to stay still for a long time and cameras were bulky",
+          "hint": "Early cameras needed longer exposure times and heavy equipment.",
+          "explanation": "Early cameras were big and required longer exposure times, whereas modern cameras and phones are quick and portable."
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "icon": "🧭",
+      "description": "Year 2 Geography: UK countries & capitals, seven continents & five oceans, compass directions, hot & cold places, and human vs. physical features.",
+      "questions": [
+        {
+          "id": "geo_01",
+          "topic": "UK Countries & Capitals",
+          "question": "What are the four countries that make up the United Kingdom?",
+          "options": [
+            "England, Scotland, Wales, and Northern Ireland",
+            "England, France, Spain, and Ireland",
+            "London, Cardiff, Edinburgh, and Belfast",
+            "Kent, Essex, Surrey, and Sussex"
+          ],
+          "answer": "England, Scotland, Wales, and Northern Ireland",
+          "hint": "Three are on Great Britain, and one is on the island of Ireland.",
+          "explanation": "The UK is made up of England, Scotland, Wales, and Northern Ireland.",
+          "term": "general"
+        },
+        {
+          "id": "geo_02",
+          "topic": "UK Countries & Capitals",
+          "question": "What is the capital city of Wales?",
+          "options": [
+            "Cardiff",
+            "Edinburgh",
+            "Belfast",
+            "London"
+          ],
+          "answer": "Cardiff",
+          "hint": "It starts with the letter C.",
+          "explanation": "Cardiff is the capital city of Wales.",
+          "term": "general"
+        },
+        {
+          "id": "geo_03",
+          "topic": "UK Countries & Capitals",
+          "question": "What is the capital city of Northern Ireland?",
+          "options": [
+            "Belfast",
+            "Dublin",
+            "Edinburgh",
+            "Cardiff"
+          ],
+          "answer": "Belfast",
+          "hint": "It starts with the letter B.",
+          "explanation": "Belfast is the capital city of Northern Ireland.",
+          "term": "general"
+        },
+        {
+          "id": "geo_04",
+          "topic": "Continents & Oceans",
+          "question": "How many continents are there in the world?",
+          "options": [
+            "7",
+            "5",
+            "4",
+            "10"
+          ],
+          "answer": "7",
+          "hint": "Asia, Africa, North America, South America, Antarctica, Europe, and Australia/Oceania.",
+          "explanation": "There are 7 continents on Earth.",
+          "term": "general"
+        },
+        {
+          "id": "geo_05",
+          "topic": "Continents & Oceans",
+          "question": "Which is the largest and deepest ocean in the world?",
+          "options": [
+            "Pacific Ocean",
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Arctic Ocean"
+          ],
+          "answer": "Pacific Ocean",
+          "hint": "Its name starts with P and means 'peaceful'.",
+          "explanation": "The Pacific Ocean is the largest of the five oceans (Pacific, Atlantic, Indian, Southern, Arctic).",
+          "term": "general"
+        },
+        {
+          "id": "geo_06",
+          "topic": "Continents & Oceans",
+          "question": "Which ocean separates the United Kingdom from North America?",
+          "options": [
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Southern Ocean",
+            "Arctic Ocean"
+          ],
+          "answer": "Atlantic Ocean",
+          "hint": "It lies to the west of the UK.",
+          "explanation": "The Atlantic Ocean lies between Europe/Africa and the Americas.",
+          "term": "general"
+        },
+        {
+          "id": "geo_07",
+          "topic": "Hot & Cold Places",
+          "question": "Why are countries near the Equator usually very hot all year round?",
+          "options": [
+            "The Equator gets the most direct sunlight from the Sun",
+            "They are closer to the North Pole",
+            "They are covered in glaciers",
+            "They have no oceans nearby"
+          ],
+          "answer": "The Equator gets the most direct sunlight from the Sun",
+          "hint": "The Equator is an imaginary line around the middle of Earth.",
+          "explanation": "Places near the Equator receive strong, direct sunlight all year, making them hot.",
+          "term": "general"
+        },
+        {
+          "id": "geo_08",
+          "topic": "Compass Directions",
+          "question": "If you face North and turn clockwise one quarter-turn to your right, which direction are you facing?",
+          "options": [
+            "East",
+            "West",
+            "South",
+            "North"
+          ],
+          "answer": "East",
+          "hint": "Remember: Naughty Elephants Squirt Water!",
+          "explanation": "Going clockwise around a compass: North → East → South → West.",
+          "term": "general"
+        },
+        {
+          "id": "geo_09",
+          "topic": "Human & Physical Features",
+          "question": "Which of these is a PHYSICAL geographical feature (made by nature, not people)?",
+          "options": [
+            "A river and a cliff",
+            "A bridge and a harbour",
+            "A shop and a motorway",
+            "A school and a castle"
+          ],
+          "answer": "A river and a cliff",
+          "hint": "Physical features are natural; human features are built by people.",
+          "explanation": "Rivers, cliffs, hills, seas, and beaches are physical features formed naturally.",
+          "term": "general"
+        },
+        {
+          "id": "geo_10",
+          "topic": "Human & Physical Features",
+          "question": "Gravesend has a town pier, a railway station, and a market. Are these human or physical features?",
+          "options": [
+            "Human features",
+            "Physical features",
+            "Weather patterns",
+            "Continents"
+          ],
+          "answer": "Human features",
+          "hint": "Did nature make them, or did people build them?",
+          "explanation": "Piers, stations, and markets were built by people, so they are human features.",
+          "term": "general"
+        },
+        {
+          "id": "geo_t3_01",
+          "term": 3,
+          "topic": "Term 3: Compass Directions (NSEW)",
+          "question": "On a compass rose, which letters stand for North, South, East, and West?",
+          "options": [
+            "N, S, E, W",
+            "A, B, C, D",
+            "L, R, U, D",
+            "M, T, W, F"
+          ],
+          "answer": "N, S, E, W",
+          "hint": "Take the first letter of each of the four main compass directions.",
+          "explanation": "North = N, South = S, East = E, and West = W."
+        },
+        {
+          "id": "geo_t3_02",
+          "term": 3,
+          "topic": "Term 3: Fieldwork & Drawing Maps of Real Places",
+          "question": "When you draw a map of your garden, park, or school grounds, what helps other people understand it?",
+          "options": [
+            "Labels and map symbols showing where things are",
+            "Covering the whole page in scribble",
+            "Leaving out every path and tree",
+            "Writing backwards in secret code"
+          ],
+          "answer": "Labels and map symbols showing where things are",
+          "hint": "Good maps use clear labels and symbols to show real places and habitats.",
+          "explanation": "Labels and symbols make a map clear and useful for showing features and habitats."
+        },
+        {
+          "id": "geo_t3_03",
+          "term": 3,
+          "topic": "Term 3: Ordnance Survey (OS) Maps & Map Symbols",
+          "question": "Why do Ordnance Survey (OS) maps use small symbols and pictures?",
+          "options": [
+            "To show lots of real-world features clearly without cluttering the map with long words",
+            "Because letters are banned on maps",
+            "To show what the weather will be next year",
+            "To make the map harder to read"
+          ],
+          "answer": "To show lots of real-world features clearly without cluttering the map with long words",
+          "hint": "Think about how a small icon can stand for a church, campsite, or viewpoint.",
+          "explanation": "Map symbols represent real features neatly and clearly on Ordnance Survey maps."
+        }
+      ]
+    },
+    {
+      "id": "maths",
+      "name": "Maths (Power Maths)",
+      "icon": "➕",
+      "description": "Year 2 Maths Mastery: Place value (tens & ones), addition & subtraction, 2s/5s/10s multiplication & division, fractions, money, time, measurement, and shapes.",
+      "questions": [
+        {
+          "id": "mat_01",
+          "topic": "Place Value",
+          "question": "In the number 74, what does the digit 7 stand for?",
+          "options": [
+            "7 tens (70)",
+            "7 ones (7)",
+            "7 hundreds (700)",
+            "17"
+          ],
+          "answer": "7 tens (70)",
+          "hint": "Look at the tens column on the left.",
+          "explanation": "74 is partitioned into 7 tens (70) and 4 ones (4).",
+          "term": "general"
+        },
+        {
+          "id": "mat_02",
+          "topic": "Place Value",
+          "question": "Which symbol goes in the gap: 58 ___ 85?",
+          "options": [
+            "< (is less than)",
+            "> (is greater than)",
+            "= (is equal to)",
+            "+"
+          ],
+          "answer": "< (is less than)",
+          "hint": "58 has 5 tens, while 85 has 8 tens.",
+          "explanation": "58 is smaller than 85, so 58 < 85.",
+          "term": "general"
+        },
+        {
+          "id": "mat_03",
+          "topic": "Addition & Subtraction",
+          "question": "If 14 + 6 = 20, what is 20 - 6?",
+          "options": [
+            "14",
+            "26",
+            "6",
+            "16"
+          ],
+          "answer": "14",
+          "hint": "Use the inverse (opposite) fact family!",
+          "explanation": "14, 6, and 20 belong to the same fact family: 20 - 6 = 14.",
+          "term": "general"
+        },
+        {
+          "id": "mat_04",
+          "topic": "Addition & Subtraction",
+          "question": "What is 35 + 24?",
+          "options": [
+            "59",
+            "51",
+            "69",
+            "49"
+          ],
+          "answer": "59",
+          "hint": "Add the tens (30 + 20 = 50) and add the ones (5 + 4 = 9).",
+          "explanation": "30 + 20 = 50, and 5 + 4 = 9. Together that makes 59.",
+          "term": "general"
+        },
+        {
+          "id": "mat_05",
+          "topic": "Multiplication & Division",
+          "question": "There are 6 bags with 5 apples in each bag. How many apples are there altogether?",
+          "options": [
+            "30",
+            "11",
+            "25",
+            "35"
+          ],
+          "answer": "30",
+          "hint": "Count in 5s six times: 5, 10, 15, 20, 25...",
+          "explanation": "6 × 5 = 30 apples.",
+          "term": "general"
+        },
+        {
+          "id": "mat_06",
+          "topic": "Multiplication & Division",
+          "question": "Share 18 stickers equally between 2 friends. How many stickers does each friend get?",
+          "options": [
+            "9",
+            "8",
+            "16",
+            "20"
+          ],
+          "answer": "9",
+          "hint": "Dividing by 2 is the same as finding half of 18.",
+          "explanation": "18 ÷ 2 = 9 stickers each.",
+          "term": "general"
+        },
+        {
+          "id": "mat_07",
+          "topic": "Fractions",
+          "question": "What is 1/4 (one quarter) of 12 sweets?",
+          "options": [
+            "3",
+            "4",
+            "6",
+            "2"
+          ],
+          "answer": "3",
+          "hint": "Split 12 into 4 equal groups (or halve it, then halve it again!).",
+          "explanation": "Half of 12 is 6, and half of 6 is 3. So 1/4 of 12 = 3.",
+          "term": "general"
+        },
+        {
+          "id": "mat_08",
+          "topic": "Money",
+          "question": "You have a 50p coin, a 20p coin, and a 5p coin. How much money do you have in total?",
+          "options": [
+            "75p",
+            "70p",
+            "85p",
+            "57p"
+          ],
+          "answer": "75p",
+          "hint": "Start with 50p, add 20p to get 70p, then add 5p.",
+          "explanation": "50p + 20p + 5p = 75p.",
+          "term": "general"
+        },
+        {
+          "id": "mat_09",
+          "topic": "Time",
+          "question": "On an analogue clock, the minute hand points to the 3 and the hour hand is just past the 4. What time is it?",
+          "options": [
+            "Quarter past 4",
+            "Quarter to 4",
+            "Half past 4",
+            "3 o'clock"
+          ],
+          "answer": "Quarter past 4",
+          "hint": "When the minute hand is on the 3, 15 minutes (one quarter of an hour) have gone past.",
+          "explanation": "The minute hand on 3 means 'quarter past', so the time is quarter past 4.",
+          "term": "general"
+        },
+        {
+          "id": "mat_10",
+          "topic": "2D & 3D Shapes",
+          "question": "How many faces, edges, and vertices does a cube have?",
+          "options": [
+            "6 faces, 12 edges, 8 vertices",
+            "4 faces, 6 edges, 4 vertices",
+            "6 faces, 8 edges, 12 vertices",
+            "1 curved surface, 0 vertices"
+          ],
+          "answer": "6 faces, 12 edges, 8 vertices",
+          "hint": "Think of a dice: it has 6 flat square faces and 8 corners (vertices).",
+          "explanation": "A cube has 6 square faces, 12 straight edges, and 8 vertices.",
+          "term": "general"
+        },
+        {
+          "id": "mat_11",
+          "topic": "Measurement & Statistics",
+          "question": "Which unit would you use to measure the length of a pencil?",
+          "options": [
+            "Centimetres (cm)",
+            "Kilograms (kg)",
+            "Litres (l)",
+            "Minutes (mins)"
+          ],
+          "answer": "Centimetres (cm)",
+          "hint": "Look at the numbers on a classroom ruler.",
+          "explanation": "Short lengths like a pencil are measured in centimetres (cm).",
+          "term": "general"
+        },
+        {
+          "id": "mat_12",
+          "topic": "Position & Direction",
+          "question": "Which 2D shape has 5 straight sides and 5 vertices?",
+          "options": [
+            "Pentagon",
+            "Hexagon",
+            "Octagon",
+            "Triangle"
+          ],
+          "answer": "Pentagon",
+          "hint": "Penta- means five!",
+          "explanation": "A pentagon has 5 sides and 5 vertices.",
+          "term": "general"
+        },
+        {
+          "id": "mat_t3_01",
+          "term": 3,
+          "topic": "Spring Week 1: Equal Groups & Multiplication (x)",
+          "question": "There are 4 plates with 2 biscuits on each plate. Which multiplication sentence matches this?",
+          "options": [
+            "4 × 2 = 8",
+            "4 + 2 = 6",
+            "4 - 2 = 2",
+            "8 ÷ 4 = 2"
+          ],
+          "answer": "4 × 2 = 8",
+          "hint": "4 equal groups of 2 can be written with the '×' symbol.",
+          "explanation": "4 groups of 2 equals 8, written as 4 × 2 = 8."
+        },
+        {
+          "id": "mat_t3_02",
+          "term": 3,
+          "topic": "Spring Week 2: Arrays, Doubles & 2, 5, 10 Times Tables",
+          "question": "An array has 3 rows with 5 stars in each row. How many stars are there in total?",
+          "options": [
+            "15",
+            "8",
+            "10",
+            "12"
+          ],
+          "answer": "15",
+          "hint": "Count in 5s three times: 5, 10, 15.",
+          "explanation": "3 rows of 5 = 3 × 5 = 15 stars."
+        },
+        {
+          "id": "mat_t3_03",
+          "term": 3,
+          "topic": "Spring Week 2: Doubles",
+          "question": "What is double 9?",
+          "options": [
+            "18",
+            "11",
+            "16",
+            "20"
+          ],
+          "answer": "18",
+          "hint": "Doubling means adding the same number to itself (9 + 9) or multiplying by 2.",
+          "explanation": "Double 9 is 9 + 9 = 18 (or 2 × 9 = 18)."
+        },
+        {
+          "id": "mat_t3_04",
+          "term": 3,
+          "topic": "Spring Week 3: Sharing, Grouping & Odd/Even",
+          "question": "Which of these numbers is an ODD number?",
+          "options": [
+            "17",
+            "12",
+            "20",
+            "6"
+          ],
+          "answer": "17",
+          "hint": "Even numbers end in 0, 2, 4, 6, or 8 and can be shared into two equal whole groups.",
+          "explanation": "17 is odd because it ends in 7 and leaves 1 left over when shared equally between 2."
+        },
+        {
+          "id": "mat_t3_05",
+          "term": 3,
+          "topic": "Spring Week 4: Divide by 2, 5 and 10",
+          "question": "What is 25 ÷ 5?",
+          "options": [
+            "5",
+            "20",
+            "10",
+            "4"
+          ],
+          "answer": "5",
+          "hint": "How many groups of 5 make 25? Count in 5s up to 25.",
+          "explanation": "Five 5s make 25 (5 × 5 = 25), so 25 ÷ 5 = 5."
+        },
+        {
+          "id": "mat_t3_06",
+          "term": 3,
+          "topic": "Spring Week 5 & 6: Tally Charts, Pictograms & Block Diagrams",
+          "question": "In a pictogram where 1 star = 5 points, how many points do 3 stars show?",
+          "options": [
+            "15 points",
+            "8 points",
+            "3 points",
+            "10 points"
+          ],
+          "answer": "15 points",
+          "hint": "Each star stands for 5, so count in 5s three times.",
+          "explanation": "3 stars × 5 points each = 15 points."
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English (SPaG & Phonics)",
+      "icon": "📖",
+      "description": "Year 2 English: Sentence types, word classes (nouns, verbs, adjectives, adverbs), apostrophes, suffixes, homophones, and Twinkl Phonics Level 6 patterns.",
+      "questions": [
+        {
+          "id": "eng_01",
+          "topic": "Sentence Types",
+          "question": "What type of sentence is: 'How amazing that castle looks!'?",
+          "options": [
+            "An exclamation",
+            "A question",
+            "A command",
+            "A list"
+          ],
+          "answer": "An exclamation",
+          "hint": "It begins with 'How' and ends with an exclamation mark (!).",
+          "explanation": "Exclamation sentences start with 'What' or 'How' and end with an exclamation mark.",
+          "term": "general"
+        },
+        {
+          "id": "eng_02",
+          "topic": "Word Classes",
+          "question": "In the sentence 'The brave knight rode quickly.', which word is an ADVERB?",
+          "options": [
+            "quickly",
+            "brave",
+            "knight",
+            "rode"
+          ],
+          "answer": "quickly",
+          "hint": "Adverbs often end in -ly and describe how a verb is done.",
+          "explanation": "'Quickly' is an adverb because it tells us how the knight rode.",
+          "term": "general"
+        },
+        {
+          "id": "eng_03",
+          "topic": "Word Classes",
+          "question": "Which word in 'The shiny golden coin rolled away' is an ADJECTIVE?",
+          "options": [
+            "shiny",
+            "coin",
+            "rolled",
+            "away"
+          ],
+          "answer": "shiny",
+          "hint": "Adjectives are describing words that tell us more about a noun.",
+          "explanation": "'Shiny' (and 'golden') are adjectives describing the noun 'coin'.",
+          "term": "general"
+        },
+        {
+          "id": "eng_04",
+          "topic": "Conjunctions",
+          "question": "Choose the best conjunction to join these clauses: 'I took my umbrella ___ it was raining.'",
+          "options": [
+            "because",
+            "or",
+            "but",
+            "when"
+          ],
+          "answer": "because",
+          "hint": "We need a subordinating conjunction that explains the reason why.",
+          "explanation": "'Because' explains the reason for taking the umbrella.",
+          "term": "general"
+        },
+        {
+          "id": "eng_05",
+          "topic": "Apostrophes",
+          "question": "Which contraction correctly shortens the two words 'do not'?",
+          "options": [
+            "don't",
+            "do'nt",
+            "dont'",
+            "d'not"
+          ],
+          "answer": "don't",
+          "hint": "The apostrophe takes the place of the missing letter 'o' in 'not'.",
+          "explanation": "In 'don't', the apostrophe replaces the missing 'o' from 'not'.",
+          "term": "general"
+        },
+        {
+          "id": "eng_06",
+          "topic": "Apostrophes",
+          "question": "Which sentence uses a singular possessive apostrophe correctly?",
+          "options": [
+            "The dog's bone was buried in the garden.",
+            "The dogs' bone was buried in the garden.",
+            "The dog's were barking loudly.",
+            "The dogs bone's was buried."
+          ],
+          "answer": "The dog's bone was buried in the garden.",
+          "hint": "The bone belongs to one dog.",
+          "explanation": "Adding 's (dog's) shows that the bone belongs to one dog.",
+          "term": "general"
+        },
+        {
+          "id": "eng_07",
+          "topic": "Suffixes & Spelling",
+          "question": "Add the suffix '-ful' to the root word 'care'. Which spelling is correct?",
+          "options": [
+            "careful",
+            "carefull",
+            "carful",
+            "carefulle"
+          ],
+          "answer": "careful",
+          "hint": "The suffix '-ful' only has one 'l' at the end!",
+          "explanation": "The suffix '-ful' is spelled with a single 'l': careful.",
+          "term": "general"
+        },
+        {
+          "id": "eng_08",
+          "topic": "Phonics & Spelling",
+          "question": "Which word has a silent 'k' at the beginning?",
+          "options": [
+            "knight",
+            "kite",
+            "king",
+            "kitten"
+          ],
+          "answer": "knight",
+          "hint": "In 'kn' words, the 'k' is silent so it sounds like 'night'.",
+          "explanation": "In Year 2 phonics, 'kn' makes the /n/ sound, as in knight, knee, and knock.",
+          "term": "general"
+        },
+        {
+          "id": "eng_09",
+          "topic": "Homophones",
+          "question": "Choose the right homophone: 'We walked along the sandy ___ by the ocean.'",
+          "options": [
+            "sea",
+            "see",
+            "seed",
+            "seat"
+          ],
+          "answer": "sea",
+          "hint": "One means the ocean water, and the other means looking with your eyes.",
+          "explanation": "'Sea' is the salty water; 'see' is what you do with your eyes.",
+          "term": "general"
+        },
+        {
+          "id": "eng_10",
+          "topic": "Tense",
+          "question": "Which sentence is written in the PAST tense?",
+          "options": [
+            "Ivaan painted a bright rocket yesterday.",
+            "Ivaan is painting a bright rocket.",
+            "Ivaan paints a bright rocket.",
+            "Ivaan will paint a rocket tomorrow."
+          ],
+          "answer": "Ivaan painted a bright rocket yesterday.",
+          "hint": "Look for the '-ed' verb ending showing it already happened.",
+          "explanation": "'Painted' and 'yesterday' show the action happened in the past.",
+          "term": "general"
+        },
+        {
+          "id": "eng_t3_01",
+          "term": 3,
+          "topic": "Class Text: The Diary of a Killer Cat (Predictions & Inference)",
+          "question": "In 'The Diary of a Killer Cat' by Anne Fine, Tuffy is a cat who brings home dead birds and mice. What might happen next when Sophie and Dad see what Tuffy has left on the kitchen floor?",
+          "options": [
+            "Sophie might feel upset and Dad might get cross with Tuffy",
+            "Tuffy will start doing their homework",
+            "The cat will turn into a goldfish",
+            "They will move to the Moon immediately"
+          ],
+          "answer": "Sophie might feel upset and Dad might get cross with Tuffy",
+          "hint": "Use clues from the story about how family members react to Tuffy's 'presents'.",
+          "explanation": "Making a prediction means using clues from the story and what you know about real life to guess what could happen next."
+        },
+        {
+          "id": "eng_t3_02",
+          "term": 3,
+          "topic": "Writing Genres: Diary Entry, Persuasion, Instructions & Report",
+          "question": "Which piece of writing explains step-by-step how to care for or clean a pet rabbit?",
+          "options": [
+            "Instructions",
+            "A persuasion letter",
+            "A diary entry",
+            "A poem"
+          ],
+          "answer": "Instructions",
+          "hint": "Think about clear steps and bossy (imperative) verbs like 'fill', 'gently', or 'check'.",
+          "explanation": "Instructions tell the reader step-by-step how to do something."
+        },
+        {
+          "id": "eng_t3_03",
+          "term": 3,
+          "topic": "Conjunctions (Coordinating & Subordinating)",
+          "question": "Which sentence uses 'because' correctly to explain a reason?",
+          "options": [
+            "Tuffy hid under the bed because he heard footsteps.",
+            "Tuffy hid under the bed because or he heard footsteps.",
+            "Because Tuffy hid under the bed.",
+            "Tuffy because hid under the bed."
+          ],
+          "answer": "Tuffy hid under the bed because he heard footsteps.",
+          "hint": "'Because' links an action to the reason why it happened.",
+          "explanation": "'Because' is a subordinating conjunction that explains why Tuffy hid."
+        },
+        {
+          "id": "eng_t3_04",
+          "term": 3,
+          "topic": "GPAS: Nouns, Adjectives & Verbs",
+          "question": "In the sentence 'The fluffy cat pounced silently', which word is a VERB?",
+          "options": [
+            "pounced",
+            "fluffy",
+            "cat",
+            "silently"
+          ],
+          "answer": "pounced",
+          "hint": "A verb is an action or 'doing' word.",
+          "explanation": "'Pounced' is the verb because it shows the action the cat did."
+        },
+        {
+          "id": "eng_t3_05",
+          "term": 3,
+          "topic": "GPAS: Four Sentence Types",
+          "question": "Which sentence is a COMMAND (telling someone to do something)?",
+          "options": [
+            "Close the back door quietly.",
+            "Did Tuffy catch a mouse?",
+            "What a messy kitchen this is!",
+            "Tuffy is sleeping on the rug."
+          ],
+          "answer": "Close the back door quietly.",
+          "hint": "A command often starts with an imperative (bossy) verb like 'Close', 'Fetch', or 'Sit'.",
+          "explanation": "'Close the back door quietly.' is a command telling someone what to do."
+        }
+      ]
+    },
+    {
+      "id": "computing",
+      "name": "Computing & Online Safety",
+      "icon": "💻",
+      "description": "Year 2 Computing: Algorithms, debugging, computer systems (IT around us), data handling, and staying safe online.",
+      "questions": [
+        {
+          "id": "com_01",
+          "topic": "Algorithms & Coding",
+          "question": "What is an 'algorithm' in computing?",
+          "options": [
+            "A clear set of step-by-step instructions to solve a problem",
+            "A broken keyboard",
+            "A type of computer screen",
+            "A password made of numbers"
+          ],
+          "answer": "A clear set of step-by-step instructions to solve a problem",
+          "hint": "Like a recipe or directions to move a Bee-Bot across a mat!",
+          "explanation": "An algorithm is a precise sequence of step-by-step instructions.",
+          "term": "general"
+        },
+        {
+          "id": "com_02",
+          "topic": "Algorithms & Coding",
+          "question": "If your Bee-Bot robot turns left instead of right, what do you need to do to your code?",
+          "options": [
+            "Debug it (find and fix the mistake)",
+            "Throw the robot away",
+            "Turn off the classroom lights",
+            "Type faster"
+          ],
+          "answer": "Debug it (find and fix the mistake)",
+          "hint": "In computing, a mistake in a program is called a 'bug'.",
+          "explanation": "Debugging means finding and fixing errors in an algorithm or program.",
+          "term": "general"
+        },
+        {
+          "id": "com_03",
+          "topic": "Information Technology Around Us",
+          "question": "Which of these everyday objects uses Information Technology (IT) inside it?",
+          "options": [
+            "A supermarket barcode scanner and self-checkout",
+            "A wooden broom",
+            "A ceramic mug",
+            "A paper notebook"
+          ],
+          "answer": "A supermarket barcode scanner and self-checkout",
+          "hint": "Think about devices that process digital information.",
+          "explanation": "Barcode scanners, traffic lights, tablets, and chip-and-PIN machines all use IT.",
+          "term": "general"
+        },
+        {
+          "id": "com_04",
+          "topic": "Online Safety",
+          "question": "What should you do if something pops up on your tablet or computer that makes you feel worried or unsure?",
+          "options": [
+            "Tell a trusted adult straight away",
+            "Click on every button to see what happens",
+            "Share your home address and school name",
+            "Keep it a secret forever"
+          ],
+          "answer": "Tell a trusted adult straight away",
+          "hint": "A parent, carer, or teacher can always help keep you safe online.",
+          "explanation": "Always tell a trusted adult if anything online worries, upsets, or confuses you.",
+          "term": "general"
+        },
+        {
+          "id": "com_05",
+          "topic": "Data & Pictograms",
+          "question": "On a class pictogram where 1 smiley face = 2 children, how many children do 4 smiley faces represent?",
+          "options": [
+            "8 children",
+            "4 children",
+            "6 children",
+            "2 children"
+          ],
+          "answer": "8 children",
+          "hint": "Count in 2s four times: 2, 4, 6...",
+          "explanation": "4 symbols × 2 children per symbol = 8 children.",
+          "term": "general"
+        },
+        {
+          "id": "com_t3_01",
+          "term": 3,
+          "topic": "Term 3: E-Safety (Goldilocks Online Safety)",
+          "question": "In online safety stories like 'Goldilocks', why is it important to ask a grown-up before going to new websites or sharing details?",
+          "options": [
+            "A trusted adult helps check that sites are safe and age-appropriate",
+            "Because grown-ups like taking all the tablets",
+            "So you can never learn anything new",
+            "Because computers turn off if you ask"
+          ],
+          "answer": "A trusted adult helps check that sites are safe and age-appropriate",
+          "hint": "Think about finding what is safe and 'just right' with a trusted adult's help.",
+          "explanation": "Checking with a trusted adult helps keep you safe online."
+        },
+        {
+          "id": "com_t3_02",
+          "term": 3,
+          "topic": "Term 3: Digital Images & Pixels",
+          "question": "What is a 'pixel' in a digital image?",
+          "options": [
+            "One tiny square of colour that helps make up a digital picture",
+            "A type of computer mouse",
+            "A song played on a speaker",
+            "A printed book page"
+          ],
+          "answer": "One tiny square of colour that helps make up a digital picture",
+          "hint": "If you zoom in really closely on a screen picture, you can see tiny squares!",
+          "explanation": "Digital images are made of lots of tiny coloured squares called pixels."
+        },
+        {
+          "id": "com_t3_03",
+          "term": 3,
+          "topic": "Term 3: Taking and Editing Digital Images",
+          "question": "Which tool would you use in a photo editor to trim away extra edges of a picture?",
+          "options": [
+            "Crop",
+            "Volume up",
+            "Spellcheck",
+            "Print"
+          ],
+          "answer": "Crop",
+          "hint": "It starts with 'C' and frames the part of the photo you want to keep.",
+          "explanation": "Cropping trims a photo to keep the area and framing you want."
+        }
+      ]
+    },
+    {
+      "id": "re_and_values",
+      "name": "RE & School Values",
+      "icon": "🤝",
+      "description": "Year 2 Religious Education & Chantry RECIPE Values: Respect, Equity, Collaboration, Independence, Perseverance, Enjoyment, and world faiths.",
+      "questions": [
+        {
+          "id": "val_01",
+          "topic": "Chantry RECIPE Values",
+          "question": "When a puzzle or maths question feels tricky, which Chantry value helps you keep trying without giving up?",
+          "options": [
+            "Perseverance",
+            "Impatience",
+            "Guessing quickly",
+            "Giving up"
+          ],
+          "answer": "Perseverance",
+          "hint": "It means sticking with a challenge even when it is hard.",
+          "explanation": "Perseverance means keeping going and trying different strategies when learning feels challenging.",
+          "term": "general"
+        },
+        {
+          "id": "val_02",
+          "topic": "Chantry RECIPE Values",
+          "question": "What does 'Collaboration' mean in the classroom?",
+          "options": [
+            "Working together kindly, sharing ideas, and listening to others",
+            "Doing everything by yourself without talking",
+            "Hiding your work from your partner",
+            "Only letting one person have a turn"
+          ],
+          "answer": "Working together kindly, sharing ideas, and listening to others",
+          "hint": "Co- means 'together'!",
+          "explanation": "Collaboration is working together as a team and respecting everyone's ideas.",
+          "term": "general"
+        },
+        {
+          "id": "val_03",
+          "topic": "Religious Education",
+          "question": "Which special building is a place of worship for Sikhs (including the famous Gurdwara in Gravesend)?",
+          "options": [
+            "A Gurdwara",
+            "A Synagogue",
+            "A Mosque",
+            "A Church"
+          ],
+          "answer": "A Gurdwara",
+          "hint": "Gravesend has one of the largest ones in Europe!",
+          "explanation": "Sikhs worship in a Gurdwara, where everyone is welcomed and free food (langar) is shared.",
+          "term": "general"
+        },
+        {
+          "id": "val_04",
+          "topic": "Religious Education",
+          "question": "What is the holy book of Islam called?",
+          "options": [
+            "The Qur'an",
+            "The Torah",
+            "The Bible",
+            "The Vedas"
+          ],
+          "answer": "The Qur'an",
+          "hint": "Muslims treat this book with great respect and wash before reading it.",
+          "explanation": "The Qur'an is the sacred holy book for Muslims.",
+          "term": "general"
+        },
+        {
+          "id": "val_05",
+          "topic": "Religious Education",
+          "question": "Why do Christians celebrate Easter in spring?",
+          "options": [
+            "To remember Jesus rising from the dead and new life",
+            "To celebrate the start of winter snow",
+            "To celebrate Bonfire Night",
+            "To mark the first day of school"
+          ],
+          "answer": "To remember Jesus rising from the dead and new life",
+          "hint": "Eggs and spring flowers are symbols of new life.",
+          "explanation": "Easter is an important Christian festival celebrating Jesus' resurrection and new life.",
+          "term": "general"
+        },
+        {
+          "id": "val_t3_01",
+          "term": 3,
+          "topic": "Term 3 RE: Judaism & Pesach (Passover)",
+          "question": "What Jewish festival is also called Pesach and remembers the Israelites' journey to freedom from Egypt?",
+          "options": [
+            "Passover",
+            "Diwali",
+            "Harvest Festival",
+            "Eid al-Fitr"
+          ],
+          "answer": "Passover",
+          "hint": "It starts with P and is celebrated in spring.",
+          "explanation": "Pesach (Passover) is an important Jewish festival celebrating freedom."
+        },
+        {
+          "id": "val_t3_02",
+          "term": 3,
+          "topic": "Term 3 RE: The Seder Meal & Seder Plate",
+          "question": "What is the special meal and service at the start of Passover called?",
+          "options": [
+            "The Seder meal",
+            "A bonfire supper",
+            "A harvest picnic",
+            "A birthday feast"
+          ],
+          "answer": "The Seder meal",
+          "hint": "Families use a special plate with symbolic foods during this meal.",
+          "explanation": "The Seder meal is a special Passover meal where families share symbolic foods and tell the story."
+        },
+        {
+          "id": "val_t3_03",
+          "term": 3,
+          "topic": "Term 3 RE: The Four Questions of Passover",
+          "question": "Why do children ask 'The Four Questions' during the Passover Seder?",
+          "options": [
+            "To ask why this night is different from other nights and learn the story behind the traditions",
+            "To score points in a maths test",
+            "To decide what time bedtime is",
+            "To name all the planets"
+          ],
+          "answer": "To ask why this night is different from other nights and learn the story behind the traditions",
+          "hint": "Asking questions helps children remember and understand why special foods and actions are used.",
+          "explanation": "The Four Questions help explain why Passover customs are special and connect children to the story."
+        }
+      ]
+    },
+    {
+      "id": "art_dt_music",
+      "name": "Art, DT & Music",
+      "icon": "🎨",
+      "description": "Year 2 Creative Arts & Design Technology: Primary/secondary colours, wheels & axles, healthy food, and musical rhythm & pitch.",
+      "questions": [
+        {
+          "id": "art_01",
+          "topic": "Art & Design",
+          "question": "Which three colours are the PRIMARY colours that cannot be made by mixing other paints?",
+          "options": [
+            "Red, yellow, and blue",
+            "Green, orange, and purple",
+            "Black, white, and grey",
+            "Pink, brown, and silver"
+          ],
+          "answer": "Red, yellow, and blue",
+          "hint": "You mix these three to make orange, green, and purple!",
+          "explanation": "Red, yellow, and blue are the three primary colours.",
+          "term": "general"
+        },
+        {
+          "id": "art_02",
+          "topic": "Art & Design",
+          "question": "If you mix blue paint and yellow paint together, which secondary colour do you make?",
+          "options": [
+            "Green",
+            "Purple",
+            "Orange",
+            "Pink"
+          ],
+          "answer": "Green",
+          "hint": "Think of the colour of grass and leaves.",
+          "explanation": "Blue + yellow = green.",
+          "term": "general"
+        },
+        {
+          "id": "art_03",
+          "topic": "Design & Technology",
+          "question": "In Design & Technology, what part connects two wheels so they can spin smoothly on a toy fire engine?",
+          "options": [
+            "An axle",
+            "A paintbrush",
+            "A zip",
+            "A bookmark"
+          ],
+          "answer": "An axle",
+          "hint": "It is a rod that passes through the centre of the wheels.",
+          "explanation": "Wheels and axles work together to let vehicles roll smoothly.",
+          "term": "general"
+        },
+        {
+          "id": "art_04",
+          "topic": "Music",
+          "question": "In music, what does 'tempo' mean?",
+          "options": [
+            "The speed of the music (fast or slow)",
+            "How loud or quiet the music is",
+            "The colour of the instrument",
+            "The name of the singer"
+          ],
+          "answer": "The speed of the music (fast or slow)",
+          "hint": "Think of a cheetah (fast tempo) vs. a tortoise (slow tempo).",
+          "explanation": "Tempo is the speed or pace of a piece of music.",
+          "term": "general"
+        },
+        {
+          "id": "art_t3_01",
+          "term": 3,
+          "topic": "Term 3 Art: Tone, Drawing Mediums & Georgia O'Keeffe",
+          "question": "In art, what does 'tone' mean when you draw with pencils, chalk, or pastels?",
+          "options": [
+            "How light or dark a colour or shading is",
+            "How loud a drum sounds",
+            "How heavy a ruler feels",
+            "How fast a clock ticks"
+          ],
+          "answer": "How light or dark a colour or shading is",
+          "hint": "Pressing lightly makes a lighter tone; pressing firmer can make a darker tone.",
+          "explanation": "Tone refers to how light or dark shading and colours look in a drawing."
+        },
+        {
+          "id": "art_t3_02",
+          "term": 3,
+          "topic": "Term 3 Art: Georgia O'Keeffe",
+          "question": "What were the artist Georgia O'Keeffe's paintings especially famous for?",
+          "options": [
+            "Large, close-up paintings of flowers and natural shapes",
+            "Tiny postage stamps only",
+            "Lego castles",
+            "Comic strips about robots"
+          ],
+          "answer": "Large, close-up paintings of flowers and natural shapes",
+          "hint": "She zoomed right in on flowers so you could see their petals and shapes up close!",
+          "explanation": "Georgia O'Keeffe is famous for bold, close-up artworks of flowers and nature."
+        },
+        {
+          "id": "art_t3_03",
+          "term": 3,
+          "topic": "Term 3 DT: Making a Minibeast Hotel",
+          "question": "When making a minibeast hotel in Design & Technology, why is it helpful to draw a plan and choose recycled materials first?",
+          "options": [
+            "To design the shelter, pick safe suitable materials, and check how it works afterwards",
+            "So you never have to look at what you made",
+            "Because minibeasts only live inside glass jars",
+            "So you can throw away tools without using them"
+          ],
+          "answer": "To design the shelter, pick safe suitable materials, and check how it works afterwards",
+          "hint": "In DT, you design, make with suitable/recycled materials, and then evaluate your project.",
+          "explanation": "Planning, choosing suitable materials, building safely, and evaluating are key steps in a DT project."
+        },
+        {
+          "id": "art_t3_04",
+          "term": 3,
+          "topic": "Term 3 Music: Graphic Notation, Body Percussion & BSL",
+          "question": "What is 'graphic notation' in music?",
+          "options": [
+            "Using drawings, shapes, or symbols to show sounds, rhythm, or beat",
+            "Playing a piano with your elbows",
+            "Tuning a guitar with a screwdriver",
+            "Recording a video on a phone"
+          ],
+          "answer": "Using drawings, shapes, or symbols to show sounds, rhythm, or beat",
+          "hint": "You can draw lines, dots, or pictures to match the rhythm of music.",
+          "explanation": "Graphic notation uses visual marks or symbols to represent musical sounds and rhythms."
+        },
+        {
+          "id": "art_t3_05",
+          "term": 3,
+          "topic": "Term 3 PSHE: Me, You and Us!",
+          "question": "In PSHE topics like 'Team Player', 'Community Care', and 'Belonging', what helps a team or community work well together?",
+          "options": [
+            "Listening, helping others, taking turns, and caring for shared spaces",
+            "Ignoring everyone else's feelings",
+            "Refusing to share equipment",
+            "Blaming others whenever something is hard"
+          ],
+          "answer": "Listening, helping others, taking turns, and caring for shared spaces",
+          "hint": "Think about how a good team player treats others in class and in the community.",
+          "explanation": "Being a good team player and caring for the community means listening, helping, and belonging together."
+        }
+      ]
+    },
+    {
+      "id": "bonus_interests",
+      "name": "Explorer Bonus: Elements & World Capitals",
+      "icon": "⚗️",
+      "description": "Ivaan's Favourite Challenge Zone: Periodic Table symbols linked to real-world materials and World Capitals linked to continents!",
+      "questions": [
+        {
+          "id": "bon_01",
+          "topic": "Periodic Table & Real Materials",
+          "question": "Which element has the symbol 'Au' and is a shiny yellow metal used for jewellery and medals?",
+          "options": [
+            "Gold",
+            "Silver",
+            "Oxygen",
+            "Helium"
+          ],
+          "answer": "Gold",
+          "hint": "Its symbol comes from the Latin word 'aurum'.",
+          "explanation": "Au is Gold (atomic number 79)—a shiny, non-rusting metal.",
+          "term": "general"
+        },
+        {
+          "id": "bon_02",
+          "topic": "Periodic Table & Real Materials",
+          "question": "Which gas in the Periodic Table has the symbol 'O' (atomic number 8) and is needed by humans and animals to breathe?",
+          "options": [
+            "Oxygen",
+            "Neon",
+            "Iron",
+            "Carbon"
+          ],
+          "answer": "Oxygen",
+          "hint": "It starts with the letter O!",
+          "explanation": "Oxygen (O) is an invisible gas in the air that all animals need to survive.",
+          "term": "general"
+        },
+        {
+          "id": "bon_03",
+          "topic": "Periodic Table & Real Materials",
+          "question": "Which metal has the symbol 'Fe' (atomic number 26) and is used to make strong steel bridges and magnets?",
+          "options": [
+            "Iron",
+            "Helium",
+            "Sodium",
+            "Chlorine"
+          ],
+          "answer": "Iron",
+          "hint": "Its symbol comes from 'ferrum', and it is a magnetic metal!",
+          "explanation": "Fe is Iron—a strong, magnetic metal used in construction and tools.",
+          "term": "general"
+        },
+        {
+          "id": "bon_04",
+          "topic": "Periodic Table & Real Materials",
+          "question": "Which super-light gas has the symbol 'He' (atomic number 2) and makes party balloons float up in the air?",
+          "options": [
+            "Helium",
+            "Hydrogen",
+            "Copper",
+            "Lead"
+          ],
+          "answer": "Helium",
+          "hint": "It is the second element on the Periodic Table.",
+          "explanation": "Helium (He) is lighter than air, so helium-filled balloons float upwards.",
+          "term": "general"
+        },
+        {
+          "id": "bon_05",
+          "topic": "Periodic Table & Real Materials",
+          "question": "Which orange-brown metal has the symbol 'Cu' (atomic number 29) and is used inside electrical wires?",
+          "options": [
+            "Copper",
+            "Carbon",
+            "Calcium",
+            "Cobalt"
+          ],
+          "answer": "Copper",
+          "hint": "1p and 2p coins are plated with this shiny reddish-brown metal!",
+          "explanation": "Copper (Cu) conducts electricity brilliantly and is used in wires and coins.",
+          "term": "general"
+        },
+        {
+          "id": "bon_06",
+          "topic": "World Capitals & Continents",
+          "question": "What is the capital city of France, which sits in the continent of Europe?",
+          "options": [
+            "Paris",
+            "Madrid",
+            "Rome",
+            "Berlin"
+          ],
+          "answer": "Paris",
+          "hint": "You can take the Eurostar train there and see the Eiffel Tower!",
+          "explanation": "Paris is the capital city of France in Europe.",
+          "term": "general"
+        },
+        {
+          "id": "bon_07",
+          "topic": "World Capitals & Continents",
+          "question": "New Delhi is the capital city of which huge country in Asia?",
+          "options": [
+            "India",
+            "Japan",
+            "Brazil",
+            "Australia"
+          ],
+          "answer": "India",
+          "hint": "It is located in South Asia.",
+          "explanation": "New Delhi is the capital of India, in the continent of Asia.",
+          "term": "general"
+        },
+        {
+          "id": "bon_08",
+          "topic": "World Capitals & Continents",
+          "question": "Tokyo is the capital city of Japan. Which continent is Japan in?",
+          "options": [
+            "Asia",
+            "Europe",
+            "Africa",
+            "South America"
+          ],
+          "answer": "Asia",
+          "hint": "Japan is an island nation in East Asia.",
+          "explanation": "Tokyo is the capital of Japan, which is part of Asia.",
+          "term": "general"
+        },
+        {
+          "id": "bon_09",
+          "topic": "World Capitals & Continents",
+          "question": "What is the capital city of Australia?",
+          "options": [
+            "Canberra",
+            "Sydney",
+            "Melbourne",
+            "Perth"
+          ],
+          "answer": "Canberra",
+          "hint": "It is not Sydney or Melbourne—it starts with C!",
+          "explanation": "Canberra is the capital city of Australia.",
+          "term": "general"
+        },
+        {
+          "id": "bon_10",
+          "topic": "World Capitals & Continents",
+          "question": "Cairo is the capital city of Egypt. Which continent is Egypt in?",
+          "options": [
+            "Africa",
+            "Europe",
+            "South America",
+            "Antarctica"
+          ],
+          "answer": "Africa",
+          "hint": "The River Nile flows through Egypt in north-east Africa.",
+          "explanation": "Cairo is the capital of Egypt, located in Africa.",
+          "term": "general"
+        }
+      ]
+    }
+  ]
+}

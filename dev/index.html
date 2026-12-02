@@ -279,6 +279,13 @@
         .tile.science .tile-eyebrow { color: #6d28d9; }
         .tile.science .tile-subtitle { color: #6e6e73; }
 
+        .tile.school {
+            background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
+            color: #1d1d1f;
+        }
+        .tile.school .tile-eyebrow { color: #1d4ed8; }
+        .tile.school .tile-subtitle { color: #6e6e73; }
+
         /* ───── Card Grid ───── */
         .card-grid {
             display: grid;
@@ -375,6 +382,9 @@
 
         .card.science .card-icon { background: #f5f3ff; }
         .card.science .card-badge { color: #6d28d9; background: #f5f3ff; }
+
+        .card.school .card-icon { background: #dbeafe; }
+        .card.school .card-badge { color: #1e40af; background: #dbeafe; }
 
         /* ───── CTA link beneath cards ───── */
         .tile-cta {
@@ -594,11 +604,30 @@
         </div>
     </section>
 
+    <!-- ─── School Curriculum ─── -->
+    <section class="tile school" id="school">
+        <div class="tile-inner">
+            <p class="tile-eyebrow reveal">School Curriculum</p>
+            <h2 class="reveal reveal-delay-1">Learn what's in class.</h2>
+            <p class="tile-subtitle reveal reveal-delay-2">Year 2 questions that follow Ivaan's school topics, term by term. Pick a subject or mix them all.</p>
+
+            <div class="card-grid" id="school-grid">
+                <a href="landing/school-curriculum.html" class="card school reveal" id="card-curriculum">
+                    <div class="card-icon">🏫</div>
+                    <div class="card-title">All Subjects</div>
+                    <div class="card-desc">Choose a subject &amp; term</div>
+                    <div class="card-badge" id="best-curriculum"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- ─── Footer ─── -->
     <footer class="site-footer">
         <p>Ivaan's Learning Centre &middot; Built with ❤️ &middot; <a href="index.html">Refresh</a></p>
     </footer>
 
+    <script src="landing/questions/curriculum/loader.js"></script>
     <script>
         /* ── Scroll-reveal observer ── */
         const revealEls = document.querySelectorAll('.reveal');
@@ -658,6 +687,7 @@
             { id: 'best-nonverbal',      key: 'ivaan_best_nonverbal' },
             { id: 'best-flags',          key: 'ivaan_best_flags' },
             { id: 'best-periodic',       key: 'ivaan_best_periodic' },
+            { id: 'best-curriculum',     key: 'ivaan_best_curriculum' },
         ];
 
         GAME_KEYS.forEach(({ id, key }) => {
@@ -670,6 +700,27 @@
                 }
             }
         });
+
+        /* ── School curriculum: one card per subject, built from the JSON files ── */
+        loadCurriculum('landing/questions/curriculum/').then(subjects => {
+            const grid = document.getElementById('school-grid');
+            subjects.forEach(s => {
+                const a = document.createElement('a');
+                a.className = 'card school reveal visible';
+                a.href = `landing/school-curriculum.html?subject=${encodeURIComponent(s.id)}&start=1`;
+                const icon = document.createElement('div');
+                icon.className = 'card-icon';
+                icon.textContent = s.icon;
+                const title = document.createElement('div');
+                title.className = 'card-title';
+                title.textContent = s.name;
+                const desc = document.createElement('div');
+                desc.className = 'card-desc';
+                desc.textContent = `${s.questions.length} questions`;
+                a.append(icon, title, desc);
+                grid.appendChild(a);
+            });
+        }).catch(() => { /* JSON can't load (e.g. opened from file://) — the All Subjects card still works */ });
     </script>
 </body>
 </html>

@@ -106,6 +106,12 @@
             <div class="desc">Guess the country!</div>
             <span class="best-badge" id="best-flags"></span>
         </a>
+        <a href="school-curriculum.html" class="card verbal">
+            <span class="icon">🏫</span>
+            <div class="title">School Curriculum</div>
+            <div class="desc">Year 2 class topics</div>
+            <span class="best-badge" id="best-curriculum"></span>
+        </a>
     </div>
 
     <footer>
@@ -121,6 +127,7 @@
         { id: 'best-verbal',         key: 'ivaan_best_verbal' },
         { id: 'best-nonverbal',      key: 'ivaan_best_nonverbal' },
         { id: 'best-flags',          key: 'ivaan_best_flags' },
+        { id: 'best-curriculum',     key: 'ivaan_best_curriculum' },
     ];
     GAME_KEYS.forEach(({ id, key }) => {
         const saved = JSON.parse(localStorage.getItem(key) || 'null');
