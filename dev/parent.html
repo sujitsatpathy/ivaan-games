@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="icons/parent-180.png">
     <link rel="icon" type="image/png" href="icons/parent-192.png">
     <script src="sync.js"></script>
-    <script src="pwa.js" defer></script>
+    <script src="pwa.js"></script>
     <style>
         :root {
             color-scheme: light;
@@ -121,20 +121,6 @@
 </header>
 
 <div class="wrap">
-    <!-- Sign in -->
-    <div id="login-view" class="card login hidden">
-        <h2>Parent sign-in</h2>
-        <p class="hint">Use the email and password you created in Supabase (Authentication → Users).</p>
-        <form id="login-form">
-            <label for="email">Email</label>
-            <input id="email" type="email" autocomplete="username" required>
-            <label for="password">Password</label>
-            <input id="password" type="password" autocomplete="current-password" required>
-            <button class="btn primary" type="submit" id="login-btn">Sign in</button>
-            <div class="err" id="login-err"></div>
-        </form>
-    </div>
-
     <!-- Report -->
     <div id="report-view" class="hidden">
         <div class="toolbar">
@@ -471,7 +457,6 @@ window.addEventListener('ivaansync', renderSettings);
 
 /* ── views ── */
 async function showReport() {
-    $('login-view').classList.add('hidden');
     $('report-view').classList.remove('hidden');
     $('settings').classList.remove('hidden');
     renderSettings();
@@ -481,31 +466,16 @@ async function showReport() {
         await loadData();
         render();
     } catch (err) {
-        if (err.status === 401 || /JWT|token/i.test(err.message)) { await S.signOut(); return showLogin('Your sign-in has expired — please sign in again.'); }
+        if (err.status === 401 || /JWT|token/i.test(err.message)) { await S.signOut(); return showLogin(); }
         $('report').innerHTML = `<div class="card empty">Couldn't load the report.<br><span class="hint">${esc(err.message)}</span><br><br>
             If this is the first time, check the setup script was run in Supabase (SQL Editor). Otherwise check your internet connection and tap ↻ Refresh.</div>`;
     }
 }
-function showLogin(msg) {
-    $('report-view').classList.add('hidden');
-    $('settings').classList.add('hidden');
-    $('login-view').classList.remove('hidden');
-    $('login-err').textContent = msg || '';
+function showLogin() {
+    // one sign-in screen for the whole app; come back here afterwards
+    location.replace('login.html?next=' + encodeURIComponent(location.pathname));
 }
-$('login-form').onsubmit = async e => {
-    e.preventDefault();
-    $('login-btn').disabled = true; $('login-btn').textContent = 'Signing in…'; $('login-err').textContent = '';
-    try {
-        await S.signIn($('email').value.trim(), $('password').value);
-        $('password').value = '';
-        showReport();
-    } catch (err) {
-        $('login-err').textContent = /invalid/i.test(err.message) ? 'Wrong email or password.' : err.message;
-    } finally {
-        $('login-btn').disabled = false; $('login-btn').textContent = 'Sign in';
-    }
-};
-$('signout').onclick = async () => { await S.signOut(); showLogin(); };
+$('signout').onclick = () => { location.replace('login.html?signout=1&next=' + encodeURIComponent(location.pathname)); };
 $('refresh').onclick = showReport;
 document.querySelectorAll('#period button').forEach(b => b.onclick = () => {
     document.querySelectorAll('#period button').forEach(x => x.classList.toggle('on', x === b));
