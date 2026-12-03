@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- iPad app (home-screen) setup -->
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0f3460">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ivaan's Learning">
+    <link rel="apple-touch-icon" href="../icons/icon-180.png">
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <script src="../sync.js"></script>
+    <script src="../pwa.js"></script>
+    <title>📚 My School Lessons</title>
+    <style>
+        :root {
+            --paper: #fbf8f1; --card: #ffffff; --ink: #2b2a28; --soft: #6b6760; --line: #e9e3d6;
+            --accent: #2f6f62; --accent-soft: #e5f0ec; --done: #2f855a; --done-soft: #e6f4ea; --now: #b7791f; --now-soft: #fdf3e1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: var(--ink);
+            background: var(--paper);
+            background-image: repeating-linear-gradient(transparent 0 31px, rgba(47,111,98,0.05) 31px 32px);
+            min-height: 100vh; padding-bottom: 40px;
+        }
+        a { color: inherit; }
+        .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+        header.top { padding: 18px 0 10px; display: flex; align-items: center; gap: 12px; }
+        header.top .back { text-decoration: none; font-size: 15px; color: var(--soft); padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,0.04); white-space: nowrap; }
+        header.top h1 { font-size: 24px; letter-spacing: -0.01em; flex: 1; }
+        .term-line { color: var(--soft); font-size: 15px; margin: 2px 0 14px; }
+        .term-line b { color: var(--ink); }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+        .card h2 { font-size: 18px; margin-bottom: 4px; }
+        .muted { color: var(--soft); font-size: 14px; }
+        .continue { display: flex; gap: 16px; align-items: center; text-decoration: none; background: var(--accent); color: white; border: none; }
+        .continue .ico { font-size: 44px; background: rgba(255,255,255,0.15); border-radius: 16px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .continue .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+        .continue .t { font-size: 20px; font-weight: 700; margin: 2px 0; line-height: 1.3; }
+        .continue .s { font-size: 14px; opacity: 0.9; }
+        .continue .go { margin-left: auto; font-size: 26px; }
+        .progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 10px 0 2px; }
+        .progress div { height: 100%; background: var(--done); border-radius: 4px; transition: width 0.4s; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+        .tile { display: block; text-decoration: none; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; position: relative; min-height: 96px; }
+        .tile .i { font-size: 26px; }
+        .tile .n { font-weight: 700; font-size: 15px; margin-top: 4px; }
+        .tile .l { font-size: 13px; color: var(--soft); margin-top: 2px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .tile.done { background: var(--done-soft); border-color: #b9dfc6; }
+        .tile .tick { position: absolute; top: 10px; right: 10px; font-size: 13px; font-weight: 700; color: var(--done); }
+        .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+        .tabs button { border: 1.5px solid var(--line); background: var(--card); color: var(--soft); border-radius: 20px; padding: 7px 14px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .tabs button.on { background: var(--accent); border-color: var(--accent); color: white; }
+        .weeks { list-style: none; }
+        .weeks a { display: flex; align-items: center; gap: 12px; padding: 13px 4px; border-top: 1px solid var(--line); text-decoration: none; }
+        .weeks li:first-child a { border-top: none; }
+        .wk { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; background: #f1ede4; color: var(--soft); flex-shrink: 0; }
+        .wk.done { background: var(--done); color: white; }
+        .wk.now { background: var(--now); color: white; box-shadow: 0 0 0 4px var(--now-soft); }
+        .weeks .t { font-weight: 600; font-size: 16px; line-height: 1.3; }
+        .weeks .s { font-size: 13px; color: var(--soft); margin-top: 2px; }
+        .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+        .badge.now { background: var(--now-soft); color: var(--now); }
+        .badge.done { background: var(--done-soft); color: var(--done); }
+        .lesson-head .crumb { font-size: 14px; color: var(--soft); }
+        .lesson-head h2 { font-size: 26px; line-height: 1.25; margin: 6px 0 4px; }
+        .section-t { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 4px 0 8px; display: flex; align-items: center; gap: 8px; }
+        .points { list-style: none; }
+        .points li { padding: 6px 0 6px 28px; position: relative; font-size: 17px; line-height: 1.45; }
+        .points li::before { content: '✏️'; position: absolute; left: 0; top: 6px; font-size: 15px; }
+        .task { font-size: 18px; line-height: 1.55; background: #fffbea; border-left: 5px solid #f2c94c; padding: 12px 14px; border-radius: 0 12px 12px 0; }
+        .say { border: none; background: var(--accent-soft); color: var(--accent); border-radius: 20px; padding: 4px 10px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .res { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; text-decoration: none; padding: 13px 14px; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--ink); line-height: 1.35; }
+        .res:hover { border-color: var(--accent); }
+        .res .arrow { margin-left: auto; color: var(--soft); font-size: 14px; white-space: nowrap; }
+        .done-btn { display: block; width: 100%; padding: 16px; border-radius: 16px; border: 2px solid var(--done); background: white; color: var(--done); font-size: 18px; font-weight: 800; cursor: pointer; font-family: inherit; margin-top: 6px; }
+        .done-btn.is-done { background: var(--done); color: white; }
+        .row-btns { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .row-btns a, .row-btns button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; padding: 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; color: var(--ink); }
+        .row-btns .quiz { background: var(--accent-soft); border-color: #bfdcd3; color: var(--accent); }
+        .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .apps a { text-decoration: none; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; }
+        .book { display: flex; gap: 14px; align-items: center; }
+        .book .cover { width: 56px; height: 76px; border-radius: 6px; background: linear-gradient(135deg, #2f6f62, #1e3a8a); color: white; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; box-shadow: 2px 3px 0 rgba(0,0,0,0.12); }
+        .banner { background: var(--now-soft); border: 1px solid #f1d9a8; color: #7a5310; border-radius: 14px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; line-height: 1.45; }
+        .note { font-size: 14px; color: var(--soft); font-style: italic; margin-top: 6px; }
+        /* video player */
+        .player { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+        .player.on { display: flex; }
+        .player .box { width: 100%; max-width: 900px; }
+        .player .frame { position: relative; padding-top: 56.25%; background: black; border-radius: 12px; overflow: hidden; }
+        .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .player .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; }
+        .player .bar a { color: #cbd5e1; font-size: 14px; }
+        .player .close { background: white; color: #111; border: none; border-radius: 12px; padding: 10px 18px; font-size: 16px; font-weight: 800; cursor: pointer; }
+        .empty { text-align: center; padding: 30px; color: var(--soft); }
+    </style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="empty">Opening your lessons…</div></div>
+
+<div class="player" id="player" role="dialog" aria-label="Video">
+    <div class="box">
+        <div class="frame"><iframe id="player-frame" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Lesson video"></iframe></div>
+        <div class="bar"><a id="player-yt" href="#" target="_blank" rel="noopener">Video not playing? Open it on YouTube ↗</a><button class="close" id="player-close">✕ Close</button></div>
+    </div>
+</div>
+
+<script src="shared/school-week.js"></script>
+<script>
+const S = window.IvaanSync;
+const app = document.getElementById('app');
+const DONE_KEY = 'ivaan_lessons';
+let DATA = null, NOW = null;
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const doneMap = () => load(DONE_KEY, {});
+const lkey = (t, s, w) => `${t}.${s}.${w}`;
+const isDone = (t, s, w) => !!doneMap()[lkey(t, s, w)];
+const termOf = id => DATA.terms.find(t => t.id === id);
+const subjOf = (t, sid) => termOf(t).subjects.find(s => s.id === sid);
+
+function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/\p{Extended_Pictographic}/gu, ''));
+    const v = speechSynthesis.getVoices().find(v => v.lang === 'en-GB');
+    if (v) u.voice = v;
+    u.lang = 'en-GB'; u.rate = 0.9;
+    speechSynthesis.speak(u);
+}
+
+/* ── which week is "now" (set by a parent in the Parent Dashboard) ── */
+function computeNow() {
+    const settings = (S && S.cachedSettings()) || {};
+    NOW = SchoolWeek.current(settings.schoolWeek, DATA.terms);
+}
+function nowLine() {
+    if (!NOW) return '';
+    const t = termOf(NOW.term);
+    return `<b>${t.name} · Week ${NOW.week}</b> of ${t.weeks} · w/c ${SchoolWeek.fmt(NOW.weekCommencing)} · <i>${esc(t.keyQuestion)}</i>`;
+}
+
+/* ── views ── */
+function header(title, backHref, backText) {
+    return `<header class="top"><a class="back" href="${backHref}">← ${backText}</a><h1>${title}</h1></header>`;
+}
+
+function nextLesson() {
+    // first unfinished lesson this week (in subject order), else the earliest unfinished earlier week
+    const t = termOf(NOW.term);
+    for (const s of t.subjects) if (!isDone(t.id, s.id, NOW.week)) return { t, s, w: NOW.week };
+    for (let w = 1; w < NOW.week; w++) for (const s of t.subjects) if (!isDone(t.id, s.id, w)) return { t, s, w, catchUp: true };
+    return null;
+}
+
+function viewHome(termId) {
+    const viewing = termOf(termId || (NOW ? NOW.term : DATA.terms[0].id));
+    const isNowTerm = NOW && viewing.id === NOW.term;
+    const week = isNowTerm ? NOW.week : 1;
+    let h = header('📚 My School Lessons', '../index.html', 'Home');
+    if (!NOW) h += `<div class="banner">👨‍👩‍👦 <b>Grown-ups:</b> set the current school term and week in the <a href="../parent.html">Parent Dashboard</a> so this page can show this week’s lessons. Until then you can browse every lesson below.</div>`;
+    else if (NOW.finished && isNowTerm) h += `<div class="banner">🎉 ${esc(viewing.name)} has finished! A grown-up can switch to the next term in the Parent Dashboard.</div>`;
+    h += `<p class="term-line">${isNowTerm ? nowLine() : `<b>${esc(viewing.name)}</b> (${esc(viewing.season)}) · <i>${esc(viewing.keyQuestion)}</i>`}</p>`;
+
+    h += `<div class="tabs">${DATA.terms.map(t => `<button data-term="${t.id}" class="${t.id === viewing.id ? 'on' : ''}">${esc(t.name)}${NOW && t.id === NOW.term ? ' · now' : ''}</button>`).join('')}</div>`;
+
+    if (isNowTerm) {
+        const nx = nextLesson();
+        if (nx) {
+            const l = nx.s.lessons[nx.w - 1];
+            h += `<a class="card continue" href="#lesson/${nx.t.id}/${nx.s.id}/${nx.w}">
+                <span class="ico">${nx.s.icon}</span>
+                <span><div class="eyebrow">${nx.catchUp ? 'Catch up · Week ' + nx.w : 'Continue learning'}</div>
+                <div class="t">${esc(nx.s.name)}: ${esc(l.title)}</div>
+                <div class="s">Week ${nx.w} · ${esc(nx.s.unit)}</div></span>
+                <span class="go">➜</span></a>`;
+        } else {
+            h += `<div class="card"><h2>🌟 You’ve done every lesson so far this term!</h2><p class="muted">Brilliant work. You can look back at any lesson below.</p></div>`;
+        }
+    }
+
+    // this week's (or chosen week's) subjects
+    const shownWeek = isNowTerm ? week : Number(sessionStorage.getItem('lessons_week_' + viewing.id) || 1);
+    const doneCount = viewing.subjects.filter(s => isDone(viewing.id, s.id, shownWeek)).length;
+    h += `<div class="card"><h2>${isNowTerm ? 'This week' : 'Week ' + shownWeek} · ${doneCount} of ${viewing.subjects.length} done</h2>
+        <div class="progress"><div style="width:${doneCount / viewing.subjects.length * 100}%"></div></div>`;
+    if (!isNowTerm) h += `<div class="tabs" style="margin-top:10px">${Array.from({ length: viewing.weeks }, (_, i) => `<button data-week="${i + 1}" class="${shownWeek === i + 1 ? 'on' : ''}">Week ${i + 1}</button>`).join('')}</div>`;
+    h += `<div class="grid">${viewing.subjects.map(s => {
+        const l = s.lessons[shownWeek - 1]; const d = isDone(viewing.id, s.id, shownWeek);
+        return `<a class="tile ${d ? 'done' : ''}" href="#lesson/${viewing.id}/${s.id}/${shownWeek}">${d ? '<span class="tick">✓ Done</span>' : ''}
+            <div class="i">${s.icon}</div><div class="n">${esc(s.name)}</div><div class="l">${esc(l.title)}</div></a>`;
+    }).join('')}</div></div>`;
+
+    // all subjects (jump straight to a subject)
+    h += `<div class="card"><h2>📂 Go to a subject</h2><p class="muted">See every week of a subject and carry on where you left off.</p>
+        <div class="grid">${viewing.subjects.map(s => {
+            const n = s.lessons.filter(l => isDone(viewing.id, s.id, l.week)).length;
+            return `<a class="tile" href="#subject/${viewing.id}/${s.id}"><div class="i">${s.icon}</div><div class="n">${esc(s.name)}</div>
+                <div class="l">${n} of ${s.lessons.length} weeks done</div></a>`;
+        }).join('')}</div></div>`;
+
+    // class book + school apps
+    h += `<div class="card book"><div class="cover">📕</div><div><div class="muted">Class book this term</div>
+        <h2>${esc(viewing.book.title)}</h2><div class="muted">by ${esc(viewing.book.author)} · read-alouds are in each English lesson</div></div></div>`;
+    const apps = [...viewing.apps];
+    if (!apps.some(a => /ttrockstars/.test(a.url))) apps.push({ label: '🎸 TT Rockstars (school login)', url: 'https://play.ttrockstars.com/auth' });
+    h += `<div class="card"><h2>🏫 My school apps</h2><p class="muted">These use your school login.</p>
+        <div class="apps">${apps.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label.replace(' (school login)', ''))}</a>`).join('')}</div></div>`;
+
+    app.innerHTML = h;
+    app.querySelectorAll('[data-term]').forEach(b => b.onclick = () => { location.hash = 'term/' + b.dataset.term; });
+    app.querySelectorAll('[data-week]').forEach(b => b.onclick = () => { sessionStorage.setItem('lessons_week_' + viewing.id, b.dataset.week); viewHome(viewing.id); });
+}
+
+function viewSubject(tid, sid) {
+    const t = termOf(tid), s = subjOf(tid, sid);
+    const nowWeek = NOW && NOW.term === tid ? NOW.week : null;
+    let h = header(`${s.icon} ${esc(s.name)}`, `#term/${tid}`, 'Lessons');
+    h += `<p class="term-line"><b>${esc(t.name)}</b> · ${esc(s.unit)}</p>`;
+    if (s.note) h += `<p class="note" style="margin:-6px 0 12px">📌 ${esc(s.note)}</p>`;
+    h += `<div class="card"><ul class="weeks">${s.lessons.map(l => {
+        const d = isDone(tid, sid, l.week), now = l.week === nowWeek;
+        return `<li><a href="#lesson/${tid}/${sid}/${l.week}"><span class="wk ${d ? 'done' : now ? 'now' : ''}">${d ? '✓' : l.week}</span>
+            <span><div class="t">${esc(l.title)}${now ? '<span class="badge now">THIS WEEK</span>' : ''}${d ? '<span class="badge done">DONE</span>' : ''}</div>
+            <div class="s">Week ${l.week}${l.points.length ? ' · ' + esc(l.points.slice(0, 2).join(' · ')) : ''}</div></span></a></li>`;
+    }).join('')}</ul></div>`;
+    if (s.quiz) h += `<div class="row-btns"><a class="quiz" href="school-curriculum.html?subject=${s.quiz}&start=1">🧠 Check what I learned in ${esc(s.name)}</a></div>`;
+    app.innerHTML = h;
+}
+
+function viewLesson(tid, sid, w) {
+    const t = termOf(tid), s = subjOf(tid, sid), l = s.lessons[w - 1];
+    if (!l) { location.hash = ''; return; }
+    const d = isDone(tid, sid, w);
+    let h = header(`${s.icon} ${esc(s.name)}`, `#subject/${tid}/${sid}`, 'All weeks');
+    h += `<div class="card lesson-head"><div class="crumb">${esc(t.name)} · Week ${w}${NOW && NOW.term === tid && NOW.week === w ? ' · <b>this week</b>' : ''} · ${esc(s.unit)}</div>
+        <h2>${esc(l.title)}</h2></div>`;
+    if (l.points.length) h += `<div class="card"><div class="section-t">📝 What I’m learning</div><ul class="points">${l.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
+    if (l.task) h += `<div class="card"><div class="section-t">✍️ My task <button class="say" id="say">🔊 Read it to me</button></div><div class="task">${esc(l.task)}</div></div>`;
+    if (l.links.length) {
+        h += `<div class="card"><div class="section-t">🔗 Lesson resources</div>`;
+        l.links.forEach((k, i) => {
+            if (k.yt) h += `<button class="res" data-video="${i}">${esc(k.label)}<span class="arrow">Play ▶</span></button>`;
+            else h += `<a class="res" href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.label)}<span class="arrow">Open ↗</span></a>`;
+        });
+        h += `<p class="muted" style="margin-top:6px">Websites open in a new window — tap <b>Done</b> to come back here.</p></div>`;
+    }
+    h += `<button class="done-btn ${d ? 'is-done' : ''}" id="done">${d ? '✓ Done! (tap to undo)' : '☐ I’ve finished this lesson'}</button>`;
+    const prev = w > 1 ? `<a href="#lesson/${tid}/${sid}/${w - 1}">← Week ${w - 1}</a>` : '';
+    const next = w < s.lessons.length ? `<a href="#lesson/${tid}/${sid}/${w + 1}">Week ${w + 1} →</a>` : '';
+    h += `<div class="row-btns">${prev}${next}</div>`;
+    if (s.quiz) h += `<div class="row-btns"><a class="quiz" href="school-curriculum.html?subject=${s.quiz}&start=1">🧠 Check what I learned</a><a href="#term/${tid}">📚 Back to this week</a></div>`;
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+
+    const say = document.getElementById('say');
+    if (say) say.onclick = () => speak(l.task);
+    document.getElementById('done').onclick = () => {
+        const m = doneMap(), k = lkey(tid, sid, w);
+        if (m[k]) delete m[k]; else m[k] = SchoolWeek.key(new Date());
+        save(DONE_KEY, m);
+        if (S) S.flush();             // send to the Parent Dashboard straight away
+        if (m[k]) {
+            // gently take him to the next thing to do
+            const nx = NOW && NOW.term === tid ? nextLesson() : null;
+            const btn = document.getElementById('done');
+            btn.classList.add('is-done'); btn.textContent = '✓ Well done!';
+            setTimeout(() => { location.hash = nx ? `lesson/${nx.t.id}/${nx.s.id}/${nx.w}` : `subject/${tid}/${sid}`; }, 900);
+        } else viewLesson(tid, sid, w);
+    };
+    app.querySelectorAll('[data-video]').forEach(b => b.onclick = () => openVideo(l.links[Number(b.dataset.video)]));
+}
+
+/* ── in-app YouTube player (privacy mode, no recommendations rabbit hole) ── */
+function openVideo(link) {
+    const y = link.yt;
+    let src = 'https://www.youtube-nocookie.com/embed/';
+    src += y.id ? `${encodeURIComponent(y.id)}?` : `videoseries?list=${encodeURIComponent(y.list)}&`;
+    if (y.id && y.list) src += `list=${encodeURIComponent(y.list)}&`;
+    src += 'rel=0&modestbranding=1&playsinline=1';
+    document.getElementById('player-frame').src = src;
+    document.getElementById('player-yt').href = link.url;
+    document.getElementById('player').classList.add('on');
+}
+function closeVideo() {
+    document.getElementById('player-frame').src = 'about:blank';
+    document.getElementById('player').classList.remove('on');
+}
+document.getElementById('player-close').onclick = closeVideo;
+document.getElementById('player').onclick = e => { if (e.target.id === 'player') closeVideo(); };
+
+/* ── routing ── */
+function route() {
+    closeVideo();
+    const p = location.hash.replace(/^#/, '').split('/');
+    if (p[0] === 'lesson' && termOf(p[1]) && subjOf(p[1], p[2])) return viewLesson(p[1], p[2], Number(p[3]));
+    if (p[0] === 'subject' && termOf(p[1]) && subjOf(p[1], p[2])) return viewSubject(p[1], p[2]);
+    if (p[0] === 'term' && termOf(p[1])) return viewHome(p[1]);
+    viewHome();
+}
+window.addEventListener('hashchange', route);
+
+(async () => {
+    try {
+        DATA = await (await fetch('questions/school/year2-lessons.json')).json();
+    } catch (e) {
+        app.innerHTML = '<div class="empty">Couldn’t load the lessons. Check the internet and try again.</div>'; return;
+    }
+    computeNow();
+    route();
+    // pick up the latest school week from the Parent Dashboard
+    if (S && S.getSession() && navigator.onLine) {
+        try {
+            const before = JSON.stringify(S.cachedSettings().schoolWeek || null);
+            const st = await S.getSettings();
+            if (JSON.stringify(st.schoolWeek || null) !== before) { computeNow(); route(); }
+        } catch (e) { /* offline or table not set up yet: use the saved copy */ }
+    }
+})();
+</script>
+</body>
+</html>

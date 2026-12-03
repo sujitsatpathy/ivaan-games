@@ -14,7 +14,8 @@
     <link rel="apple-touch-icon" href="icons/parent-180.png">
     <link rel="icon" type="image/png" href="icons/parent-192.png">
     <script src="sync.js"></script>
-    <script src="pwa.js" defer></script>
+    <script src="pwa.js"></script>
+    <script src="landing/shared/school-week.js"></script>
     <style>
         :root {
             color-scheme: light;
@@ -108,6 +109,15 @@
         #tip { position: fixed; pointer-events: none; background: #111827; color: white; font-size: 12px; padding: 6px 9px; border-radius: 8px; z-index: 50; display: none; max-width: 220px; line-height: 1.4; }
         .loading { text-align: center; padding: 40px; color: var(--text-2); }
         .hidden { display: none !important; }
+        .sw-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+        .sw-row select { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; font-family: inherit; }
+        .lesson-grid { display: grid; grid-template-columns: 130px repeat(var(--weeks), 1fr); gap: 4px; align-items: center; font-size: 13px; margin-top: 8px; }
+        .lesson-grid .h { color: var(--text-2); font-size: 11px; text-align: center; font-weight: 700; }
+        .lesson-grid .h.now { color: var(--series-1); }
+        .lesson-grid .sn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lesson-grid .c { height: 22px; border-radius: 6px; background: var(--grid); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: white; }
+        .lesson-grid .c.d { background: var(--good); }
+        .lesson-grid .c.now { outline: 2px solid var(--series-1); outline-offset: 1px; }
         .foot { text-align: center; font-size: 13px; margin-top: 10px; }
         .foot a { color: var(--text-2); }
     </style>
@@ -121,20 +131,6 @@
 </header>
 
 <div class="wrap">
-    <!-- Sign in -->
-    <div id="login-view" class="card login hidden">
-        <h2>Parent sign-in</h2>
-        <p class="hint">Use the email and password you created in Supabase (Authentication → Users).</p>
-        <form id="login-form">
-            <label for="email">Email</label>
-            <input id="email" type="email" autocomplete="username" required>
-            <label for="password">Password</label>
-            <input id="password" type="password" autocomplete="current-password" required>
-            <button class="btn primary" type="submit" id="login-btn">Sign in</button>
-            <div class="err" id="login-err"></div>
-        </form>
-    </div>
-
     <!-- Report -->
     <div id="report-view" class="hidden">
         <div class="toolbar">
@@ -146,6 +142,7 @@
             <span class="spacer"></span>
             <button class="btn" id="refresh">↻ Refresh</button>
         </div>
+        <div class="card" id="school-week"></div>
         <div id="report"><div class="loading">Loading Ivaan's progress…</div></div>
     </div>
 
@@ -239,6 +236,74 @@ const summarise = rows => {
     return { n, r, p: pct(r, n) };
 };
 
+/* ── school lessons (from the Term Directory PDFs) ── */
+let LESSONS = null;
+async function loadLessons() {
+    if (!LESSONS) LESSONS = await (await fetch('landing/questions/school/year2-lessons.json')).json();
+    return LESSONS;
+}
+function lessonTerms() { return LESSONS.terms.map(t => ({ id: t.id, weeks: t.weeks })); }
+async function renderSchoolWeek() {
+    const box = $('school-week');
+    try { await loadLessons(); } catch (e) { box.innerHTML = '<h2>📚 School week</h2><p class="hint">Could not load the lesson list.</p>'; return; }
+    let settings = S.cachedSettings();
+    try { settings = await S.getSettings(); } catch (e) {
+        if (/family_settings|PGRST205|404/.test(e.message)) {
+            box.innerHTML = `<h2>📚 School week</h2><p class="hint">One-time setup needed: run <b>supabase/002_school_week.sql</b> in Supabase → SQL Editor, then tap ↻ Refresh.</p>`;
+            return;
+        }
+    }
+    const now = SchoolWeek.current(settings.schoolWeek, lessonTerms());
+    const cur = now || { term: 'T2', week: 1 };
+    const tSel = LESSONS.terms.map(t => `<option value="${t.id}" ${t.id === cur.term ? 'selected' : ''}>${t.name} (${t.season})</option>`).join('');
+    const weeksOf = id => LESSONS.terms.find(t => t.id === id).weeks;
+    const wSel = id => Array.from({ length: weeksOf(id) }, (_, i) => `<option value="${i + 1}" ${i + 1 === cur.week && id === cur.term ? 'selected' : ''}>Week ${i + 1}</option>`).join('');
+    box.innerHTML = `<h2>📚 School week</h2>
+        <p class="hint">${now
+            ? `Ivaan's <b>My School Lessons</b> is showing <b>${LESSONS.terms.find(t => t.id === now.term).name}, Week ${now.week}</b> (w/c ${SchoolWeek.fmt(now.weekCommencing)}).${now.finished ? ' <b>This term has finished</b> — choose the next term.' : ''}`
+            : 'Not set yet — choose the term and week his class is on now.'}
+            It moves on by itself every Monday; correct it after half-term holidays.</p>
+        <div class="sw-row"><select id="sw-term">${tSel}</select><select id="sw-week">${wSel(cur.term)}</select>
+        <button class="btn primary" id="sw-save">Save</button><span class="hint" id="sw-msg" style="margin:0"></span></div>`;
+    $('sw-term').onchange = e => { $('sw-week').innerHTML = wSel(e.target.value).replace('selected', ''); };
+    $('sw-save').onclick = async () => {
+        $('sw-msg').textContent = 'Saving…';
+        try {
+            await S.saveSettings({ schoolWeek: { term: $('sw-term').value, week: Number($('sw-week').value), anchor: SchoolWeek.key(SchoolWeek.monday()) } });
+            $('sw-msg').textContent = '✓ Saved — his iPad picks this up next time it opens My School Lessons.';
+            renderSchoolWeek(); if (ANSWERS.length || STATE) render();
+        } catch (e) { $('sw-msg').textContent = 'Could not save: ' + e.message; }
+    };
+}
+function lessonsSection() {
+    if (!LESSONS) return '';
+    const data = (STATE && STATE.data) || {};
+    const done = data.ivaan_lessons || {};
+    const now = SchoolWeek.current(S.cachedSettings().schoolWeek, lessonTerms());
+    const term = LESSONS.terms.find(t => t.id === (now ? now.term : 'T2'));
+    const total = term.subjects.length * term.weeks;
+    const n = term.subjects.reduce((a, s) => a + s.lessons.filter(l => done[`${term.id}.${s.id}.${l.week}`]).length, 0);
+    const upTo = now ? now.week : term.weeks;
+    const due = term.subjects.length * upTo;
+    const dueDone = term.subjects.reduce((a, s) => a + s.lessons.filter(l => l.week <= upTo && done[`${term.id}.${s.id}.${l.week}`]).length, 0);
+    const behind = term.subjects.map(s => ({ s, miss: s.lessons.filter(l => l.week <= upTo && !done[`${term.id}.${s.id}.${l.week}`]).length }))
+        .filter(x => x.miss > 0).sort((a, b) => b.miss - a.miss).slice(0, 3);
+    let h = `<div class="card"><h2>📚 School lessons — ${term.name}</h2>
+        <p class="hint">Lessons Ivaan has ticked as done in <b>My School Lessons</b>${STATE ? `, updated ${ago(STATE.updated_at)}` : ''}.</p>
+        <div class="kv"><b>${dueDone}</b> of ${due} lessons done up to ${now ? 'this week' : 'the end of term'} · ${n} of ${total} for the whole term</div>`;
+    if (behind.length) h += `<div class="focus">To catch up: ${behind.map(x => `${x.s.icon} <b>${esc(x.s.name)}</b> (${x.miss} week${x.miss === 1 ? '' : 's'})`).join(' · ')}</div>`;
+    h += `<div class="lesson-grid" style="--weeks:${term.weeks}"><span></span>${Array.from({ length: term.weeks }, (_, i) =>
+        `<span class="h ${now && now.week === i + 1 ? 'now' : ''}">W${i + 1}</span>`).join('')}`;
+    term.subjects.forEach(s => {
+        h += `<span class="sn">${s.icon} ${esc(s.name)}</span>` + s.lessons.map(l => {
+            const d = done[`${term.id}.${s.id}.${l.week}`];
+            return `<span class="c ${d ? 'd' : ''} ${now && now.week === l.week ? 'now' : ''}" data-tip="${esc(s.name)} · Week ${l.week}<br>${esc(l.title)}<br>${d ? '✓ Done ' + fmtDay(d) : 'Not done yet'}">${d ? '✓' : ''}</span>`;
+        }).join('');
+    });
+    h += `</div></div>`;
+    return h;
+}
+
 /* ── data ── */
 let ANSWERS = [], STATE = null, PERIOD = 7;
 async function loadData() {
@@ -262,7 +327,7 @@ function render() {
     $('sub').textContent = last ? `Last activity ${ago(last.answered_at)} · ${last.device || 'iPad'}` : 'No activity recorded yet';
 
     if (!ANSWERS.length) {
-        $('report').innerHTML = `<div class="card empty">No answers recorded yet.<br><br>
+        $('report').innerHTML = lessonsSection() + `<div class="card empty">No answers recorded yet.<br><br>
             On <b>Ivaan's iPad</b>, open his Learning Centre app, tap <b>👨‍👩‍👦 Parent dashboard</b> at the bottom,
             sign in, and switch on <b>Record Ivaan's answers on this device</b> (below).<br>
             After his next game, pull down ↻ Refresh here.</div>`;
@@ -372,6 +437,8 @@ function render() {
     });
     html += `</div>`;
 
+    html += lessonsSection();
+
     // ── games played
     const byGame = {};
     cur.forEach(a => { (byGame[a.game] = byGame[a.game] || []).push(a); });
@@ -471,41 +538,26 @@ window.addEventListener('ivaansync', renderSettings);
 
 /* ── views ── */
 async function showReport() {
-    $('login-view').classList.add('hidden');
     $('report-view').classList.remove('hidden');
     $('settings').classList.remove('hidden');
     renderSettings();
     $('report').innerHTML = '<div class="loading">Loading Ivaan\'s progress…</div>';
     try {
         await S.flush();          // on the iPad, push anything waiting first
-        await loadData();
+        renderSchoolWeek();
+        await Promise.all([loadData(), loadLessons().catch(() => null)]);
         render();
     } catch (err) {
-        if (err.status === 401 || /JWT|token/i.test(err.message)) { await S.signOut(); return showLogin('Your sign-in has expired — please sign in again.'); }
+        if (err.status === 401 || /JWT|token/i.test(err.message)) { await S.signOut(); return showLogin(); }
         $('report').innerHTML = `<div class="card empty">Couldn't load the report.<br><span class="hint">${esc(err.message)}</span><br><br>
             If this is the first time, check the setup script was run in Supabase (SQL Editor). Otherwise check your internet connection and tap ↻ Refresh.</div>`;
     }
 }
-function showLogin(msg) {
-    $('report-view').classList.add('hidden');
-    $('settings').classList.add('hidden');
-    $('login-view').classList.remove('hidden');
-    $('login-err').textContent = msg || '';
+function showLogin() {
+    // one sign-in screen for the whole app; come back here afterwards
+    location.replace('login.html?next=' + encodeURIComponent(location.pathname));
 }
-$('login-form').onsubmit = async e => {
-    e.preventDefault();
-    $('login-btn').disabled = true; $('login-btn').textContent = 'Signing in…'; $('login-err').textContent = '';
-    try {
-        await S.signIn($('email').value.trim(), $('password').value);
-        $('password').value = '';
-        showReport();
-    } catch (err) {
-        $('login-err').textContent = /invalid/i.test(err.message) ? 'Wrong email or password.' : err.message;
-    } finally {
-        $('login-btn').disabled = false; $('login-btn').textContent = 'Sign in';
-    }
-};
-$('signout').onclick = async () => { await S.signOut(); showLogin(); };
+$('signout').onclick = () => { location.replace('login.html?signout=1&next=' + encodeURIComponent(location.pathname)); };
 $('refresh').onclick = showReport;
 document.querySelectorAll('#period button').forEach(b => b.onclick = () => {
     document.querySelectorAll('#period button').forEach(x => x.classList.toggle('on', x === b));

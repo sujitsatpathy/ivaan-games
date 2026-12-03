@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in · Ivaan's Learning Centre</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0f3460">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ivaan's Learning">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <script src="sync.js"></script>
+    <script src="pwa.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(160deg, #4facfe 0%, #00c9a7 100%); padding: 24px 16px; color: #1d1d1f;
+        }
+        .card { background: white; border-radius: 28px; padding: 30px 26px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+        .logo { display: block; width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+        h1 { text-align: center; font-size: 24px; margin-bottom: 4px; }
+        .sub { text-align: center; color: #6e6e73; font-size: 15px; margin-bottom: 22px; }
+        label.field { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+        .input-wrap { position: relative; }
+        input[type=email], input[type=password], input[type=text] {
+            width: 100%; padding: 14px; font-size: 17px; border: 2px solid #e2e8f0; border-radius: 14px;
+            background: #f8fafc; color: #1d1d1f; font-family: inherit;
+        }
+        input:focus { outline: none; border-color: #4facfe; background: white; }
+        .show-pw { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: none; font-size: 14px; color: #2563eb; font-weight: 600; cursor: pointer; padding: 8px; }
+        .check { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; cursor: pointer; font-size: 15px; }
+        .check input { width: 22px; height: 22px; margin-top: 1px; flex-shrink: 0; accent-color: #0f766e; }
+        .check small { display: block; color: #6e6e73; font-size: 13px; margin-top: 2px; }
+        .btn {
+            display: block; width: 100%; margin-top: 22px; padding: 16px; border: none; border-radius: 16px;
+            font-size: 18px; font-weight: 800; color: white; cursor: pointer; font-family: inherit;
+            background: linear-gradient(135deg, #0f766e, #1e3a8a); box-shadow: 0 6px 18px rgba(15,118,110,0.35);
+        }
+        .btn:disabled { opacity: 0.6; cursor: default; }
+        .btn.light { background: #f1f5f9; color: #334155; box-shadow: none; font-size: 16px; margin-top: 10px; }
+        .err { color: #b91c1c; font-size: 14px; margin-top: 12px; min-height: 20px; text-align: center; }
+        .note { color: #6e6e73; font-size: 13px; text-align: center; margin-top: 16px; line-height: 1.5; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <img class="logo" src="icons/icon-180.png" alt="">
+
+    <!-- Already signed in -->
+    <div id="signed-in" class="hidden">
+        <h1>You're signed in</h1>
+        <p class="sub" id="who"></p>
+        <button class="btn" id="continue">Continue ➜</button>
+        <button class="btn light" id="switch">Sign out</button>
+    </div>
+
+    <!-- Sign-in form: real form + autocomplete hints so iPad / iPhone offer to save and fill the password -->
+    <form id="form" method="post" action="#" autocomplete="on">
+        <h1 id="title">Welcome back! 👋</h1>
+        <p class="sub" id="subtitle">Sign in to Ivaan's Learning Centre</p>
+
+        <label class="field" for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" required>
+
+        <label class="field" for="password">Password</label>
+        <div class="input-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="show-pw" id="show-pw" aria-label="Show password">Show</button>
+        </div>
+
+        <label class="check">
+            <input type="checkbox" id="remember" checked>
+            <span>Keep me signed in on this device
+                <small>Stays signed in after the app is closed — even offline. Untick on shared devices.</small></span>
+        </label>
+        <label class="check" id="record-row">
+            <input type="checkbox" id="record" checked>
+            <span>Record Ivaan's answers on this device
+                <small>Sends his results to the Parent Dashboard. Untick on a parent's phone.</small></span>
+        </label>
+
+        <button class="btn" type="submit" id="submit">Sign in</button>
+        <div class="err" id="err"></div>
+        <p class="note">🔐 The app never stores your password. To save it, tap <b>Save Password</b> when your iPad or iPhone offers.<br>
+        Forgot it? Reset it in Supabase → Authentication → Users.</p>
+    </form>
+</div>
+
+<script>
+const S = window.IvaanSync;
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const base = new URL('./', location.href).pathname;
+
+/* Only go back to a page on this site (never an outside address). */
+function nextUrl() {
+    const n = params.get('next') || '';
+    if (n.startsWith(base) && !n.includes('//') && !/[\\<>]/.test(n)) return n;
+    return base + 'index.html';
+}
+const forParent = /parent\.html/.test(params.get('next') || '');
+if (forParent) {
+    $('title').textContent = 'Parent sign-in';
+    $('subtitle').textContent = "Sign in to see Ivaan's progress";
+    $('record').checked = false;
+}
+if (localStorage.getItem('ivaan_cloud_record') !== null) $('record').checked = S.isRecording();
+if (localStorage.getItem('ivaan_cloud_remember') === '0') $('remember').checked = false;
+
+function showSignedIn() {
+    const s = S.getSession();
+    $('form').classList.add('hidden');
+    $('signed-in').classList.remove('hidden');
+    $('who').textContent = `as ${s.user && s.user.email}`;
+}
+
+$('show-pw').onclick = () => {
+    const pw = $('password');
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    $('show-pw').textContent = show ? 'Hide' : 'Show';
+};
+
+$('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!navigator.onLine) { $('err').textContent = 'You need the internet to sign in. After that it works offline.'; return; }
+    $('submit').disabled = true; $('submit').textContent = 'Signing in…'; $('err').textContent = '';
+    try {
+        await S.signIn($('email').value.trim(), $('password').value, $('remember').checked);
+        S.setRecording($('record').checked);
+        $('password').type = 'password';
+        S.flush();
+        // short pause lets iOS show its "Save Password?" prompt before we move on
+        setTimeout(() => location.replace(nextUrl()), 300);
+    } catch (err) {
+        $('err').textContent = /invalid/i.test(err.message) ? 'Wrong email or password.'
+            : /not confirmed/i.test(err.message) ? 'This account isn\'t confirmed yet — tick "Auto Confirm User" in Supabase.'
+            : /fetch|network|load failed/i.test(err.message) ? 'Can\'t reach the server — check the internet and try again.'
+            : err.message;
+        $('submit').disabled = false; $('submit').textContent = 'Sign in';
+    }
+});
+
+$('continue').onclick = () => location.replace(nextUrl());
+$('switch').onclick = async () => {
+    await S.signOut();
+    $('signed-in').classList.add('hidden');
+    $('form').classList.remove('hidden');
+    $('email').focus();
+};
+
+(async () => {
+    if (params.get('signout') === '1') {
+        await S.signOut();
+        history.replaceState(null, '', location.pathname + (params.get('next') ? '?next=' + encodeURIComponent(params.get('next')) : ''));
+    } else if (S.getSession()) {
+        showSignedIn();
+    }
+})();
+</script>
+</body>
+</html>

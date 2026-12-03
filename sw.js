@@ -6,7 +6,7 @@
    PRECACHE lists the files saved at install time so every game works
    offline even if it has never been opened. Pages you add later are still
    cached the first time they are opened online. */
-const CACHE_VERSION = 'ivaan-v2';
+const CACHE_VERSION = 'ivaan-v4';
 
 const PRECACHE = [
     './',
@@ -14,6 +14,7 @@ const PRECACHE = [
     './manifest.webmanifest',
     './pwa.js',
     './sync.js',
+    './login.html',
     './parent.html',
     './parent.webmanifest',
     './icons/parent-180.png',
@@ -34,6 +35,9 @@ const PRECACHE = [
     './landing/daily-quest.html',
     './landing/word-of-the-day.html',
     './landing/alphabet-ninja.html',
+    './landing/lessons.html',
+    './landing/shared/school-week.js',
+    './landing/questions/school/year2-lessons.json',
     './landing/shared/learning-core.js',
     './landing/shared/learning-core.css',
     './landing/questions/words.js',
