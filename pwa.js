@@ -10,6 +10,13 @@
         });
     }
 
+    // Cloud progress sync for the Parent Dashboard (only records when switched on)
+    if (here && !window.IvaanSync) {
+        const sc = document.createElement('script');
+        sc.src = new URL('sync.js', here).href;
+        document.head.appendChild(sc);
+    }
+
     // iPad tweaks: no double-tap zoom on buttons and no grey tap flash.
     const css = `
         button, a, .lc-opt, .option-btn, .card { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
