@@ -18,7 +18,8 @@
     const SUPABASE_KEY = 'sb_publishable_fuO7DPs_2rwpDO2bAZT1BA_85vR_6qD';
 
     const K = {
-        session: 'ivaan_cloud_session',
+        session: 'ivaan_cloud_session',     // kept in localStorage ("keep me signed in") or sessionStorage
+        remember: 'ivaan_cloud_remember',
         record: 'ivaan_cloud_record',
         device: 'ivaan_cloud_device',
         queue: 'ivaan_sync_queue',
@@ -51,8 +52,23 @@
         return 'Computer';
     }
 
-    /* ── auth ── */
-    const getSession = () => load(K.session, null);
+    /* ── auth ──
+       "Keep me signed in" ON  → session in localStorage (survives closing the app)
+       "Keep me signed in" OFF → session in sessionStorage (gone when the app is closed)
+       The password itself is never stored by the app. */
+    function getSession() {
+        try {
+            const v = localStorage.getItem(K.session) || sessionStorage.getItem(K.session);
+            return v ? JSON.parse(v) : null;
+        } catch (e) { return null; }
+    }
+    function saveSession(session) {
+        const remember = localStorage.getItem(K.remember) !== '0';
+        try {
+            (remember ? localStorage : sessionStorage).setItem(K.session, JSON.stringify(session));
+            (remember ? sessionStorage : localStorage).removeItem(K.session);
+        } catch (e) { /* storage blocked */ }
+    }
     function setStatus(patch) {
         const st = Object.assign(load(K.status, {}), patch);
         save(K.status, st);
@@ -75,10 +91,11 @@
             expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
             user: { id: data.user && data.user.id, email: data.user && data.user.email },
         };
-        save(K.session, session);
+        saveSession(session);
         return session;
     }
-    async function signIn(email, password) {
+    async function signIn(email, password, remember = true) {
+        localStorage.setItem(K.remember, remember ? '1' : '0');
         const s = await authRequest('password', { email, password });
         setStatus({ needsLogin: false, lastError: null });
         return s;
@@ -102,6 +119,7 @@
         const s = getSession();
         if (s) fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${s.access_token}` } }).catch(() => {});
         localStorage.removeItem(K.session);
+        try { sessionStorage.removeItem(K.session); } catch (e) { /* ignore */ }
         setStatus({ needsLogin: false });
     }
 
