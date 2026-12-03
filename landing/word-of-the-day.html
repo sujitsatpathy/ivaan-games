@@ -44,6 +44,7 @@
 </head>
 <body>
 <div class="wrap">
+    <div class="top-row"><a class="home-btn" href="../index.html">🏠 Home</a><span class="star-chip">⭐ <span id="star-total">0</span></span></div>
     <h1 class="page-title">📖 Word of the Day</h1>
     <p class="page-sub">One new word every day — learn it, use it, keep it!</p>
 
@@ -195,6 +196,9 @@ function finish(score) {
 
 showDay();
 renderWallet();
+</script>
+<script>
+(function () { const el = document.getElementById('star-total'); const upd = () => { el.textContent = LC.totalStars(); }; upd(); setInterval(upd, 800); })();
 </script>
 </body>
 </html>

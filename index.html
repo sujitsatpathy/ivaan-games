@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivaan's Learning Centre</title>
+    <meta name="description" content="Ivaan's learning app: today's plan, school lessons and practice games.">
     <!-- iPad app (home-screen) setup -->
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#0f3460">
@@ -15,816 +17,236 @@
     <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <script src="sync.js"></script>
     <script src="pwa.js"></script>
-    <title>Ivaan's Learning Centre — Fun Quizzes & Brain Games</title>
-    <meta name="description" content="Interactive learning games for kids: multiplication, addition, subtraction, world capitals, verbal reasoning, and more.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* ───── Reset ───── */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --ease: cubic-bezier(.25, .1, .25, 1);
-            --ease-out: cubic-bezier(0, 0, .25, 1);
-        }
-
-        html { scroll-behavior: smooth; }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: var(--font);
-            background: #000;
-            color: #1d1d1f;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 55%, #fefce8 100%);
+            min-height: 100vh; color: #1f2937; padding: 20px 16px 40px;
         }
+        .wrap { max-width: 860px; margin: 0 auto; }
+        a { color: inherit; text-decoration: none; }
 
-        /* ───── Navigation ───── */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
+        /* hello */
+        .hello { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+        .avatar { font-size: 64px; width: 92px; height: 92px; border-radius: 28px; background: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.08); flex-shrink: 0; }
+        .hello h1 { font-size: 30px; letter-spacing: -0.01em; }
+        .hello .rank { font-size: 17px; color: #475569; margin-top: 2px; }
+        .chips { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .chip { background: white; border-radius: 14px; padding: 7px 12px; font-weight: 800; font-size: 17px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
 
-        .nav-content {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255, 255, 255, 0.82);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: -0.01em;
-        }
+        .card { background: white; border-radius: 26px; padding: 20px; margin-bottom: 18px; box-shadow: 0 8px 28px rgba(15,23,42,0.07); }
+        .card h2 { font-size: 23px; margin-bottom: 4px; }
+        .sub { font-size: 17px; color: #475569; }
 
-        .nav-logo {
-            font-size: 18px;
-            line-height: 1;
-        }
+        /* today's plan */
+        .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+        .dots { display: flex; gap: 6px; }
+        .dots span { width: 14px; height: 14px; border-radius: 50%; background: #e2e8f0; }
+        .dots span.on { background: #22c55e; }
+        .task { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; border: 2px solid #e2e8f0; margin-top: 10px; transition: transform 0.15s; }
+        .task:active { transform: scale(0.98); }
+        .task .ico { font-size: 34px; width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .task .t { font-size: 20px; font-weight: 800; }
+        .task .d { font-size: 16px; color: #475569; margin-top: 2px; line-height: 1.35; }
+        .task .go { margin-left: auto; font-size: 17px; font-weight: 800; color: white; background: #2563eb; padding: 10px 16px; border-radius: 14px; white-space: nowrap; }
+        .task.done { background: #f0fdf4; border-color: #bbf7d0; }
+        .task.done .go { background: #16a34a; }
+        .all-done { margin-top: 14px; padding: 16px; border-radius: 18px; background: linear-gradient(135deg, #fef9c3, #dcfce7); font-size: 19px; font-weight: 800; text-align: center; line-height: 1.4; }
 
-        .nav-content span {
-            opacity: 0.65;
-        }
+        /* school lessons */
+        .lessons { display: flex; align-items: center; gap: 16px; background: #fbf8f1; border: 2px solid #e9e3d6; }
+        .lessons .ico { font-size: 44px; }
+        .bar { height: 10px; background: #e9e3d6; border-radius: 5px; overflow: hidden; margin-top: 8px; max-width: 320px; }
+        .bar div { height: 100%; background: #2f855a; border-radius: 5px; }
+        .lessons .go { margin-left: auto; background: #2f6f62; color: white; font-weight: 800; font-size: 17px; padding: 12px 16px; border-radius: 14px; white-space: nowrap; }
 
-        /* ───── Hero Section ───── */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 100px 24px 80px;
-            background: #000;
-            overflow: hidden;
-        }
+        /* games */
+        .games-h { display: flex; align-items: baseline; gap: 10px; margin: 6px 4px 12px; flex-wrap: wrap; }
+        .games-h h2 { font-size: 23px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        @media (max-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 420px) { .grid { grid-template-columns: repeat(2, 1fr); } .task .go { display: none; } }
+        .game { background: white; border-radius: 22px; padding: 16px 10px 14px; text-align: center; box-shadow: 0 6px 18px rgba(15,23,42,0.06); transition: transform 0.15s; }
+        .game:active { transform: scale(0.96); }
+        .game .gi { font-size: 40px; width: 68px; height: 68px; border-radius: 20px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; }
+        .game .gn { font-size: 17px; font-weight: 800; line-height: 1.2; }
+        .game .gb { font-size: 13px; color: #475569; margin-top: 4px; min-height: 16px; }
+        .c1 { background: #dbeafe; } .c2 { background: #dcfce7; } .c3 { background: #fef3c7; } .c4 { background: #fce7f3; }
+        .c5 { background: #ede9fe; } .c6 { background: #ccfbf1; } .c7 { background: #ffedd5; } .c8 { background: #e0f2fe; }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: 
-                radial-gradient(ellipse 80% 60% at 50% 40%, rgba(100, 80, 240, 0.15), transparent),
-                radial-gradient(ellipse 60% 50% at 30% 60%, rgba(56, 189, 248, 0.08), transparent),
-                radial-gradient(ellipse 60% 50% at 70% 70%, rgba(251, 191, 36, 0.06), transparent);
-            pointer-events: none;
-        }
-
-        .hero-eyebrow {
-            position: relative;
-            font-size: 17px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.55);
-            margin-bottom: 16px;
-            letter-spacing: -0.01em;
-            animation: hero-up 1s var(--ease-out) 0.1s both;
-        }
-
-        .hero h1 {
-            position: relative;
-            font-size: clamp(48px, 10vw, 96px);
-            font-weight: 900;
-            letter-spacing: -0.04em;
-            line-height: 1.0;
-            margin-bottom: 20px;
-            background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: hero-up 1s var(--ease-out) 0.2s both;
-        }
-
-        .hero-sub {
-            position: relative;
-            font-size: clamp(17px, 2.5vw, 21px);
-            color: rgba(255, 255, 255, 0.45);
-            font-weight: 400;
-            max-width: 500px;
-            line-height: 1.5;
-            margin-bottom: 40px;
-            animation: hero-up 1s var(--ease-out) 0.35s both;
-        }
-
-        /* Timer controls in hero */
-        .timer-controls {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-            animation: hero-up 1s var(--ease-out) 0.5s both;
-        }
-
-        .timer-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .timer-label svg {
-            width: 15px; height: 15px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-        }
-
-        .timer-options {
-            display: flex;
-            gap: 4px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 100px;
-            padding: 3px;
-        }
-
-        .timer-btn {
-            background: transparent;
-            border: none;
-            color: rgba(255, 255, 255, 0.5);
-            font-family: var(--font);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 7px 16px;
-            border-radius: 100px;
-            cursor: pointer;
-            transition: all 0.3s var(--ease);
-            outline: none;
-        }
-
-        .timer-btn:hover {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .timer-btn.active {
-            background: rgba(255, 255, 255, 0.15);
-            color: #fff;
-        }
-
-        .timer-hint {
-            width: 100%;
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.3);
-            text-align: center;
-            margin-top: 12px;
-            min-height: 18px;
-            animation: hero-up 1s var(--ease-out) 0.6s both;
-        }
-
-        .scroll-cue {
-            position: relative;
-            margin-top: 48px;
-            animation: hero-up 1s var(--ease-out) 0.7s both;
-        }
-
-        .scroll-cue svg {
-            width: 28px; height: 28px;
-            stroke: rgba(255, 255, 255, 0.2);
-            fill: none;
-            stroke-width: 2;
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(8px); }
-        }
-
-        @keyframes hero-up {
-            from { opacity: 0; transform: translateY(30px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ───── Section Tiles (Apple-style stacked panels) ───── */
-        .tile {
-            padding: 80px 24px 88px;
-            text-align: center;
-        }
-
-        .tile-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-        }
-
-        .tile-eyebrow {
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 8px;
-        }
-
-        .tile h2 {
-            font-size: clamp(36px, 6vw, 56px);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.05;
-            margin-bottom: 10px;
-        }
-
-        .tile-subtitle {
-            font-size: clamp(16px, 2vw, 21px);
-            font-weight: 400;
-            max-width: 480px;
-            margin: 0 auto 48px;
-            line-height: 1.45;
-        }
-
-        /* Section themes */
-        .tile.maths {
-            background: linear-gradient(180deg, #fef9ef 0%, #fff7e0 100%);
-            color: #1d1d1f;
-        }
-        .tile.maths .tile-eyebrow { color: #c87a1a; }
-        .tile.maths .tile-subtitle { color: #6e6e73; }
-
-        .tile.world {
-            background: linear-gradient(180deg, #eef9fc 0%, #e0f5fa 100%);
-            color: #1d1d1f;
-        }
-        .tile.world .tile-eyebrow { color: #0b7a8a; }
-        .tile.world .tile-subtitle { color: #6e6e73; }
-
-        .tile.reasoning {
-            background: linear-gradient(180deg, #f0fdf4 0%, #e3fbe9 100%);
-            color: #1d1d1f;
-        }
-        .tile.reasoning .tile-eyebrow { color: #15803d; }
-        .tile.reasoning .tile-subtitle { color: #6e6e73; }
-
-        .tile.science {
-            background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%);
-            color: #1d1d1f;
-        }
-        .tile.science .tile-eyebrow { color: #6d28d9; }
-        .tile.science .tile-subtitle { color: #6e6e73; }
-
-        .tile.school {
-            background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
-            color: #1d1d1f;
-        }
-        .tile.school .tile-eyebrow { color: #1d4ed8; }
-        .tile.school .tile-subtitle { color: #6e6e73; }
-
-        .tile.journey {
-            background: linear-gradient(180deg, #ecfdf5 0%, #e0f7fa 100%);
-            color: #1d1d1f;
-        }
-        .tile.journey .tile-eyebrow { color: #0f766e; }
-        .tile.journey .tile-subtitle { color: #6e6e73; }
-
-        .tile.lessons {
-            background: linear-gradient(180deg, #fbf8f1 0%, #f3efe4 100%);
-            color: #1d1d1f;
-        }
-        .tile.lessons .tile-eyebrow { color: #2f6f62; }
-        .tile.lessons .tile-subtitle { color: #6e6e73; }
-        .card.lessons .card-icon { background: #e5f0ec; }
-        .card.lessons .card-badge { color: #2f6f62; background: #e5f0ec; }
-
-        /* ───── Card Grid ───── */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* ───── Cards ───── */
-        .card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            text-decoration: none;
-            color: #1d1d1f;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 24px;
-            padding: 44px 28px 36px;
-            transition: transform 0.4s var(--ease),
-                        box-shadow 0.4s var(--ease);
-            cursor: pointer;
-        }
-
-        .card:hover {
-            transform: scale(1.03) translateY(-4px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-        }
-
-        .card:active {
-            transform: scale(0.98);
-        }
-
-        .card-icon {
-            width: 80px; height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 22px;
-            font-size: 40px;
-            margin-bottom: 20px;
-            transition: transform 0.4s var(--ease);
-        }
-
-        .card:hover .card-icon {
-            transform: scale(1.12);
-        }
-
-        .card-title {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-
-        .card-desc {
-            font-size: 15px;
-            color: #6e6e73;
-            line-height: 1.4;
-            margin-bottom: 10px;
-        }
-
-        .card-badge {
-            display: none;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 14px;
-            border-radius: 100px;
-            margin-top: 4px;
-        }
-
-        .card-badge.visible {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        /* Card colour themes */
-        .card.math .card-icon { background: #fef3c7; }
-        .card.math .card-badge { color: #92400e; background: #fef3c7; }
-
-        .card.world .card-icon { background: #cffafe; }
-        .card.world .card-badge { color: #155e75; background: #cffafe; }
-
-        .card.verbal .card-icon { background: #d1fae5; }
-        .card.verbal .card-badge { color: #065f46; background: #d1fae5; }
-
-        .card.pattern .card-icon { background: #ede9fe; }
-        .card.pattern .card-badge { color: #5b21b6; background: #ede9fe; }
-
-        .card.science .card-icon { background: #f5f3ff; }
-        .card.science .card-badge { color: #6d28d9; background: #f5f3ff; }
-
-        .card.journey .card-icon { background: #ccfbf1; }
-        .card.journey .card-badge { color: #115e59; background: #ccfbf1; }
-
-        .card.school .card-icon { background: #dbeafe; }
-        .card.school .card-badge { color: #1e40af; background: #dbeafe; }
-
-        /* ───── CTA link beneath cards ───── */
-        .tile-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-top: 32px;
-            font-size: 17px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: gap 0.3s var(--ease);
-        }
-
-        .tile.maths .tile-cta { color: #c87a1a; }
-        .tile.world .tile-cta { color: #0b7a8a; }
-        .tile.reasoning .tile-cta { color: #15803d; }
-
-        .tile-cta:hover { gap: 8px; }
-
-        .tile-cta svg {
-            width: 18px; height: 18px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* ───── Footer ───── */
-        .site-footer {
-            background: #f5f5f7;
-            padding: 36px 24px;
-            text-align: center;
-            border-top: 1px solid #d2d2d7;
-        }
-
-        .site-footer p {
-            font-size: 13px;
-            color: #86868b;
-            line-height: 1.6;
-        }
-
-        .site-footer a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-
-        .site-footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* ───── Scroll-reveal animation ───── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-
-        /* ───── Responsive ───── */
-        @media (max-width: 734px) {
-            .tile { padding: 56px 20px 64px; }
-            .tile h2 { margin-bottom: 6px; }
-            .tile-subtitle { margin-bottom: 36px; }
-            .card-grid { grid-template-columns: 1fr; gap: 16px; max-width: 400px; }
-            .card { padding: 36px 24px 28px; border-radius: 20px; }
-            .card-icon { width: 68px; height: 68px; font-size: 34px; border-radius: 18px; }
-            .card-title { font-size: 19px; }
-            .hero { min-height: 90vh; padding: 80px 20px 60px; }
-            .timer-options { gap: 2px; padding: 2px; }
-            .timer-btn { padding: 6px 12px; font-size: 12px; }
-            nav { height: 44px; }
-        }
-
-        @media (min-width: 735px) and (max-width: 1068px) {
-            .card-grid { grid-template-columns: repeat(2, 1fr); }
-        }
+        footer { text-align: center; margin-top: 26px; }
+        footer a { font-size: 15px; color: #64748b; padding: 8px 12px; }
+        .pop { animation: pop 0.6s ease; }
+        @keyframes pop { 0% { transform: scale(0.6); } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
     </style>
 </head>
 <body>
-
-    <!-- ─── Nav bar ─── -->
-    <nav>
-        <div class="nav-content">
-            <span class="nav-logo">📚</span>
-            Ivaan's Learning Centre
+<div class="wrap">
+    <div class="hello">
+        <div class="avatar" id="avatar">🥚</div>
+        <div>
+            <h1 id="greeting">Hello, Ivaan! 👋</h1>
+            <div class="rank" id="rank"></div>
+            <div class="chips"><span class="chip">🔥 <span id="streak">0</span>-day streak</span><span class="chip">⭐ <span id="stars">0</span> stars</span></div>
         </div>
-    </nav>
+    </div>
 
-    <!-- ─── Hero ─── -->
-    <section class="hero" id="hero">
-        <p class="hero-eyebrow">Learning made fun.</p>
-        <h1>Ivaan's<br>Learning Centre</h1>
-        <p class="hero-sub">Interactive quizzes for maths, world knowledge, and reasoning. Pick a challenge and beat your best score.</p>
+    <div class="card" id="plan">
+        <div class="plan-head"><h2>📋 Today’s plan</h2><div class="dots" id="dots"></div></div>
+        <div id="tasks"></div>
+        <div id="all-done"></div>
+    </div>
 
-        <div class="timer-controls" id="timer-selector">
-            <span class="timer-label">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="5" x2="12" y2="3"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
-                Timer
-            </span>
-            <div class="timer-options">
-                <button class="timer-btn" data-time="off">Off</button>
-                <button class="timer-btn" data-time="5">5s</button>
-                <button class="timer-btn" data-time="10">10s</button>
-                <button class="timer-btn" data-time="15">15s</button>
-                <button class="timer-btn" data-time="20">20s</button>
-            </div>
-        </div>
-        <div class="timer-hint" id="timer-hint">No timer — take your time!</div>
+    <a class="card lessons" href="landing/lessons.html" id="lessons-card">
+        <span class="ico">📚</span>
+        <span><h2>My School Lessons</h2><div class="sub" id="lessons-sub">This week’s lessons from school</div><div class="bar"><div id="lessons-bar" style="width:0%"></div></div></span>
+        <span class="go">Open ➜</span>
+    </a>
 
-        <div class="scroll-cue" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-        </div>
-    </section>
+    <div class="games-h"><h2 id="games-title">🎮 Games</h2><span class="sub" id="games-sub"></span></div>
+    <div class="grid" id="games"></div>
 
-    <!-- ─── My School Lessons ─── -->
-    <section class="tile lessons" id="lessons">
-        <div class="tile-inner">
-            <p class="tile-eyebrow reveal">Study time</p>
-            <h2 class="reveal reveal-delay-1">My School Lessons.</h2>
-            <p class="tile-subtitle reveal reveal-delay-2">This week's lessons from school, subject by subject. Tick each one off when it's done.</p>
-            <div class="card-grid">
-                <a href="landing/lessons.html" class="card lessons reveal" id="card-lessons">
-                    <div class="card-icon">📚</div>
-                    <div class="card-title">This week's lessons</div>
-                    <div class="card-desc">Continue where you left off</div>
-                    <div class="card-badge" id="badge-lessons"></div>
-                </a>
-            </div>
-        </div>
-    </section>
+    <footer><a href="parent.html">👨‍👩‍👦 Grown-ups</a></footer>
+</div>
 
-    <!-- ─── 11+ Journey ─── -->
-    <section class="tile journey" id="journey">
-        <div class="tile-inner">
-            <p class="tile-eyebrow reveal">11+ Journey</p>
-            <h2 class="reveal reveal-delay-1">A little every day.</h2>
-            <p class="tile-subtitle reveal reveal-delay-2">Do the Daily Quest, learn a new word, and earn your Alphabet Ninja belts.</p>
+<script src="landing/shared/learning-core.js"></script>
+<script src="landing/shared/school-week.js"></script>
+<script src="landing/questions/words.js"></script>
+<script>
+const S = window.IvaanSync;
+const $ = id => document.getElementById(id);
+const esc = LC.esc;
+const today = LC.todayKey();
 
-            <div class="card-grid">
-                <a href="landing/daily-quest.html" class="card journey reveal" id="card-quest">
-                    <div class="card-icon">🗺️</div>
-                    <div class="card-title">Daily Quest</div>
-                    <div class="card-desc">10 questions · keep your streak!</div>
-                    <div class="card-badge" id="best-quest"></div>
-                </a>
-                <a href="landing/word-of-the-day.html" class="card journey reveal reveal-delay-1" id="card-words">
-                    <div class="card-icon">📖</div>
-                    <div class="card-title">Word of the Day</div>
-                    <div class="card-desc">New word · Word Wallet</div>
-                    <div class="card-badge" id="best-words"></div>
-                </a>
-                <a href="landing/alphabet-ninja.html" class="card journey reveal reveal-delay-2" id="card-ninja">
-                    <div class="card-icon">🥷</div>
-                    <div class="card-title">Alphabet Ninja</div>
-                    <div class="card-desc">Letters &amp; secret codes</div>
-                    <div class="card-badge" id="best-ninja"></div>
-                </a>
-            </div>
-        </div>
-    </section>
+/* same explorer levels as the Daily Quest */
+const AVATARS = [
+    { at: 0, e: '🥚', name: 'Mystery Egg' }, { at: 3, e: '🐣', name: 'Little Chick' }, { at: 7, e: '🐥', name: 'Brave Chick' },
+    { at: 12, e: '🦊', name: 'Clever Fox' }, { at: 18, e: '🦉', name: 'Wise Owl' }, { at: 25, e: '🦁', name: 'Lion Learner' },
+    { at: 35, e: '🐬', name: 'Super Dolphin' }, { at: 50, e: '🐉', name: 'Dragon Scholar' }, { at: 75, e: '🦄', name: 'Unicorn Genius' },
+    { at: 100, e: '🚀', name: '11+ Rocket Legend' },
+];
 
-    <!-- ─── Mathematics ─── -->
-    <section class="tile maths">
-        <div class="tile-inner">
-            <p class="tile-eyebrow reveal">Mathematics</p>
-            <h2 class="reveal reveal-delay-1">Numbers made easy.</h2>
-            <p class="tile-subtitle reveal reveal-delay-2">Master times tables, sharpen your addition, and conquer subtraction challenges.</p>
+const GAMES = [
+    { href: 'landing/daily-quest.html', icon: '🗺️', name: 'Daily Quest', c: 'c6' },
+    { href: 'landing/word-of-the-day.html', icon: '📖', name: 'Word of the Day', c: 'c2', best: 'ivaan_best_words' },
+    { href: 'landing/alphabet-ninja.html', icon: '🥷', name: 'Alphabet Ninja', c: 'c5', best: 'ivaan_best_ninja' },
+    { href: 'landing/multiplication.html', icon: '✖️', name: 'Times Tables', c: 'c3', best: 'ivaan_best_multiplication', level: 'multiplication' },
+    { href: 'landing/addition.html', icon: '➕', name: 'Addition', c: 'c2', best: 'ivaan_best_addition', level: 'addition' },
+    { href: 'landing/subtraction.html', icon: '➖', name: 'Subtraction', c: 'c4', best: 'ivaan_best_subtraction', level: 'subtraction' },
+    { href: 'landing/verbal-reasoning.html', icon: '📝', name: 'Word Puzzles', c: 'c5', best: 'ivaan_best_verbal' },
+    { href: 'landing/non-verbal-reasoning.html', icon: '🔷', name: 'Pattern Puzzles', c: 'c1', best: 'ivaan_best_nonverbal' },
+    { href: 'landing/flags.html', icon: '🏳️', name: 'Flags', c: 'c7', best: 'ivaan_best_flags' },
+    { href: 'landing/country-capitals.html', icon: '🌍', name: 'Capitals', c: 'c8', best: 'ivaan_best_capitals' },
+    { href: 'landing/periodic-table.html', icon: '⚗️', name: 'Elements', c: 'c5', best: 'ivaan_best_periodic' },
+    { href: 'landing/school-curriculum.html', icon: '🏫', name: 'School Quiz', c: 'c1', best: 'ivaan_best_curriculum' },
+];
 
-            <div class="card-grid">
-                <a href="landing/multiplication.html" class="card math reveal" id="card-multiplication">
-                    <div class="card-icon">✖️</div>
-                    <div class="card-title">Multiplication</div>
-                    <div class="card-desc">Times tables fun!</div>
-                    <div class="card-badge" id="best-multiplication"></div>
-                </a>
-                <a href="landing/addition.html" class="card math reveal reveal-delay-1" id="card-addition">
-                    <div class="card-icon">➕</div>
-                    <div class="card-title">Addition</div>
-                    <div class="card-desc">Adding numbers</div>
-                    <div class="card-badge" id="best-addition"></div>
-                </a>
-                <a href="landing/subtraction.html" class="card math reveal reveal-delay-2" id="card-subtraction">
-                    <div class="card-icon">➖</div>
-                    <div class="card-title">Subtraction</div>
-                    <div class="card-desc">Taking away</div>
-                    <div class="card-badge" id="best-subtraction"></div>
-                </a>
-            </div>
-        </div>
-    </section>
+let LESSONS = null;
 
-    <!-- ─── World Knowledge ─── -->
-    <section class="tile world">
-        <div class="tile-inner">
-            <p class="tile-eyebrow reveal">World Knowledge</p>
-            <h2 class="reveal reveal-delay-1">Explore the globe.</h2>
-            <p class="tile-subtitle reveal reveal-delay-2">Test your knowledge of world capitals and identify flags from every continent.</p>
+function greeting() {
+    const h = new Date().getHours();
+    return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+}
 
-            <div class="card-grid">
-                <a href="landing/country-capitals.html" class="card world reveal" id="card-capitals">
-                    <div class="card-icon">🌍</div>
-                    <div class="card-title">Country Capitals</div>
-                    <div class="card-desc">World capitals quiz</div>
-                    <div class="card-badge" id="best-capitals"></div>
-                </a>
-                <a href="landing/flags.html" class="card world reveal reveal-delay-1" id="card-flags">
-                    <div class="card-icon">🏳️</div>
-                    <div class="card-title">Flag Quiz</div>
-                    <div class="card-desc">Guess the country!</div>
-                    <div class="card-badge" id="best-flags"></div>
-                </a>
-            </div>
-        </div>
-    </section>
+/* the next school lesson to do (same order as My School Lessons) */
+function nextLesson() {
+    if (!LESSONS) return null;
+    const now = SchoolWeek.current((S ? S.cachedSettings() : {}).schoolWeek, LESSONS.terms.map(t => ({ id: t.id, weeks: t.weeks })));
+    if (!now) return { unset: true };
+    const done = LC.load('ivaan_lessons', {});
+    const term = LESSONS.terms.find(t => t.id === now.term);
+    const weekDone = term.subjects.filter(s => done[`${term.id}.${s.id}.${now.week}`]).length;
+    let next = null;
+    for (const s of term.subjects) if (!done[`${term.id}.${s.id}.${now.week}`]) { next = { s, w: now.week }; break; }
+    if (!next) for (let w = 1; w < now.week && !next; w++) for (const s of term.subjects) if (!done[`${term.id}.${s.id}.${w}`]) { next = { s, w }; break; }
+    return { now, term, next, weekDone, total: term.subjects.length };
+}
 
-    <!-- ─── Reasoning ─── -->
-    <section class="tile reasoning">
-        <div class="tile-inner">
-            <p class="tile-eyebrow reveal">Reasoning</p>
-            <h2 class="reveal reveal-delay-1">Think sharper.</h2>
-            <p class="tile-subtitle reveal reveal-delay-2">Challenge your verbal and non-verbal reasoning with pattern puzzles and word games.</p>
+function render() {
+    const quest = LC.load('ivaan_quest', { history: {}, days: 0, streak: 0 });
+    const live = (quest.lastDate === today || quest.lastDate === LC.daysAgoKey(1)) ? quest.streak : 0;
+    const av = [...AVATARS].reverse().find(a => (quest.days || 0) >= a.at);
+    $('avatar').textContent = av.e;
+    $('greeting').textContent = `${greeting()}, Ivaan! 👋`;
+    $('rank').textContent = `Explorer level: ${av.name}`;
+    $('streak').textContent = live || 0;
+    $('stars').textContent = LC.totalStars();
 
-            <div class="card-grid">
-                <a href="landing/verbal-reasoning.html" class="card verbal reveal" id="card-verbal">
-                    <div class="card-icon">📝</div>
-                    <div class="card-title">Verbal Reasoning</div>
-                    <div class="card-desc">Words &amp; language</div>
-                    <div class="card-badge" id="best-verbal"></div>
-                </a>
-                <a href="landing/non-verbal-reasoning.html" class="card pattern reveal reveal-delay-1" id="card-nonverbal">
-                    <div class="card-icon">🔷</div>
-                    <div class="card-title">Non-Verbal Reasoning</div>
-                    <div class="card-desc">Patterns &amp; sequences</div>
-                    <div class="card-badge" id="best-nonverbal"></div>
-                </a>
-            </div>
-        </div>
-    </section>
+    /* today's plan: one school lesson, the Daily Quest, Word of the Day */
+    const lessonsDone = LC.load('ivaan_lessons', {});
+    const lessonToday = Object.values(lessonsDone).includes(today);
+    const nl = nextLesson();
+    let lessonTask;
+    if (nl && nl.next) lessonTask = { href: `landing/lessons.html#lesson/${nl.term.id}/${nl.next.s.id}/${nl.next.w}`, d: `${nl.next.s.name}: ${nl.next.s.lessons[nl.next.w - 1].title}` };
+    else lessonTask = { href: 'landing/lessons.html', d: nl && !nl.unset ? 'All caught up this week — pick any lesson you like' : 'Pick a lesson from this week' };
 
-    <!-- ─── Science ─── -->
-    <section class="tile science">
-        <div class="tile-inner">
-            <p class="tile-eyebrow reveal">Science</p>
-            <h2 class="reveal reveal-delay-1">Explore the elements.</h2>
-            <p class="tile-subtitle reveal reveal-delay-2">Test your knowledge of the periodic table — symbols, atomic numbers, and element names.</p>
+    const word = WORDS[((LC.dayNumber() % WORDS.length) + WORDS.length) % WORDS.length];
+    const wordDone = LC.load('ivaan_word_wallet', []).includes(word.w);
+    const questDone = !!quest.history && quest.history[today] !== undefined;
 
-            <div class="card-grid">
-                <a href="landing/periodic-table.html" class="card science reveal" id="card-periodic">
-                    <div class="card-icon">⚗️</div>
-                    <div class="card-title">Periodic Table</div>
-                    <div class="card-desc">Elements, symbols &amp; numbers</div>
-                    <div class="card-badge" id="best-periodic"></div>
-                </a>
-            </div>
-        </div>
-    </section>
+    const tasks = [
+        { done: lessonToday, ico: '📚', bg: '#fbf8f1', t: 'One school lesson', d: lessonToday ? 'Done today — great work!' : lessonTask.d, href: lessonTask.href },
+        { done: questDone, ico: '🗺️', bg: '#ccfbf1', t: 'Daily Quest', d: questDone ? `Done — you scored ${quest.history[today]}/10` : '10 questions to keep your streak going', href: 'landing/daily-quest.html' },
+        { done: wordDone, ico: word.emoji, bg: '#dcfce7', t: 'Word of the Day', d: wordDone ? `“${word.w}” is in your Word Wallet` : `Today’s word is “${word.w}”`, href: 'landing/word-of-the-day.html' },
+    ];
+    const n = tasks.filter(t => t.done).length;
+    $('dots').innerHTML = tasks.map(t => `<span class="${t.done ? 'on' : ''}"></span>`).join('');
+    $('tasks').innerHTML = tasks.map(t => `
+        <a class="task ${t.done ? 'done' : ''}" href="${t.href}">
+            <span class="ico" style="background:${t.bg}">${t.ico}</span>
+            <span><div class="t">${t.done ? '✅ ' : ''}${esc(t.t)}</div><div class="d">${esc(t.d)}</div></span>
+            <span class="go">${t.done ? 'Again' : 'Start ➜'}</span>
+        </a>`).join('');
 
-    <!-- ─── School Curriculum ─── -->
-    <section class="tile school" id="school">
-        <div class="tile-inner">
-            <p class="tile-eyebrow reveal">School Curriculum</p>
-            <h2 class="reveal reveal-delay-1">Learn what's in class.</h2>
-            <p class="tile-subtitle reveal reveal-delay-2">Year 2 questions that follow Ivaan's school topics, term by term. Pick a subject or mix them all.</p>
-
-            <div class="card-grid" id="school-grid">
-                <a href="landing/school-curriculum.html" class="card school reveal" id="card-curriculum">
-                    <div class="card-icon">🏫</div>
-                    <div class="card-title">All Subjects</div>
-                    <div class="card-desc">Choose a subject &amp; term</div>
-                    <div class="card-badge" id="best-curriculum"></div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ─── Footer ─── -->
-    <footer class="site-footer">
-        <p>Ivaan's Learning Centre &middot; Built with ❤️ &middot; <a href="index.html">Refresh</a> &middot; <a href="parent.html">👨‍👩‍👦 Parent dashboard</a> &middot; <a href="login.html?signout=1">Sign out</a></p>
-    </footer>
-
-    <script src="landing/questions/curriculum/loader.js"></script>
-    <script>
-        /* ── Scroll-reveal observer ── */
-        const revealEls = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.classList.add('visible');
-                    observer.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-        revealEls.forEach(el => observer.observe(el));
-
-        /* ── Timer selector ── */
-        let selectedTimer = localStorage.getItem('ivaan_timer') || 'off';
-        const timerBtns = document.querySelectorAll('.timer-btn');
-        const hintEl = document.getElementById('timer-hint');
-        const allCards = document.querySelectorAll('.card');
-
-        function updateTimerUI() {
-            timerBtns.forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.time === selectedTimer);
-            });
-            if (selectedTimer && selectedTimer !== 'off') {
-                hintEl.textContent = `⏱ ${selectedTimer} seconds per question`;
-            } else {
-                hintEl.textContent = 'No timer — take your time!';
-            }
-            allCards.forEach(card => {
-                const base = card.getAttribute('href').split('?')[0];
-                if (selectedTimer && selectedTimer !== 'off') {
-                    card.setAttribute('href', `${base}?timer=${selectedTimer}`);
-                } else {
-                    card.setAttribute('href', base);
-                }
-            });
+    if (n === tasks.length) {
+        if (localStorage.getItem('ivaan_plan_bonus') !== today) {
+            localStorage.setItem('ivaan_plan_bonus', today);
+            LC.addStars(5);
+            $('stars').textContent = LC.totalStars();
         }
+        $('all-done').innerHTML = `<div class="all-done pop">🎉 All done for today, Ivaan! +5 bonus ⭐<br><span style="font-weight:600;font-size:16px">Free play time — pick any game below.</span></div>`;
+        $('games-title').textContent = '🎮 Free play';
+        $('games-sub').textContent = 'You earned it!';
+    } else {
+        $('all-done').innerHTML = '';
+        $('games-title').textContent = '🎮 Games';
+        $('games-sub').textContent = 'Finish today’s plan for a +5 ⭐ bonus';
+    }
 
-        timerBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                selectedTimer = btn.dataset.time;
-                localStorage.setItem('ivaan_timer', selectedTimer);
-                updateTimerUI();
-            });
-        });
+    /* school lessons card */
+    if (nl && !nl.unset) {
+        $('lessons-sub').textContent = `${nl.term.name} · Week ${nl.now.week} · ${nl.weekDone} of ${nl.total} done this week`;
+        $('lessons-bar').style.width = (nl.weekDone / nl.total * 100) + '%';
+    }
 
-        updateTimerUI();
+    /* games */
+    $('games').innerHTML = GAMES.map(g => {
+        const best = g.best ? LC.load(g.best, null) : null;
+        const lvl = g.level ? LC.load('ivaan_level_' + g.level, null) : null;
+        const badge = lvl ? `Level ${lvl.level}` : best && best.games ? `Best ${best.best}/10` : '';
+        return `<a class="game" href="${g.href}"><div class="gi ${g.c}">${g.icon}</div><div class="gn">${esc(g.name)}</div><div class="gb">${badge}</div></a>`;
+    }).join('');
+}
 
-        /* ── Best scores ── */
-        const GAME_KEYS = [
-            { id: 'best-multiplication', key: 'ivaan_best_multiplication' },
-            { id: 'best-addition',       key: 'ivaan_best_addition' },
-            { id: 'best-subtraction',    key: 'ivaan_best_subtraction' },
-            { id: 'best-capitals',       key: 'ivaan_best_capitals' },
-            { id: 'best-verbal',         key: 'ivaan_best_verbal' },
-            { id: 'best-nonverbal',      key: 'ivaan_best_nonverbal' },
-            { id: 'best-flags',          key: 'ivaan_best_flags' },
-            { id: 'best-periodic',       key: 'ivaan_best_periodic' },
-            { id: 'best-curriculum',     key: 'ivaan_best_curriculum' },
-            { id: 'best-words',          key: 'ivaan_best_words' },
-            { id: 'best-ninja',          key: 'ivaan_best_ninja' },
-        ];
+/* settings a grown-up chose in the Parent Dashboard (school week, game timer) */
+function applySettings() {
+    const st = S ? S.cachedSettings() : {};
+    // the timer is a grown-up's choice now: off unless set in the Parent Dashboard
+    localStorage.setItem('ivaan_timer', st.timer !== undefined ? String(st.timer) : 'off');
+}
 
-        /* ── School lessons badge ── */
-        try {
-            const done = JSON.parse(localStorage.getItem('ivaan_lessons') || '{}');
-            const n = Object.keys(done).length;
-            if (n) { const el = document.getElementById('badge-lessons'); el.textContent = `✓ ${n} lesson${n === 1 ? '' : 's'} done`; el.classList.add('visible'); }
-        } catch (e) { /* ignore */ }
-
-        /* ── Daily Quest streak badge ── */
-        try {
-            const q = JSON.parse(localStorage.getItem('ivaan_quest') || 'null');
-            if (q && q.days > 0) {
-                const d = new Date(), pad = n => String(n).padStart(2, '0');
-                const key = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
-                const today = key(d); d.setDate(d.getDate() - 1);
-                const live = (q.lastDate === today || q.lastDate === key(d)) ? q.streak : 0;
-                const el = document.getElementById('best-quest');
-                el.textContent = q.history && q.history[today] !== undefined
-                    ? `✅ Done today · 🔥 ${live}-day streak`
-                    : (live > 0 ? `🔥 ${live}-day streak — keep it going!` : `🗺️ ${q.days} quests done`);
-                el.classList.add('visible');
-            }
-        } catch (e) { /* ignore */ }
-
-        GAME_KEYS.forEach(({ id, key }) => {
-            const saved = JSON.parse(localStorage.getItem(key) || 'null');
-            if (saved && saved.games > 0) {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.textContent = `★ Best: ${saved.best}/10 · ${saved.games} played`;
-                    el.classList.add('visible');
-                }
-            }
-        });
-
-        /* ── School curriculum: one card per subject, built from the JSON files ── */
-        loadCurriculum('landing/questions/curriculum/').then(subjects => {
-            const grid = document.getElementById('school-grid');
-            subjects.forEach(s => {
-                const a = document.createElement('a');
-                a.className = 'card school reveal visible';
-                a.href = `landing/school-curriculum.html?subject=${encodeURIComponent(s.id)}&start=1`;
-                const icon = document.createElement('div');
-                icon.className = 'card-icon';
-                icon.textContent = s.icon;
-                const title = document.createElement('div');
-                title.className = 'card-title';
-                title.textContent = s.name;
-                const desc = document.createElement('div');
-                desc.className = 'card-desc';
-                desc.textContent = `${s.questions.length} questions`;
-                a.append(icon, title, desc);
-                grid.appendChild(a);
-            });
-        }).catch(() => { /* JSON can't load (e.g. opened from file://) — the All Subjects card still works */ });
-    </script>
+(async () => {
+    applySettings();
+    render();
+    try { LESSONS = await (await fetch('landing/questions/school/year2-lessons.json')).json(); render(); } catch (e) { /* offline first visit */ }
+    if (S && S.getSession() && navigator.onLine) {
+        try { await S.getSettings(); applySettings(); render(); } catch (e) { /* keep saved settings */ }
+    }
+})();
+window.addEventListener('pageshow', e => { if (e.persisted) render(); });
+</script>
 </body>
 </html>
