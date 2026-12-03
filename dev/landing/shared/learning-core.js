@@ -420,8 +420,10 @@ const LC = (() => {
             <button class="lc-next">Next ➜</button>`;
         const $ = s => root.querySelector(s);
 
+        let shownAt = Date.now();
         function show() {
             locked = false;
+            shownAt = Date.now();
             const q = questions[idx];
             $('.lc-count b').textContent = idx + 1;
             $('.lc-fill').style.width = (idx / questions.length * 100) + '%';
@@ -456,6 +458,13 @@ const LC = (() => {
             });
             recordTopic(q.topic, ok);
             results.push({ topic: q.topic, ok });
+            if (window.IvaanSync) {
+                window.IvaanSync.logAnswer({
+                    game: opts.game, topic: q.topic, category: q.cat, question: q.q,
+                    chosen: opt, correct_answer: q.answer, is_correct: ok,
+                    seconds: (Date.now() - shownAt) / 1000, rematch: !!q.fromMistakes,
+                });
+            }
             if (ok) {
                 score++;
                 $('.lc-score b').textContent = score;

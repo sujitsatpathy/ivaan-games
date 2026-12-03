@@ -1,0 +1,16 @@
+{
+    "name": "Ivaan's Learning Centre",
+    "short_name": "Ivaan's Learning",
+    "description": "Daily quests, word games, maths and reasoning practice.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#4facfe",
+    "theme_color": "#0f3460",
+    "icons": [
+        { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

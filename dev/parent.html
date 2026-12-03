@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Ivaan's Progress</title>
+    <!-- Installable as its own home-screen app on a parent's phone -->
+    <link rel="manifest" href="parent.webmanifest">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ivaan Progress">
+    <link rel="apple-touch-icon" href="icons/parent-180.png">
+    <link rel="icon" type="image/png" href="icons/parent-192.png">
+    <script src="sync.js"></script>
+    <script src="pwa.js" defer></script>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --border: #e2e8f0;
+            --text: #191919;
+            --text-2: #666666;
+            --grid: #e5e7eb;
+            --series-1: #257de0;
+            --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d; --neutral: #94a3b8;
+            --heat-0: #eef2f6; --heat-1: #cce3fd; --heat-2: #84b9f3; --heat-3: #338ced; --heat-4: #1b64be;
+            --brand: #1e3a8a;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+                --bg: #0f1115; --surface: #191919; --surface-2: #222326; --border: #2e3035;
+                --text: #efefef; --text-2: #9c9c9c; --grid: #2e3035;
+                --series-1: #338ced;
+                --heat-0: #26282c; --heat-1: #0e3d7e; --heat-2: #1757ac; --heat-3: #338ced; --heat-4: #84b9f3;
+                --brand: #3b82f6;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); padding: 0 0 40px; }
+        header { background: linear-gradient(135deg, #1e3a8a, #0f766e); color: white; padding: 22px 18px 18px; }
+        header h1 { font-size: 24px; }
+        header .sub { opacity: 0.85; font-size: 14px; margin-top: 4px; }
+        .wrap { max-width: 860px; margin: 0 auto; padding: 0 14px; }
+        .toolbar { display: flex; gap: 8px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+        .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+        .seg button { border: none; background: none; color: var(--text-2); padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .seg button.on { background: var(--brand); color: white; }
+        .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 14px; cursor: pointer; font-family: inherit; }
+        .btn.primary { background: var(--brand); color: white; border-color: var(--brand); font-weight: 700; }
+        .spacer { flex: 1; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+        .card h2 { font-size: 17px; margin-bottom: 2px; }
+        .card .hint { color: var(--text-2); font-size: 13px; margin-bottom: 12px; }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+        .tile .lbl { font-size: 12px; color: var(--text-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+        .tile .val { font-size: 28px; font-weight: 800; margin-top: 4px; }
+        .tile .val small { font-size: 14px; color: var(--text-2); font-weight: 600; }
+        .tile .delta { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+        .row { padding: 10px 0; border-top: 1px solid var(--border); }
+        .row:first-of-type { border-top: none; }
+        .row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 15px; }
+        .row-top .name { font-weight: 700; }
+        .row-meta { font-size: 13px; color: var(--text-2); margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .bar { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+        .bar > div { height: 100%; border-radius: 0 4px 4px 0; }
+        .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; border: 1.5px solid; white-space: nowrap; color: var(--text); }
+        .chip i { font-style: normal; display: inline-block; width: 14px; height: 14px; border-radius: 50%; color: white; font-size: 10px; line-height: 14px; text-align: center; }
+        .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; }
+        .heat div { aspect-ratio: 1; border-radius: 3px; min-width: 0; }
+        .heat-wrap { display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+        .heat-days { display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px; font-size: 10px; color: var(--text-2); }
+        .heat-days span { display: flex; align-items: center; }
+        .legend { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--text-2); margin-top: 10px; }
+        .legend span.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+        svg text { fill: var(--text-2); font-size: 11px; }
+        .mistake { padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; }
+        .mistake:first-child { border-top: none; }
+        .mistake .q { font-weight: 600; white-space: pre-line; margin: 3px 0 5px; }
+        .mistake .ans { display: flex; gap: 14px; flex-wrap: wrap; }
+        .mistake .meta { font-size: 12px; color: var(--text-2); }
+        .x { color: var(--critical); font-weight: 700; }
+        .ok { color: var(--good); font-weight: 700; }
+        .focus { padding: 10px 12px; background: var(--surface-2); border-radius: 12px; margin-top: 8px; font-size: 14px; line-height: 1.5; }
+        .focus a { color: var(--series-1); font-weight: 700; text-decoration: none; }
+        .pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 4px 10px; font-size: 13px; }
+        table.tv { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+        table.tv th, table.tv td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); }
+        details summary { cursor: pointer; color: var(--series-1); font-size: 13px; margin-top: 10px; }
+        .login { max-width: 380px; margin: 30px auto; }
+        .login label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+        .login input, .settings input[type=text] { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; background: var(--surface-2); color: var(--text); }
+        .login .btn { width: 100%; margin-top: 16px; padding: 13px; font-size: 16px; }
+        .err { color: var(--critical); font-size: 14px; margin-top: 10px; min-height: 18px; }
+        .switch { display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--surface-2); border-radius: 12px; margin: 10px 0; cursor: pointer; }
+        .switch input { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; }
+        .switch b { display: block; }
+        .switch span { font-size: 13px; color: var(--text-2); }
+        .kv { font-size: 14px; color: var(--text-2); line-height: 1.8; }
+        .kv b { color: var(--text); }
+        .empty { text-align: center; color: var(--text-2); padding: 18px 6px; font-size: 15px; line-height: 1.6; }
+        #tip { position: fixed; pointer-events: none; background: #111827; color: white; font-size: 12px; padding: 6px 9px; border-radius: 8px; z-index: 50; display: none; max-width: 220px; line-height: 1.4; }
+        .loading { text-align: center; padding: 40px; color: var(--text-2); }
+        .hidden { display: none !important; }
+        .foot { text-align: center; font-size: 13px; margin-top: 10px; }
+        .foot a { color: var(--text-2); }
+    </style>
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <h1>📊 Ivaan's Progress</h1>
+        <div class="sub" id="sub">Parent dashboard</div>
+    </div>
+</header>
+
+<div class="wrap">
+    <!-- Sign in -->
+    <div id="login-view" class="card login hidden">
+        <h2>Parent sign-in</h2>
+        <p class="hint">Use the email and password you created in Supabase (Authentication → Users).</p>
+        <form id="login-form">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+            <button class="btn primary" type="submit" id="login-btn">Sign in</button>
+            <div class="err" id="login-err"></div>
+        </form>
+    </div>
+
+    <!-- Report -->
+    <div id="report-view" class="hidden">
+        <div class="toolbar">
+            <div class="seg" id="period">
+                <button data-days="7" class="on">7 days</button>
+                <button data-days="30">30 days</button>
+                <button data-days="90">90 days</button>
+            </div>
+            <span class="spacer"></span>
+            <button class="btn" id="refresh">↻ Refresh</button>
+        </div>
+        <div id="report"><div class="loading">Loading Ivaan's progress…</div></div>
+    </div>
+
+    <!-- Settings (always visible once signed in) -->
+    <div id="settings" class="card settings hidden">
+        <h2>⚙️ This device</h2>
+        <p class="hint">Do this once on <b>Ivaan's iPad</b> (inside his home-screen app): switch recording on. Leave it off on your own phone.</p>
+        <label class="switch">
+            <input type="checkbox" id="record">
+            <div><b>Record Ivaan's answers on this device</b>
+            <span>Every answer he gives in the games is saved and uploaded to this dashboard. Works offline — answers upload when Wi-Fi is back.</span></div>
+        </label>
+        <div id="device-row" class="hidden">
+            <label class="hint" for="device-name" style="display:block;margin:8px 0 4px">Device name</label>
+            <input type="text" id="device-name" maxlength="30">
+        </div>
+        <div class="kv" id="sync-info" style="margin-top:10px"></div>
+        <div class="toolbar">
+            <button class="btn" id="sync-now">⇪ Sync now</button>
+            <span class="spacer"></span>
+            <button class="btn" id="signout">Sign out</button>
+        </div>
+    </div>
+
+    <p class="foot"><a href="index.html">← Back to Ivaan's Learning Centre</a></p>
+</div>
+<div id="tip"></div>
+
+<script>
+const S = window.IvaanSync;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return keyOf(d); };
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmtDay = k => parseKey(k).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const pct = (r, n) => n ? Math.round(r / n * 100) : null;
+function ago(iso) {
+    if (!iso) return 'never';
+    const s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 90) return 'just now';
+    if (s < 3600) return `${Math.round(s / 60)} min ago`;
+    if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+    return `${Math.round(s / 86400)} days ago`;
+}
+
+/* ── which 11+ area each topic belongs to ── */
+const AREAS = [
+    { id: 'maths',   name: 'Maths',                    test: t => t.startsWith('Maths:') },
+    { id: 'english', name: 'English & vocabulary',     test: t => t.startsWith('Words:') },
+    { id: 'verbal',  name: 'Verbal reasoning',         test: t => t.startsWith('Alphabet:') || t.startsWith('Verbal:') },
+    { id: 'nvr',     name: 'Non-verbal reasoning',     test: t => t.startsWith('Non-verbal:') },
+    { id: 'school',  name: 'School & general knowledge', test: t => t.startsWith('Knowledge:') || t.startsWith('Curriculum:') },
+];
+const areaOf = t => (AREAS.find(a => a.test(t || '')) || { name: 'Other' }).name;
+/* where to practise a topic */
+function practiceLink(topic) {
+    const t = topic || '';
+    if (t.startsWith('Words:')) return ['word-of-the-day.html', '📖 Word of the Day'];
+    if (t.startsWith('Alphabet:')) return ['alphabet-ninja.html', '🥷 Alphabet Ninja'];
+    if (t === 'Maths: addition') return ['addition.html', '➕ Addition'];
+    if (t === 'Maths: subtraction') return ['subtraction.html', '➖ Subtraction'];
+    if (t === 'Maths: times tables') return ['multiplication.html', '✖️ Multiplication'];
+    if (t.startsWith('Maths:')) return ['daily-quest.html', '🗺️ Daily Quest'];
+    if (t.startsWith('Verbal:')) return ['verbal-reasoning.html', '📝 Verbal Reasoning'];
+    if (t.startsWith('Non-verbal:')) return ['non-verbal-reasoning.html', '🔷 Non-Verbal Reasoning'];
+    if (t.startsWith('Curriculum:')) return ['school-curriculum.html', '🏫 School Curriculum'];
+    if (t === 'Knowledge: flags') return ['flags.html', '🏳️ Flag Quiz'];
+    if (t === 'Knowledge: capitals') return ['country-capitals.html', '🌍 Country Capitals'];
+    if (t === 'Knowledge: elements') return ['periodic-table.html', '⚗️ Periodic Table'];
+    return null;
+}
+
+/* status: always icon + label + colour, never colour alone */
+function status(p, n) {
+    if (p == null || n < 5) return { col: 'var(--neutral)', icon: '·', label: n ? 'Few answers' : 'Not tried' };
+    if (p >= 80) return { col: 'var(--good)', icon: '✓', label: 'Strong' };
+    if (p >= 60) return { col: 'var(--warning)', icon: '!', label: 'Getting there' };
+    return { col: 'var(--critical)', icon: '✗', label: 'Focus' };
+}
+const chip = st => `<span class="chip" style="border-color:${st.col}"><i style="background:${st.col}">${st.icon}</i>${st.label}</span>`;
+function trend(p, prev, nPrev, days) {
+    if (p == null || prev == null || nPrev < 5) return '';
+    const d = p - prev;
+    if (Math.abs(d) < 3) return `→ steady vs previous ${days} days`;
+    return `${d > 0 ? '▲ +' : '▼ −'}${Math.abs(d)} pts vs previous ${days} days`;
+}
+const summarise = rows => {
+    const n = rows.length, r = rows.filter(a => a.is_correct).length;
+    return { n, r, p: pct(r, n) };
+};
+
+/* ── data ── */
+let ANSWERS = [], STATE = null, PERIOD = 7;
+async function loadData() {
+    const since = daysAgo(181);
+    const [answers, state] = await Promise.all([
+        S.selectAll(`answers?select=answered_at,local_date,game,topic,category,question,chosen,correct_answer,is_correct,seconds,rematch,device&local_date=gte.${since}&order=answered_at.desc`),
+        S.api('progress_state?select=data,updated_at,device').then(r => r.json()),
+    ]);
+    ANSWERS = answers;
+    STATE = state[0] || null;
+}
+
+/* ── rendering ── */
+function render() {
+    const days = PERIOD;
+    const start = daysAgo(days - 1), prevStart = daysAgo(2 * days - 1), prevEnd = daysAgo(days);
+    const cur = ANSWERS.filter(a => a.local_date >= start);
+    const prev = ANSWERS.filter(a => a.local_date >= prevStart && a.local_date <= prevEnd);
+    const data = (STATE && STATE.data) || {};
+    const last = ANSWERS[0];
+    $('sub').textContent = last ? `Last activity ${ago(last.answered_at)} · ${last.device || 'iPad'}` : 'No activity recorded yet';
+
+    if (!ANSWERS.length) {
+        $('report').innerHTML = `<div class="card empty">No answers recorded yet.<br><br>
+            On <b>Ivaan's iPad</b>, open his Learning Centre app, tap <b>👨‍👩‍👦 Parent dashboard</b> at the bottom,
+            sign in, and switch on <b>Record Ivaan's answers on this device</b> (below).<br>
+            After his next game, pull down ↻ Refresh here.</div>`;
+        return;
+    }
+
+    let html = '';
+    // ── headline tiles
+    const sCur = summarise(cur), sPrev = summarise(prev);
+    const activeDays = new Set(cur.map(a => a.local_date)).size;
+    const mins = Math.round(cur.reduce((t, a) => t + Math.min(Number(a.seconds) || 0, 120), 0) / 60);
+    const quest = data.ivaan_quest || {};
+    const liveStreak = (quest.lastDate === daysAgo(0) || quest.lastDate === daysAgo(1)) ? quest.streak : 0;
+    html += `<div class="tiles">
+        <div class="tile"><div class="lbl">Days practised</div><div class="val">${activeDays}<small> / ${days}</small></div></div>
+        <div class="tile"><div class="lbl">Questions</div><div class="val">${sCur.n}</div><div class="delta">${sPrev.n ? `${sCur.n >= sPrev.n ? '▲' : '▼'} vs ${sPrev.n} in previous ${days} days` : ''}</div></div>
+        <div class="tile"><div class="lbl">Accuracy</div><div class="val">${sCur.p ?? '–'}<small>%</small></div><div class="delta">${trend(sCur.p, sPrev.p, sPrev.n, days).replace(/ vs previous.*/, '')}</div></div>
+        <div class="tile"><div class="lbl">Time on task</div><div class="val">${mins}<small> min</small></div></div>
+        <div class="tile"><div class="lbl">Quest streak</div><div class="val">🔥 ${liveStreak || 0}</div><div class="delta">Best ${quest.bestStreak || 0} day${quest.bestStreak === 1 ? '' : 's'}</div></div>
+    </div>`;
+
+    // ── 11+ areas
+    html += `<div class="card"><h2>🎯 11+ areas</h2><p class="hint">Accuracy in the last ${days} days, grouped the way the Kent Test is. ✓ Strong 80%+ · ! Getting there 60–79% · ✗ Focus under 60%.</p>`;
+    AREAS.forEach(area => {
+        const c = summarise(cur.filter(a => area.test(a.topic || '')));
+        const p = summarise(prev.filter(a => area.test(a.topic || '')));
+        const st = status(c.p, c.n);
+        html += `<div class="row"><div class="row-top"><span class="name">${area.name}</span>${chip(st)}</div>
+            <div class="bar"><div style="width:${c.p || 0}%;background:${st.col}"></div></div>
+            <div class="row-meta"><span>${c.n ? `<b>${c.p}%</b> · ${c.n} questions` : 'Not practised in this period'}</span><span>${trend(c.p, p.p, p.n, days)}</span></div></div>`;
+    });
+    html += `</div>`;
+
+    // ── focus suggestions
+    const byTopic = {};
+    cur.forEach(a => { (byTopic[a.topic || 'Other'] = byTopic[a.topic || 'Other'] || []).push(a); });
+    const topicRows = Object.entries(byTopic).map(([t, rows]) => {
+        const s = summarise(rows);
+        const pr = summarise(prev.filter(a => a.topic === t));
+        return { t, ...s, prev: pr, last: rows[0].local_date };
+    });
+    const weak = topicRows.filter(r => r.n >= 5 && r.p < 80).sort((a, b) => a.p - b.p).slice(0, 3);
+    html += `<div class="card"><h2>💡 What to practise next</h2>`;
+    if (!weak.length) html += `<div class="focus">🎉 No weak spots in the last ${days} days — every topic with 5+ answers is at 80% or more. Keep the daily habit going!</div>`;
+    weak.forEach(w => {
+        const link = practiceLink(w.t);
+        html += `<div class="focus"><b>${esc(w.t)}</b> — ${w.p}% right (${w.r} of ${w.n}).${link ? ` Practise with <a href="landing/${link[0]}">${link[1]}</a>.` : ''}</div>`;
+    });
+    html += `</div>`;
+
+    // ── calendar heatmap (12 weeks, Monday-first columns)
+    const perDay = {};
+    ANSWERS.forEach(a => { const d = perDay[a.local_date] = perDay[a.local_date] || { n: 0, r: 0 }; d.n++; if (a.is_correct) d.r++; });
+    const today = new Date();
+    const dow = (today.getDay() + 6) % 7; // Monday = 0
+    const startDate = new Date(today); startDate.setDate(today.getDate() - dow - 7 * 11);
+    const heatCol = n => n === 0 ? 'var(--heat-0)' : n < 10 ? 'var(--heat-1)' : n < 20 ? 'var(--heat-2)' : n < 30 ? 'var(--heat-3)' : 'var(--heat-4)';
+    let cells = '';
+    for (let i = 0; i < 84; i++) {
+        const d = new Date(startDate); d.setDate(startDate.getDate() + i);
+        const k = keyOf(d);
+        const v = perDay[k] || { n: 0, r: 0 };
+        const future = d > today;
+        cells += `<div style="background:${future ? 'transparent' : heatCol(v.n)}" ${future ? '' : `data-tip="${fmtDay(k)}<br>${v.n ? `${v.n} questions · ${pct(v.r, v.n)}% right` : 'No practice'}"`}></div>`;
+    }
+    html += `<div class="card"><h2>📅 Practice calendar</h2><p class="hint">Last 12 weeks — each square is a day. Tap a square for details.</p>
+        <div class="heat-wrap"><div class="heat-days"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
+        <div class="heat">${cells}</div></div>
+        <div class="legend">Questions per day: <span class="sw" style="background:var(--heat-0)"></span>0 <span class="sw" style="background:var(--heat-1)"></span>1–9 <span class="sw" style="background:var(--heat-2)"></span>10–19 <span class="sw" style="background:var(--heat-3)"></span>20–29 <span class="sw" style="background:var(--heat-4)"></span>30+</div></div>`;
+
+    // ── activity bar chart (daily for 7/30 days, weekly for 90)
+    const buckets = [];
+    if (days <= 30) {
+        for (let i = days - 1; i >= 0; i--) { const k = daysAgo(i); const v = perDay[k] || { n: 0, r: 0 }; buckets.push({ label: fmtDay(k), short: days === 7 ? fmtDay(k).split(' ')[0] : String(parseKey(k).getDate()), ...v }); }
+    } else {
+        for (let w = 12; w >= 0; w--) {
+            let n = 0, r = 0;
+            for (let i = 0; i < 7; i++) { const v = perDay[daysAgo(w * 7 + i)]; if (v) { n += v.n; r += v.r; } }
+            buckets.push({ label: `Week ending ${fmtDay(daysAgo(w * 7))}`, short: fmtDay(daysAgo(w * 7)).split(' ').slice(1).join(' '), n, r });
+        }
+    }
+    html += `<div class="card"><h2>📈 Questions answered</h2><p class="hint">${days <= 30 ? 'Per day' : 'Per week'}, last ${days} days. Tap a bar for accuracy.</p>${barChart(buckets)}
+        <details><summary>View as table</summary><table class="tv"><tr><th>${days <= 30 ? 'Day' : 'Week'}</th><th>Questions</th><th>Right</th></tr>
+        ${buckets.slice().reverse().map(b => `<tr><td>${b.label}</td><td>${b.n}</td><td>${b.n ? pct(b.r, b.n) + '%' : '–'}</td></tr>`).join('')}</table></details></div>`;
+
+    // ── topic breakdown
+    topicRows.sort((a, b) => (b.n >= 5) - (a.n >= 5) || a.p - b.p);
+    html += `<div class="card"><h2>📚 Every topic</h2><p class="hint">Weakest first. Topics need 5+ answers before they get a rating.</p>`;
+    topicRows.forEach(r => {
+        const st = status(r.p, r.n);
+        html += `<div class="row"><div class="row-top"><span class="name">${esc(r.t)}</span>${chip(st)}</div>
+            <div class="bar"><div style="width:${r.p}%;background:${st.col}"></div></div>
+            <div class="row-meta"><span><b>${r.p}%</b> · ${r.r}/${r.n}</span><span>${esc(areaOf(r.t))}</span><span>Last: ${fmtDay(r.last)}</span><span>${trend(r.p, r.prev.p, r.prev.n, days)}</span></div></div>`;
+    });
+    html += `</div>`;
+
+    // ── recent mistakes
+    const wrong = cur.filter(a => !a.is_correct).slice(0, 25);
+    html += `<div class="card"><h2>🔍 Recent mistakes</h2><p class="hint">The last ${wrong.length} wrong answers. Talking one or two through together is the best way to fix them.</p>`;
+    if (!wrong.length) html += `<div class="empty">No mistakes in the last ${days} days! 🌟</div>`;
+    wrong.forEach(a => {
+        const fixed = ANSWERS.some(b => b.is_correct && b.question === a.question && b.answered_at > a.answered_at);
+        html += `<div class="mistake"><div class="meta">${fmtDay(a.local_date)} · ${esc(S.GAME_NAMES[a.game] || a.game)} · ${esc(a.topic || '')}</div>
+            <div class="q">${esc(a.question)}</div>
+            <div class="ans"><span>He chose: <span class="x">✗ ${esc(a.chosen)}</span></span><span>Answer: <span class="ok">✓ ${esc(a.correct_answer)}</span></span>
+            <span class="meta">${fixed ? '✅ Got it right later' : '🔁 Not fixed yet'}</span></div></div>`;
+    });
+    html += `</div>`;
+
+    // ── games played
+    const byGame = {};
+    cur.forEach(a => { (byGame[a.game] = byGame[a.game] || []).push(a); });
+    html += `<div class="card"><h2>🎮 Games played</h2><p class="hint">Last ${days} days.</p>`;
+    Object.entries(byGame).sort((a, b) => b[1].length - a[1].length).forEach(([g, rows]) => {
+        const s = summarise(rows);
+        html += `<div class="row"><div class="row-top"><span class="name">${esc(S.GAME_NAMES[g] || g)}</span><span>${s.n} questions · ${s.p}%</span></div>
+            <div class="row-meta">Last played ${fmtDay(rows[0].local_date)} · avg ${Math.round(rows.reduce((t, a) => t + Math.min(Number(a.seconds) || 0, 120), 0) / rows.length)}s per question</div></div>`;
+    });
+    html += `</div>`;
+
+    // ── collections from the iPad's saved progress
+    const ninja = data.ivaan_ninja || { unlocked: 1, best: {} };
+    const BELTS = [['white', 'White'], ['yellow', 'Yellow'], ['orange', 'Orange'], ['green', 'Green'], ['black', 'Black']];
+    const earned = BELTS.filter(([id]) => (ninja.best || {})[id] >= 8).map(([, n]) => n);
+    const wallet = data.ivaan_word_wallet || [];
+    const mistakesBank = (data.ivaan_mistakes || []).length;
+    const bests = Object.entries(data).filter(([k, v]) => k.startsWith('ivaan_best_') && v && v.games)
+        .map(([k, v]) => `<span class="pill">${esc(k.replace('ivaan_best_', '').replace(/^\w/, c => c.toUpperCase()))}: best ${v.best}/10 · ${v.games} played</span>`).join('');
+    html += `<div class="card"><h2>🏆 Achievements</h2><p class="hint">From Ivaan's iPad${STATE ? `, updated ${ago(STATE.updated_at)}` : ''}.</p>
+        <div class="kv">🗺️ Daily quests completed: <b>${quest.days || 0}</b> · ⭐ Stars: <b>${quest.stars || 0}</b> · 🔥 Best streak: <b>${quest.bestStreak || 0}</b> day${quest.bestStreak === 1 ? '' : 's'}<br>
+        🥋 Ninja belts earned: <b>${earned.length ? earned.join(', ') : 'none yet'}</b><br>
+        🔁 Questions waiting in his mistake bank: <b>${mistakesBank}</b></div>
+        <p class="kv" style="margin-top:8px">💼 Word Wallet (<b>${wallet.length}</b> words):</p>
+        <div class="pill-list">${wallet.length ? wallet.map(w => `<span class="pill">${esc(w)}</span>`).join('') : '<span class="hint">No words collected yet.</span>'}</div>
+        ${bests ? `<p class="kv" style="margin-top:10px">Personal bests:</p><div class="pill-list">${bests}</div>` : ''}</div>`;
+
+    $('report').innerHTML = html;
+}
+
+function barChart(buckets) {
+    const W = 600, H = 190, L = 30, B = 26, T = 10;
+    const max = Math.max(8, ...buckets.map(b => b.n));
+    const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const tick = [1, 2, 2.5, 5, 10].map(m => m * mag).find(t => t >= raw);
+    const top = tick * 4;
+    const plotW = W - L - 6, plotH = H - B - T;
+    const bw = plotW / buckets.length;
+    const barW = Math.max(3, Math.min(28, bw - 4));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Questions answered chart">`;
+    for (let i = 0; i <= 4; i++) {
+        const v = top / 4 * i, y = T + plotH - plotH * v / top;
+        svg += `<line x1="${L}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${Math.round(v)}</text>`;
+    }
+    const every = Math.ceil(buckets.length / 10);
+    buckets.forEach((b, i) => {
+        const x = L + i * bw + (bw - barW) / 2;
+        const h = plotH * b.n / top;
+        const y = T + plotH - h;
+        if (b.n) {
+            const r = Math.min(4, barW / 2, h);
+            svg += `<path d="M${x},${T + plotH} V${y + r} Q${x},${y} ${x + r},${y} H${x + barW - r} Q${x + barW},${y} ${x + barW},${y + r} V${T + plotH} Z" fill="var(--series-1)"/>`;
+        }
+        svg += `<rect x="${L + i * bw}" y="${T}" width="${bw}" height="${plotH}" fill="transparent" data-tip="${b.label}<br>${b.n ? `${b.n} questions · ${pct(b.r, b.n)}% right` : 'No practice'}"/>`;
+        if (i % every === 0 || i === buckets.length - 1) svg += `<text x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(b.short)}</text>`;
+    });
+    svg += `<line x1="${L}" x2="${W - 6}" y1="${T + plotH}" y2="${T + plotH}" stroke="var(--text-2)" stroke-width="1"/></svg>`;
+    return svg;
+}
+
+/* ── tooltip (hover on computers, tap on phones) ── */
+const tip = $('tip');
+function showTip(el, x, y) {
+    tip.innerHTML = el.getAttribute('data-tip');
+    tip.style.display = 'block';
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2)) + 'px';
+    tip.style.top = Math.max(8, y - h - 12) + 'px';
+}
+document.addEventListener('mousemove', e => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el) showTip(el, e.clientX, e.clientY); else tip.style.display = 'none';
+});
+document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); }
+    else tip.style.display = 'none';
+});
+window.addEventListener('scroll', () => { tip.style.display = 'none'; }, { passive: true });
+
+/* ── settings panel ── */
+function renderSettings() {
+    const s = S.getSession();
+    const st = S.status();
+    $('record').checked = S.isRecording();
+    $('device-row').classList.toggle('hidden', !S.isRecording());
+    $('device-name').value = S.deviceName();
+    $('sync-info').innerHTML = `Signed in as <b>${esc(s && s.user && s.user.email)}</b><br>` +
+        (S.isRecording()
+            ? `Recording: <b>on</b> (${esc(S.deviceName())}) · Waiting to upload: <b>${st.pending || 0}</b><br>Last upload: <b>${ago(st.lastSync)}</b>${st.lastError ? `<br><span class="x">Last error: ${esc(st.lastError)}</span>` : ''}`
+            : `Recording: <b>off</b> on this device`);
+}
+$('record').onchange = e => { S.setRecording(e.target.checked); renderSettings(); if (e.target.checked) S.flush(); };
+$('device-name').onchange = e => { S.setDeviceName(e.target.value.trim() || 'iPad'); renderSettings(); };
+$('sync-now').onclick = async () => { $('sync-now').textContent = 'Syncing…'; await S.flush(); $('sync-now').textContent = '⇪ Sync now'; renderSettings(); };
+window.addEventListener('ivaansync', renderSettings);
+
+/* ── views ── */
+async function showReport() {
+    $('login-view').classList.add('hidden');
+    $('report-view').classList.remove('hidden');
+    $('settings').classList.remove('hidden');
+    renderSettings();
+    $('report').innerHTML = '<div class="loading">Loading Ivaan\'s progress…</div>';
+    try {
+        await S.flush();          // on the iPad, push anything waiting first
+        await loadData();
+        render();
+    } catch (err) {
+        if (err.status === 401 || /JWT|token/i.test(err.message)) { await S.signOut(); return showLogin('Your sign-in has expired — please sign in again.'); }
+        $('report').innerHTML = `<div class="card empty">Couldn't load the report.<br><span class="hint">${esc(err.message)}</span><br><br>
+            If this is the first time, check the setup script was run in Supabase (SQL Editor). Otherwise check your internet connection and tap ↻ Refresh.</div>`;
+    }
+}
+function showLogin(msg) {
+    $('report-view').classList.add('hidden');
+    $('settings').classList.add('hidden');
+    $('login-view').classList.remove('hidden');
+    $('login-err').textContent = msg || '';
+}
+$('login-form').onsubmit = async e => {
+    e.preventDefault();
+    $('login-btn').disabled = true; $('login-btn').textContent = 'Signing in…'; $('login-err').textContent = '';
+    try {
+        await S.signIn($('email').value.trim(), $('password').value);
+        $('password').value = '';
+        showReport();
+    } catch (err) {
+        $('login-err').textContent = /invalid/i.test(err.message) ? 'Wrong email or password.' : err.message;
+    } finally {
+        $('login-btn').disabled = false; $('login-btn').textContent = 'Sign in';
+    }
+};
+$('signout').onclick = async () => { await S.signOut(); showLogin(); };
+$('refresh').onclick = showReport;
+document.querySelectorAll('#period button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#period button').forEach(x => x.classList.toggle('on', x === b));
+    PERIOD = Number(b.dataset.days);
+    if (ANSWERS.length || STATE) render();
+});
+
+if (S.getSession()) showReport(); else showLogin();
+</script>
+</body>
+</html>
