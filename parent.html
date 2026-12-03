@@ -249,7 +249,7 @@ async function renderSchoolWeek() {
     let settings = S.cachedSettings();
     try { settings = await S.getSettings(); } catch (e) {
         if (/family_settings|PGRST205|404/.test(e.message)) {
-            box.innerHTML = `<h2>📚 School week</h2><p class="hint">One-time setup needed: run <b>supabase/002_school_week.sql</b> in Supabase → SQL Editor, then tap ↻ Refresh.</p>`;
+            box.innerHTML = `<h2>⚙️ Ivaan's app settings</h2><p class="hint">One-time setup needed: run <b>supabase/002_school_week.sql</b> in Supabase → SQL Editor, then tap ↻ Refresh.</p>`;
             return;
         }
     }
@@ -258,13 +258,29 @@ async function renderSchoolWeek() {
     const tSel = LESSONS.terms.map(t => `<option value="${t.id}" ${t.id === cur.term ? 'selected' : ''}>${t.name} (${t.season})</option>`).join('');
     const weeksOf = id => LESSONS.terms.find(t => t.id === id).weeks;
     const wSel = id => Array.from({ length: weeksOf(id) }, (_, i) => `<option value="${i + 1}" ${i + 1 === cur.week && id === cur.term ? 'selected' : ''}>Week ${i + 1}</option>`).join('');
-    box.innerHTML = `<h2>📚 School week</h2>
+    const timer = settings.timer !== undefined ? String(settings.timer) : 'off';
+    const tOpts = [['off', 'Off (recommended for Year 2)'], ['20', '20 seconds'], ['15', '15 seconds'], ['10', '10 seconds'], ['5', '5 seconds']]
+        .map(([v, l]) => `<option value="${v}" ${v === timer ? 'selected' : ''}>${l}</option>`).join('');
+    box.innerHTML = `<h2>⚙️ Ivaan's app settings</h2>
+        <p class="kv" style="margin:8px 0 2px"><b>📚 School week</b></p>
         <p class="hint">${now
             ? `Ivaan's <b>My School Lessons</b> is showing <b>${LESSONS.terms.find(t => t.id === now.term).name}, Week ${now.week}</b> (w/c ${SchoolWeek.fmt(now.weekCommencing)}).${now.finished ? ' <b>This term has finished</b> — choose the next term.' : ''}`
             : 'Not set yet — choose the term and week his class is on now.'}
             It moves on by itself every Monday; correct it after half-term holidays.</p>
         <div class="sw-row"><select id="sw-term">${tSel}</select><select id="sw-week">${wSel(cur.term)}</select>
-        <button class="btn primary" id="sw-save">Save</button><span class="hint" id="sw-msg" style="margin:0"></span></div>`;
+        <button class="btn primary" id="sw-save">Save</button><span class="hint" id="sw-msg" style="margin:0"></span></div>
+        <p class="kv" style="margin:16px 0 2px"><b>⏱️ Game timer</b></p>
+        <p class="hint">A countdown on each question in the practice games. Lessons, Daily Quest, Word of the Day and Alphabet Ninja never have a timer.</p>
+        <div class="sw-row"><select id="timer-sel">${tOpts}</select><button class="btn primary" id="timer-save">Save</button><span class="hint" id="timer-msg" style="margin:0"></span></div>`;
+    $('timer-save').onclick = async () => {
+        $('timer-msg').textContent = 'Saving…';
+        try {
+            const v = $('timer-sel').value;
+            await S.saveSettings({ timer: v });
+            localStorage.setItem('ivaan_timer', v);
+            $('timer-msg').textContent = '✓ Saved — applies next time Ivaan opens his home page.';
+        } catch (e) { $('timer-msg').textContent = 'Could not save: ' + e.message; }
+    };
     $('sw-term').onchange = e => { $('sw-week').innerHTML = wSel(e.target.value).replace('selected', ''); };
     $('sw-save').onclick = async () => {
         $('sw-msg').textContent = 'Saving…';
@@ -459,9 +475,10 @@ function render() {
     const bests = Object.entries(data).filter(([k, v]) => k.startsWith('ivaan_best_') && v && v.games)
         .map(([k, v]) => `<span class="pill">${esc(k.replace('ivaan_best_', '').replace(/^\w/, c => c.toUpperCase()))}: best ${v.best}/10 · ${v.games} played</span>`).join('');
     html += `<div class="card"><h2>🏆 Achievements</h2><p class="hint">From Ivaan's iPad${STATE ? `, updated ${ago(STATE.updated_at)}` : ''}.</p>
-        <div class="kv">🗺️ Daily quests completed: <b>${quest.days || 0}</b> · ⭐ Stars: <b>${quest.stars || 0}</b> · 🔥 Best streak: <b>${quest.bestStreak || 0}</b> day${quest.bestStreak === 1 ? '' : 's'}<br>
+        <div class="kv">🗺️ Daily quests completed: <b>${quest.days || 0}</b> · ⭐ Stars: <b>${(data.ivaan_stars && data.ivaan_stars.total) || quest.stars || 0}</b> · 🔥 Best streak: <b>${quest.bestStreak || 0}</b> day${quest.bestStreak === 1 ? '' : 's'}<br>
         🥋 Ninja belts earned: <b>${earned.length ? earned.join(', ') : 'none yet'}</b><br>
-        🔁 Questions waiting in his mistake bank: <b>${mistakesBank}</b></div>
+        🔁 Questions waiting in his mistake bank: <b>${mistakesBank}</b><br>
+        🎚️ Maths levels: ${['addition', 'subtraction', 'multiplication'].map(g => { const l = data['ivaan_level_' + g]; return `${g === 'multiplication' ? 'Times tables' : g[0].toUpperCase() + g.slice(1)} <b>${l ? l.level : '–'}</b>`; }).join(' · ')}</div>
         <p class="kv" style="margin-top:8px">💼 Word Wallet (<b>${wallet.length}</b> words):</p>
         <div class="pill-list">${wallet.length ? wallet.map(w => `<span class="pill">${esc(w)}</span>`).join('') : '<span class="hint">No words collected yet.</span>'}</div>
         ${bests ? `<p class="kv" style="margin-top:10px">Personal bests:</p><div class="pill-list">${bests}</div>` : ''}</div>`;
