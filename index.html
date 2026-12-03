@@ -2,12 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ivaan's Learning Centre</title>
     <meta name="description" content="Ivaan's learning app: today's plan, school lessons and practice games.">
+    <!-- theme first, so the page never flashes the wrong colours -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('ivaan_theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
     <!-- iPad app (home-screen) setup -->
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#0f3460">
+    <meta name="theme-color" content="#7CCBFF" id="theme-color">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,100 +26,283 @@
     <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="sync.js"></script>
     <script src="pwa.js"></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-            background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 55%, #fefce8 100%);
-            min-height: 100vh; color: #1f2937; padding: 20px 16px 40px;
+        /* ───────── Tokens ───────── */
+        :root, [data-theme="light"] {
+            --ink: #1B2A4E;           /* text */
+            --ink-soft: #46557A;
+            --page: #EAF6FF;          /* page behind the content */
+            --surface: #FFFFFF;
+            --surface-line: #D5E6F5;
+            --sun: #FFC93C;           /* main action colour */
+            --sun-deep: #E0A100;
+            --done: #22A55A;
+            --sky-top: #7CCBFF; --sky-bottom: #CFEEFF;
+            --hill-back: #8ED88A; --hill-mid: #5FC46A; --hill-front: #3FA552;
+            --path: #FFF3C4;
+            --stone: #FFFFFF; --stone-line: #D5E6F5;
+            --notebook: #FFFBEF; --notebook-line: #F1E3B8;
+            --focus: #1D4ED8;
+            --shadow: 0 10px 30px rgba(27, 42, 78, 0.10);
         }
-        .wrap { max-width: 860px; margin: 0 auto; }
+        [data-theme="dark"] {
+            --ink: #EEF2FF;
+            --ink-soft: #B7C0E3;
+            --page: #0E1431;
+            --surface: #19224A;
+            --surface-line: #2A3570;
+            --sun: #FFD25C;
+            --sun-deep: #E5AE1F;
+            --done: #3BCB78;
+            --sky-top: #0F1A3D; --sky-bottom: #2A2F6E;
+            --hill-back: #22476A; --hill-mid: #1C5B4B; --hill-front: #174A3B;
+            --path: #6D6A9B;
+            --stone: #232E62; --stone-line: #3A4688;
+            --notebook: #1E2552; --notebook-line: #343E7A;
+            --focus: #FFD25C;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { background: var(--page); }
+        body {
+            font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', -apple-system, 'Segoe UI', Arial, sans-serif;
+            font-weight: 700; color: var(--ink); background: var(--page);
+            min-height: 100vh; -webkit-font-smoothing: antialiased;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
         a { color: inherit; text-decoration: none; }
+        h1, h2, h3 { font-family: 'Baloo 2', ui-rounded, 'SF Pro Rounded', 'Nunito', sans-serif; font-weight: 800; line-height: 1.05; }
+        :focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 14px; }
+        .wrap { max-width: 920px; margin: 0 auto; padding: 0 18px; }
 
-        /* hello */
-        .hello { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-        .avatar { font-size: 64px; width: 92px; height: 92px; border-radius: 28px; background: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.08); flex-shrink: 0; }
-        .hello h1 { font-size: 30px; letter-spacing: -0.01em; }
-        .hello .rank { font-size: 17px; color: #475569; margin-top: 2px; }
-        .chips { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-        .chip { background: white; border-radius: 14px; padding: 7px 12px; font-weight: 800; font-size: 17px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        /* ───────── Hero scene ───────── */
+        .hero { position: relative; overflow: hidden; padding: max(16px, env(safe-area-inset-top)) 0 0; }
+        .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+        .scene .sky-top { stop-color: var(--sky-top); }
+        .scene .sky-bottom { stop-color: var(--sky-bottom); }
+        .scene .hill-back { fill: var(--hill-back); }
+        .scene .hill-mid { fill: var(--hill-mid); }
+        .scene .hill-front { fill: var(--hill-front); }
+        .scene .ground { fill: var(--page); }
+        .scene .day, .scene .night { transition: opacity 0.6s ease; }
+        [data-theme="light"] .scene .night { opacity: 0; }
+        [data-theme="dark"] .scene .day { opacity: 0; }
+        .scene .tree-top { fill: var(--hill-front); filter: brightness(0.85); }
+        .scene .tree-trunk { fill: #8A5A3B; }
+        [data-theme="dark"] .scene .tree-trunk { fill: #3B2E3F; }
+        .twinkle { animation: twinkle 3s ease-in-out infinite; }
+        .twinkle:nth-child(3n) { animation-delay: 1s; }
+        .twinkle:nth-child(3n+1) { animation-delay: 2s; }
+        @keyframes twinkle { 50% { opacity: 0.25; } }
 
-        .card { background: white; border-radius: 26px; padding: 20px; margin-bottom: 18px; box-shadow: 0 8px 28px rgba(15,23,42,0.07); }
-        .card h2 { font-size: 23px; margin-bottom: 4px; }
-        .sub { font-size: 17px; color: #475569; }
+        .hero-inner { position: relative; z-index: 1; }
+        .topbar { display: flex; align-items: center; gap: 10px; padding: 6px 0 0; }
+        .me { display: flex; align-items: center; gap: 10px; background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 999px; padding: 5px 16px 5px 5px; box-shadow: var(--shadow); }
+        .me .face { width: 46px; height: 46px; border-radius: 50%; background: var(--sun); display: grid; place-items: center; font-size: 28px; }
+        .me .who { line-height: 1.1; }
+        .me .who b { display: block; font-family: 'Baloo 2', sans-serif; font-size: 19px; }
+        .me .who span { font-size: 14px; color: var(--ink-soft); }
+        .pill { background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 999px; padding: 10px 14px; font-size: 17px; font-weight: 800; box-shadow: var(--shadow); white-space: nowrap; }
+        .spacer { flex: 1; }
+        .theme-btn {
+            width: 76px; height: 42px; border-radius: 999px; border: none; cursor: pointer; position: relative;
+            background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: var(--shadow);
+        }
+        .theme-btn .knob {
+            position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%;
+            display: grid; place-items: center; font-size: 20px; background: var(--sun);
+            transition: transform 0.35s cubic-bezier(.5, 1.6, .4, 1);
+        }
+        [data-theme="dark"] .theme-btn .knob { transform: translateX(34px); background: #3A4688; }
 
-        /* today's plan */
-        .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
-        .dots { display: flex; gap: 6px; }
-        .dots span { width: 14px; height: 14px; border-radius: 50%; background: #e2e8f0; }
-        .dots span.on { background: #22c55e; }
-        .task { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; border: 2px solid #e2e8f0; margin-top: 10px; transition: transform 0.15s; }
-        .task:active { transform: scale(0.98); }
-        .task .ico { font-size: 34px; width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .task .t { font-size: 20px; font-weight: 800; }
-        .task .d { font-size: 16px; color: #475569; margin-top: 2px; line-height: 1.35; }
-        .task .go { margin-left: auto; font-size: 17px; font-weight: 800; color: white; background: #2563eb; padding: 10px 16px; border-radius: 14px; white-space: nowrap; }
-        .task.done { background: #f0fdf4; border-color: #bbf7d0; }
-        .task.done .go { background: #16a34a; }
-        .all-done { margin-top: 14px; padding: 16px; border-radius: 18px; background: linear-gradient(135deg, #fef9c3, #dcfce7); font-size: 19px; font-weight: 800; text-align: center; line-height: 1.4; }
+        .greet { padding: 34px 0 120px; max-width: 640px; }
+        .greet h1 { font-size: clamp(40px, 7vw, 64px); letter-spacing: -0.01em; color: var(--ink); text-shadow: 0 2px 0 color-mix(in srgb, var(--surface) 55%, transparent); }
+        .greet p { font-size: 20px; margin-top: 8px; color: var(--ink); max-width: 30ch; }
+        [data-theme="dark"] .greet h1, [data-theme="dark"] .greet p { text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
 
-        /* school lessons */
-        .lessons { display: flex; align-items: center; gap: 16px; background: #fbf8f1; border: 2px solid #e9e3d6; }
-        .lessons .ico { font-size: 44px; }
-        .bar { height: 10px; background: #e9e3d6; border-radius: 5px; overflow: hidden; margin-top: 8px; max-width: 320px; }
-        .bar div { height: 100%; background: #2f855a; border-radius: 5px; }
-        .lessons .go { margin-left: auto; background: #2f6f62; color: white; font-weight: 800; font-size: 17px; padding: 12px 16px; border-radius: 14px; white-space: nowrap; }
+        /* ───────── The trail: today's plan ───────── */
+        .trail-wrap { position: relative; z-index: 2; margin-top: -92px; }
+        .trail { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .trail::before {   /* the dotted path joining the stones */
+            content: ''; position: absolute; left: 16%; right: 16%; top: 46px; border-top: 6px dotted var(--sun-deep); opacity: 0.55; z-index: 0;
+        }
+        .stop { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .stone {
+            width: 92px; height: 92px; border-radius: 50%; background: var(--stone); border: 5px solid var(--stone-line);
+            display: grid; place-items: center; font-size: 44px; box-shadow: var(--shadow); position: relative;
+            transition: transform 0.15s ease;
+        }
+        .stop:active .stone { transform: scale(0.94); }
+        .stop.done .stone { border-color: var(--done); }
+        .stop.done .stone::after {
+            content: '✓'; position: absolute; right: -6px; bottom: -4px; width: 34px; height: 34px; border-radius: 50%;
+            background: var(--done); color: #fff; font-size: 20px; font-weight: 900; display: grid; place-items: center; border: 3px solid var(--surface);
+        }
+        .stop.next .stone { border-color: var(--sun); box-shadow: 0 0 0 8px color-mix(in srgb, var(--sun) 35%, transparent), var(--shadow); }
+        .explorer {   /* the avatar stands on the next stone */
+            position: absolute; top: -46px; left: 50%; font-size: 44px; transform: translateX(-50%);
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2)); animation: hop 0.9s cubic-bezier(.3, 1.6, .5, 1) 0.3s both;
+        }
+        @keyframes hop { from { transform: translate(-50%, -60px) scale(0.6); opacity: 0; } to { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+        .card {
+            margin-top: 12px; width: 100%; background: var(--surface); border-radius: 22px; padding: 14px 14px 16px; box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }
+        .stop.next .card { border-color: var(--sun); }
+        .card h3 { font-size: 23px; }
+        .card p { font-size: 16px; color: var(--ink-soft); margin-top: 4px; line-height: 1.35; min-height: 2.7em; }
+        .btn {
+            display: inline-block; margin-top: 12px; padding: 10px 22px; border-radius: 16px; font-size: 18px; font-weight: 900;
+            font-family: 'Baloo 2', sans-serif; background: var(--sun); color: #3A2A00; box-shadow: 0 5px 0 var(--sun-deep);
+        }
+        .stop.done .btn { background: transparent; color: var(--done); box-shadow: none; border: 3px solid var(--done); padding: 7px 18px; }
+        .stop:active .btn { transform: translateY(3px); box-shadow: 0 2px 0 var(--sun-deep); }
 
-        /* games */
-        .games-h { display: flex; align-items: baseline; gap: 10px; margin: 6px 4px 12px; flex-wrap: wrap; }
-        .games-h h2 { font-size: 23px; }
-        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-        @media (max-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 420px) { .grid { grid-template-columns: repeat(2, 1fr); } .task .go { display: none; } }
-        .game { background: white; border-radius: 22px; padding: 16px 10px 14px; text-align: center; box-shadow: 0 6px 18px rgba(15,23,42,0.06); transition: transform 0.15s; }
-        .game:active { transform: scale(0.96); }
-        .game .gi { font-size: 40px; width: 68px; height: 68px; border-radius: 20px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; }
-        .game .gn { font-size: 17px; font-weight: 800; line-height: 1.2; }
-        .game .gb { font-size: 13px; color: #475569; margin-top: 4px; min-height: 16px; }
-        .c1 { background: #dbeafe; } .c2 { background: #dcfce7; } .c3 { background: #fef3c7; } .c4 { background: #fce7f3; }
-        .c5 { background: #ede9fe; } .c6 { background: #ccfbf1; } .c7 { background: #ffedd5; } .c8 { background: #e0f2fe; }
+        .reward {
+            margin: 18px auto 0; max-width: 640px; text-align: center; padding: 14px 18px; border-radius: 20px;
+            background: var(--surface); box-shadow: var(--shadow); font-size: 18px;
+        }
+        .reward b { font-family: 'Baloo 2', sans-serif; font-size: 24px; display: block; }
+        .reward.all { background: var(--sun); color: #3A2A00; }
 
-        footer { text-align: center; margin-top: 26px; }
-        footer a { font-size: 15px; color: #64748b; padding: 8px 12px; }
-        .pop { animation: pop 0.6s ease; }
-        @keyframes pop { 0% { transform: scale(0.6); } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        /* ───────── School lessons (notebook) ───────── */
+        .section-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 2px 14px; flex-wrap: wrap; }
+        .section-h h2 { font-size: 32px; }
+        .section-h span { font-size: 16px; color: var(--ink-soft); }
+        .notebook {
+            display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+            background-color: var(--notebook);
+            background-image: repeating-linear-gradient(transparent 0 33px, var(--notebook-line) 33px 35px);
+            border-radius: 24px; padding: 20px 22px 20px 34px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+        }
+        .notebook::before { content: ''; position: absolute; left: 16px; top: 0; bottom: 0; width: 3px; background: #F28B82; opacity: 0.6; }
+        .notebook .big { font-size: 54px; }
+        .notebook h3 { font-size: 26px; }
+        .notebook p { font-size: 17px; color: var(--ink-soft); margin-top: 2px; }
+        .meter { height: 12px; background: var(--notebook-line); border-radius: 6px; overflow: hidden; margin-top: 10px; max-width: 340px; }
+        .meter div { height: 100%; background: var(--done); border-radius: 6px; transition: width 0.6s ease; }
+        .notebook .btn { margin-top: 0; white-space: nowrap; }
+
+        /* ───────── Games: toy blocks ───────── */
+        .blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .block {
+            position: relative; border-radius: 24px; padding: 16px 12px 14px; text-align: center; color: #FFFFFF;
+            background: var(--c); box-shadow: 0 7px 0 color-mix(in srgb, var(--c) 62%, #000); transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .block:active { transform: translateY(5px); box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 62%, #000); }
+        .block .emo { width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.92); margin: 0 auto 10px; display: grid; place-items: center; font-size: 38px; }
+        .block .nm { font-family: 'Baloo 2', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.1; }
+        .block .bd { font-size: 14px; margin-top: 4px; opacity: 0.95; min-height: 18px; }
+        .b-blue   { --c: #1D5FD1; } .b-green  { --c: #13804A; } .b-violet { --c: #7135D8; } .b-coral { --c: #C2401A; }
+        .b-teal   { --c: #0B766C; } .b-pink   { --c: #B4235F; }
+
+        footer { text-align: center; padding: 36px 0 max(30px, env(safe-area-inset-bottom)); }
+        footer a { font-size: 16px; color: var(--ink-soft); padding: 10px 14px; }
+
+        /* ───────── Small screens ───────── */
+        @media (max-width: 720px) {
+            .blocks { grid-template-columns: repeat(3, 1fr); }
+            .notebook { grid-template-columns: auto 1fr; }
+            .notebook .btn { grid-column: 1 / -1; text-align: center; }
+        }
+        @media (max-width: 560px) {
+            .greet { padding: 22px 0 110px; }
+            .trail { grid-template-columns: 1fr; gap: 26px; }
+            .trail::before { left: 46px; right: auto; top: 40px; bottom: 40px; border-top: none; border-left: 6px dotted var(--sun-deep); }
+            .stop { flex-direction: row; align-items: center; text-align: left; gap: 14px; }
+            .stone { flex-shrink: 0; width: 84px; height: 84px; font-size: 40px; }
+            .card { margin-top: 0; }
+            .card p { min-height: 0; }
+            .blocks { grid-template-columns: repeat(2, 1fr); }
+            .me .who span { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
     </style>
 </head>
 <body>
-<div class="wrap">
-    <div class="hello">
-        <div class="avatar" id="avatar">🥚</div>
-        <div>
-            <h1 id="greeting">Hello, Ivaan! 👋</h1>
-            <div class="rank" id="rank"></div>
-            <div class="chips"><span class="chip">🔥 <span id="streak">0</span>-day streak</span><span class="chip">⭐ <span id="stars">0</span> stars</span></div>
+<header class="hero">
+    <!-- the landscape: sunny day or starry night, depending on the theme -->
+    <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+        <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="sky-top"/><stop offset="1" class="sky-bottom"/>
+            </linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#sky)"/>
+        <g class="day">
+            <circle cx="880" cy="120" r="54" fill="#FFD84D"/>
+            <circle cx="880" cy="120" r="78" fill="#FFD84D" opacity="0.25"/>
+            <g fill="#FFFFFF" opacity="0.95">
+                <ellipse cx="220" cy="110" rx="70" ry="26"/><ellipse cx="270" cy="92" rx="48" ry="30"/><ellipse cx="180" cy="98" rx="38" ry="22"/>
+                <ellipse cx="720" cy="70" rx="56" ry="20"/><ellipse cx="760" cy="56" rx="36" ry="24"/>
+            </g>
+        </g>
+        <g class="night">
+            <circle cx="880" cy="120" r="50" fill="#FFE7A0"/>
+            <circle cx="900" cy="106" r="44" fill="var(--sky-top)"/>
+            <g fill="#FFFFFF">
+                <circle class="twinkle" cx="120" cy="60" r="3"/><circle class="twinkle" cx="260" cy="130" r="2.5"/><circle class="twinkle" cx="400" cy="50" r="3.5"/>
+                <circle class="twinkle" cx="540" cy="120" r="2"/><circle class="twinkle" cx="660" cy="40" r="3"/><circle class="twinkle" cx="820" cy="150" r="2.5"/>
+                <circle class="twinkle" cx="900" cy="60" r="2"/><circle class="twinkle" cx="330" cy="200" r="2"/><circle class="twinkle" cx="1150" cy="190" r="3"/>
+                <circle class="twinkle" cx="60" cy="180" r="2"/><circle class="twinkle" cx="760" cy="230" r="2"/><circle class="twinkle" cx="470" cy="190" r="2.5"/>
+            </g>
+        </g>
+        <path class="hill-back" d="M0 330 C 180 250, 360 250, 560 320 S 900 260, 1200 300 L1200 520 L0 520 Z"/>
+        <path class="hill-mid" d="M0 390 C 220 320, 420 360, 640 400 S 1000 330, 1200 380 L1200 520 L0 520 Z"/>
+        <g>
+            <rect class="tree-trunk" x="1016" y="312" width="10" height="34" rx="3"/><circle class="tree-top" cx="1021" cy="300" r="26"/>
+            <rect class="tree-trunk" x="1066" y="322" width="8" height="26" rx="3"/><circle class="tree-top" cx="1070" cy="312" r="19"/>
+        </g>
+        <path class="hill-front" d="M0 460 C 260 420, 520 470, 760 455 S 1060 430, 1200 450 L1200 520 L0 520 Z"/>
+        <path class="ground" d="M0 500 C 300 470, 600 505, 900 488 S 1150 478, 1200 490 L1200 520 L0 520 Z"/>
+    </svg>
+
+    <div class="hero-inner wrap">
+        <div class="topbar">
+            <div class="me"><span class="face" id="avatar" aria-hidden="true">🥚</span><span class="who"><b>Ivaan</b><span id="rank">Mystery Egg</span></span></div>
+            <span class="pill" title="Stars">⭐ <span id="stars">0</span></span>
+            <span class="pill" title="Daily Quest streak">🔥 <span id="streak">0</span></span>
+            <span class="spacer"></span>
+            <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to night mode" aria-pressed="false"><span class="knob" id="knob">☀️</span></button>
+        </div>
+        <div class="greet">
+            <h1 id="greeting">Hello, Ivaan!</h1>
+            <p id="lede">Three stops on today’s trail. Ready?</p>
         </div>
     </div>
+</header>
 
-    <div class="card" id="plan">
-        <div class="plan-head"><h2>📋 Today’s plan</h2><div class="dots" id="dots"></div></div>
-        <div id="tasks"></div>
-        <div id="all-done"></div>
-    </div>
+<main class="wrap">
+    <section class="trail-wrap" aria-labelledby="plan-h">
+        <h2 id="plan-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Today’s plan</h2>
+        <div class="trail" id="trail"></div>
+        <div id="reward"></div>
+    </section>
 
-    <a class="card lessons" href="landing/lessons.html" id="lessons-card">
-        <span class="ico">📚</span>
-        <span><h2>My School Lessons</h2><div class="sub" id="lessons-sub">This week’s lessons from school</div><div class="bar"><div id="lessons-bar" style="width:0%"></div></div></span>
-        <span class="go">Open ➜</span>
-    </a>
+    <section aria-labelledby="school-h">
+        <div class="section-h"><h2 id="school-h">School lessons</h2><span id="school-sub"></span></div>
+        <a class="notebook" href="landing/lessons.html">
+            <span class="big" aria-hidden="true">📚</span>
+            <div><h3 id="nb-title">My School Lessons</h3><p id="nb-sub">This week’s lessons from school</p><div class="meter"><div id="nb-meter" style="width:0%"></div></div></div>
+            <span class="btn">Open</span>
+        </a>
+    </section>
 
-    <div class="games-h"><h2 id="games-title">🎮 Games</h2><span class="sub" id="games-sub"></span></div>
-    <div class="grid" id="games"></div>
+    <section aria-labelledby="games-h">
+        <div class="section-h"><h2 id="games-h">Games</h2><span id="games-sub"></span></div>
+        <div class="blocks" id="games"></div>
+    </section>
 
     <footer><a href="parent.html">👨‍👩‍👦 Grown-ups</a></footer>
-</div>
+</main>
 
 <script src="landing/shared/learning-core.js"></script>
 <script src="landing/shared/school-week.js"></script>
@@ -121,6 +313,18 @@ const $ = id => document.getElementById(id);
 const esc = LC.esc;
 const today = LC.todayKey();
 
+/* ── light / dark switch ── */
+function setTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    $('knob').textContent = t === 'dark' ? '🌙' : '☀️';
+    $('theme-btn').setAttribute('aria-pressed', String(t === 'dark'));
+    $('theme-btn').setAttribute('aria-label', t === 'dark' ? 'Switch to day mode' : 'Switch to night mode');
+    $('theme-color').setAttribute('content', t === 'dark' ? '#0F1A3D' : '#7CCBFF');
+    if (save) try { localStorage.setItem('ivaan_theme', t); } catch (e) {}
+}
+setTheme(document.documentElement.getAttribute('data-theme'), false);
+$('theme-btn').onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+
 /* same explorer levels as the Daily Quest */
 const AVATARS = [
     { at: 0, e: '🥚', name: 'Mystery Egg' }, { at: 3, e: '🐣', name: 'Little Chick' }, { at: 7, e: '🐥', name: 'Brave Chick' },
@@ -129,19 +333,20 @@ const AVATARS = [
     { at: 100, e: '🚀', name: '11+ Rocket Legend' },
 ];
 
+/* six block colours, used in a fixed order */
 const GAMES = [
-    { href: 'landing/daily-quest.html', icon: '🗺️', name: 'Daily Quest', c: 'c6' },
-    { href: 'landing/word-of-the-day.html', icon: '📖', name: 'Word of the Day', c: 'c2', best: 'ivaan_best_words' },
-    { href: 'landing/alphabet-ninja.html', icon: '🥷', name: 'Alphabet Ninja', c: 'c5', best: 'ivaan_best_ninja' },
-    { href: 'landing/multiplication.html', icon: '✖️', name: 'Times Tables', c: 'c3', best: 'ivaan_best_multiplication', level: 'multiplication' },
-    { href: 'landing/addition.html', icon: '➕', name: 'Addition', c: 'c2', best: 'ivaan_best_addition', level: 'addition' },
-    { href: 'landing/subtraction.html', icon: '➖', name: 'Subtraction', c: 'c4', best: 'ivaan_best_subtraction', level: 'subtraction' },
-    { href: 'landing/verbal-reasoning.html', icon: '📝', name: 'Word Puzzles', c: 'c5', best: 'ivaan_best_verbal' },
-    { href: 'landing/non-verbal-reasoning.html', icon: '🔷', name: 'Pattern Puzzles', c: 'c1', best: 'ivaan_best_nonverbal' },
-    { href: 'landing/flags.html', icon: '🏳️', name: 'Flags', c: 'c7', best: 'ivaan_best_flags' },
-    { href: 'landing/country-capitals.html', icon: '🌍', name: 'Capitals', c: 'c8', best: 'ivaan_best_capitals' },
-    { href: 'landing/periodic-table.html', icon: '⚗️', name: 'Elements', c: 'c5', best: 'ivaan_best_periodic' },
-    { href: 'landing/school-curriculum.html', icon: '🏫', name: 'School Quiz', c: 'c1', best: 'ivaan_best_curriculum' },
+    { href: 'landing/daily-quest.html', icon: '🗺️', name: 'Daily Quest', c: 'b-teal' },
+    { href: 'landing/word-of-the-day.html', icon: '📖', name: 'Word of the Day', c: 'b-green', best: 'ivaan_best_words' },
+    { href: 'landing/alphabet-ninja.html', icon: '🥷', name: 'Alphabet Ninja', c: 'b-violet', best: 'ivaan_best_ninja' },
+    { href: 'landing/multiplication.html', icon: '✖️', name: 'Times Tables', c: 'b-coral', best: 'ivaan_best_multiplication', level: 'multiplication' },
+    { href: 'landing/addition.html', icon: '➕', name: 'Addition', c: 'b-blue', best: 'ivaan_best_addition', level: 'addition' },
+    { href: 'landing/subtraction.html', icon: '➖', name: 'Subtraction', c: 'b-pink', best: 'ivaan_best_subtraction', level: 'subtraction' },
+    { href: 'landing/verbal-reasoning.html', icon: '📝', name: 'Word Puzzles', c: 'b-violet', best: 'ivaan_best_verbal' },
+    { href: 'landing/non-verbal-reasoning.html', icon: '🔷', name: 'Pattern Puzzles', c: 'b-blue', best: 'ivaan_best_nonverbal' },
+    { href: 'landing/flags.html', icon: '🏳️', name: 'Flags', c: 'b-coral', best: 'ivaan_best_flags' },
+    { href: 'landing/country-capitals.html', icon: '🌍', name: 'Capitals', c: 'b-teal', best: 'ivaan_best_capitals' },
+    { href: 'landing/periodic-table.html', icon: '⚗️', name: 'Elements', c: 'b-pink', best: 'ivaan_best_periodic' },
+    { href: 'landing/school-curriculum.html', icon: '🏫', name: 'School Quiz', c: 'b-green', best: 'ivaan_best_curriculum' },
 ];
 
 let LESSONS = null;
@@ -170,8 +375,8 @@ function render() {
     const live = (quest.lastDate === today || quest.lastDate === LC.daysAgoKey(1)) ? quest.streak : 0;
     const av = [...AVATARS].reverse().find(a => (quest.days || 0) >= a.at);
     $('avatar').textContent = av.e;
-    $('greeting').textContent = `${greeting()}, Ivaan! 👋`;
-    $('rank').textContent = `Explorer level: ${av.name}`;
+    $('rank').textContent = av.name;
+    $('greeting').textContent = `${greeting()}, Ivaan!`;
     $('streak').textContent = live || 0;
     $('stars').textContent = LC.totalStars();
 
@@ -181,45 +386,47 @@ function render() {
     const nl = nextLesson();
     let lessonTask;
     if (nl && nl.next) lessonTask = { href: `landing/lessons.html#lesson/${nl.term.id}/${nl.next.s.id}/${nl.next.w}`, d: `${nl.next.s.name}: ${nl.next.s.lessons[nl.next.w - 1].title}` };
-    else lessonTask = { href: 'landing/lessons.html', d: nl && !nl.unset ? 'All caught up this week — pick any lesson you like' : 'Pick a lesson from this week' };
+    else lessonTask = { href: 'landing/lessons.html', d: nl && !nl.unset ? 'All caught up — pick any lesson you like' : 'Pick a lesson from this week' };
 
     const word = WORDS[((LC.dayNumber() % WORDS.length) + WORDS.length) % WORDS.length];
     const wordDone = LC.load('ivaan_word_wallet', []).includes(word.w);
     const questDone = !!quest.history && quest.history[today] !== undefined;
 
-    const tasks = [
-        { done: lessonToday, ico: '📚', bg: '#fbf8f1', t: 'One school lesson', d: lessonToday ? 'Done today — great work!' : lessonTask.d, href: lessonTask.href },
-        { done: questDone, ico: '🗺️', bg: '#ccfbf1', t: 'Daily Quest', d: questDone ? `Done — you scored ${quest.history[today]}/10` : '10 questions to keep your streak going', href: 'landing/daily-quest.html' },
-        { done: wordDone, ico: word.emoji, bg: '#dcfce7', t: 'Word of the Day', d: wordDone ? `“${word.w}” is in your Word Wallet` : `Today’s word is “${word.w}”`, href: 'landing/word-of-the-day.html' },
+    const stops = [
+        { done: lessonToday, ico: '📚', t: 'School lesson', d: lessonToday ? 'Done today. Great work!' : lessonTask.d, href: lessonTask.href },
+        { done: questDone, ico: '🗺️', t: 'Daily Quest', d: questDone ? `You scored ${quest.history[today]} out of 10` : '10 questions to keep your streak', href: 'landing/daily-quest.html' },
+        { done: wordDone, ico: word.emoji, t: 'Word of the Day', d: wordDone ? `“${word.w}” is in your Word Wallet` : `Today’s word is “${word.w}”`, href: 'landing/word-of-the-day.html' },
     ];
-    const n = tasks.filter(t => t.done).length;
-    $('dots').innerHTML = tasks.map(t => `<span class="${t.done ? 'on' : ''}"></span>`).join('');
-    $('tasks').innerHTML = tasks.map(t => `
-        <a class="task ${t.done ? 'done' : ''}" href="${t.href}">
-            <span class="ico" style="background:${t.bg}">${t.ico}</span>
-            <span><div class="t">${t.done ? '✅ ' : ''}${esc(t.t)}</div><div class="d">${esc(t.d)}</div></span>
-            <span class="go">${t.done ? 'Again' : 'Start ➜'}</span>
+    const nextIdx = stops.findIndex(s => !s.done);
+    const n = stops.filter(s => s.done).length;
+    $('trail').innerHTML = stops.map((s, i) => `
+        <a class="stop ${s.done ? 'done' : ''} ${i === nextIdx ? 'next' : ''}" href="${s.href}" aria-label="${esc(s.t)}${s.done ? ', done' : ''}">
+            <span class="stone" aria-hidden="true">${s.ico}${i === nextIdx ? `<span class="explorer">${av.e}</span>` : ''}</span>
+            <div class="card"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="btn">${s.done ? 'Play again' : i === nextIdx ? 'Go!' : 'Start'}</span></div>
         </a>`).join('');
 
-    if (n === tasks.length) {
+    if (n === stops.length) {
         if (localStorage.getItem('ivaan_plan_bonus') !== today) {
             localStorage.setItem('ivaan_plan_bonus', today);
             LC.addStars(5);
             $('stars').textContent = LC.totalStars();
         }
-        $('all-done').innerHTML = `<div class="all-done pop">🎉 All done for today, Ivaan! +5 bonus ⭐<br><span style="font-weight:600;font-size:16px">Free play time — pick any game below.</span></div>`;
-        $('games-title').textContent = '🎮 Free play';
+        $('lede').textContent = 'You finished today’s trail. Brilliant!';
+        $('reward').innerHTML = `<div class="reward all"><b>🎉 Trail complete! +5 bonus stars</b>Free play time: pick any game below.</div>`;
+        $('games-h').textContent = 'Free play';
         $('games-sub').textContent = 'You earned it!';
     } else {
-        $('all-done').innerHTML = '';
-        $('games-title').textContent = '🎮 Games';
-        $('games-sub').textContent = 'Finish today’s plan for a +5 ⭐ bonus';
+        $('lede').textContent = n === 0 ? 'Three stops on today’s trail. Ready?' : `${3 - n} more stop${3 - n === 1 ? '' : 's'} to finish today’s trail!`;
+        $('reward').innerHTML = `<div class="reward">Finish all three for <b style="display:inline;font-size:20px">+5 bonus stars ⭐</b></div>`;
+        $('games-h').textContent = 'Games';
+        $('games-sub').textContent = '';
     }
 
-    /* school lessons card */
+    /* school lessons notebook */
     if (nl && !nl.unset) {
-        $('lessons-sub').textContent = `${nl.term.name} · Week ${nl.now.week} · ${nl.weekDone} of ${nl.total} done this week`;
-        $('lessons-bar').style.width = (nl.weekDone / nl.total * 100) + '%';
+        $('school-sub').textContent = `${nl.term.name}, week ${nl.now.week}`;
+        $('nb-sub').textContent = `${nl.weekDone} of ${nl.total} subjects done this week`;
+        $('nb-meter').style.width = (nl.weekDone / nl.total * 100) + '%';
     }
 
     /* games */
@@ -227,14 +434,14 @@ function render() {
         const best = g.best ? LC.load(g.best, null) : null;
         const lvl = g.level ? LC.load('ivaan_level_' + g.level, null) : null;
         const badge = lvl ? `Level ${lvl.level}` : best && best.games ? `Best ${best.best}/10` : '';
-        return `<a class="game" href="${g.href}"><div class="gi ${g.c}">${g.icon}</div><div class="gn">${esc(g.name)}</div><div class="gb">${badge}</div></a>`;
+        return `<a class="block ${g.c}" href="${g.href}"><div class="emo" aria-hidden="true">${g.icon}</div><div class="nm">${esc(g.name)}</div><div class="bd">${badge}</div></a>`;
     }).join('');
 }
 
 /* settings a grown-up chose in the Parent Dashboard (school week, game timer) */
 function applySettings() {
     const st = S ? S.cachedSettings() : {};
-    // the timer is a grown-up's choice now: off unless set in the Parent Dashboard
+    // the timer is a grown-up's choice: off unless set in the Parent Dashboard
     localStorage.setItem('ivaan_timer', st.timer !== undefined ? String(st.timer) : 'off');
 }
 

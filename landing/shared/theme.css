@@ -1,0 +1,118 @@
+/* ───────────────────────────────────────────────────────────────
+   Ivaan's Learning Centre — shared look for every page
+   Day: sky, meadow and sunshine. Night: starry sky and moonlight.
+   theme.js puts data-theme="light|dark" on <html> before the page draws.
+   ─────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
+
+:root, [data-theme="light"] {
+    --ink: #1B2A4E;
+    --ink-soft: #46557A;
+    --page: #EAF6FF;
+    --surface: #FFFFFF;
+    --surface-line: #D5E6F5;
+    --tile: #F3F8FD;          /* answer buttons, small panels */
+    --sun: #FFC93C;           /* main action colour */
+    --sun-deep: #E0A100;
+    --sun-ink: #3A2A00;       /* text on the yellow buttons */
+    --done: #22A55A;
+    --done-soft: #E3F6EA;
+    --bad: #C73636;
+    --bad-soft: #FCE6E6;
+    --tip: #FFF6D6; --tip-line: #F2C94C; --tip-ink: #5B4300;
+    --sky-top: #7CCBFF; --sky-bottom: #CFEEFF;
+    --hill-back: #8ED88A; --hill-mid: #5FC46A; --hill-front: #3FA552;
+    --focus: #1D4ED8;
+    --shadow: 0 10px 30px rgba(27, 42, 78, 0.10);
+    color-scheme: light;
+}
+[data-theme="dark"] {
+    --ink: #EEF2FF;
+    --ink-soft: #B7C0E3;
+    --page: #0E1431;
+    --surface: #19224A;
+    --surface-line: #2E3A78;
+    --tile: #212C5C;
+    --sun: #FFD25C;
+    --sun-deep: #E5AE1F;
+    --sun-ink: #3A2A00;
+    --done: #3BCB78;
+    --done-soft: #173F35;
+    --bad: #FF8A8A;
+    --bad-soft: #4A2333;
+    --tip: #2B2A4A; --tip-line: #C9A33A; --tip-ink: #FFE7A6;
+    --sky-top: #0F1A3D; --sky-bottom: #2A2F6E;
+    --hill-back: #22476A; --hill-mid: #1C5B4B; --hill-front: #174A3B;
+    --focus: #FFD25C;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+}
+
+html { background: var(--page); }
+body.themed {
+    font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', -apple-system, 'Segoe UI', Arial, sans-serif;
+    font-weight: 700; color: var(--ink); background: var(--page);
+    min-height: 100vh; padding: 0 0 40px; -webkit-font-smoothing: antialiased;
+}
+body.themed h1, body.themed h2, body.themed h3 { font-family: 'Baloo 2', ui-rounded, 'SF Pro Rounded', 'Nunito', sans-serif; font-weight: 800; }
+body.themed :focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 12px; }
+
+/* ── header band: a small version of the home page landscape ── */
+.band { position: relative; overflow: hidden; padding: max(12px, env(safe-area-inset-top)) 0 64px; margin-bottom: -40px; }
+.band.no-overlap { margin-bottom: 0; padding-bottom: 44px; }
+.band-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.band-scene .sky-top { stop-color: var(--sky-top); }
+.band-scene .sky-bottom { stop-color: var(--sky-bottom); }
+.band-scene .hill-back { fill: var(--hill-back); }
+.band-scene .hill-mid { fill: var(--hill-mid); }
+.band-scene .hill-front { fill: var(--hill-front); }
+.band-scene .ground { fill: var(--page); }
+.band-scene .day, .band-scene .night { transition: opacity 0.6s ease; }
+[data-theme="light"] .band-scene .night { opacity: 0; }
+[data-theme="dark"] .band-scene .day { opacity: 0; }
+.band-scene .twinkle { animation: twinkle 3s ease-in-out infinite; }
+.band-scene .twinkle:nth-child(3n) { animation-delay: 1s; }
+.band-scene .twinkle:nth-child(3n+1) { animation-delay: 2s; }
+@keyframes twinkle { 50% { opacity: 0.25; } }
+.band-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.band-top { display: flex; align-items: center; gap: 10px; }
+.band-top .spacer { flex: 1; }
+.home-pill, .band .pill {
+    background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--ink); text-decoration: none;
+    border-radius: 999px; padding: 10px 16px; font-weight: 800; font-size: 17px; box-shadow: var(--shadow); white-space: nowrap;
+}
+.home-pill { font-family: 'Baloo 2', sans-serif; font-size: 19px; padding: 8px 18px; }
+.home-pill:active { transform: scale(0.97); }
+.theme-btn {
+    width: 76px; height: 42px; border-radius: 999px; border: none; cursor: pointer; position: relative; flex-shrink: 0;
+    background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: var(--shadow);
+}
+.theme-btn .knob {
+    position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 20px; background: var(--sun);
+    transition: transform 0.35s cubic-bezier(.5, 1.6, .4, 1);
+}
+[data-theme="dark"] .theme-btn .knob { transform: translateX(34px); background: #3A4688; }
+.band-title { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.band-icon {
+    width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; font-size: 34px; flex-shrink: 0;
+    background: var(--c, #1D5FD1); box-shadow: 0 5px 0 color-mix(in srgb, var(--c, #1D5FD1) 62%, #000);
+}
+.band-title h1 { font-size: clamp(32px, 6vw, 44px); line-height: 1; color: var(--ink); }
+.band-title p { font-size: 17px; color: var(--ink); margin-top: 4px; max-width: 46ch; }
+[data-theme="dark"] .band-title h1, [data-theme="dark"] .band-title p { text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+[data-theme="light"] .band-title h1 { text-shadow: 0 2px 0 rgba(255,255,255,0.5); }
+
+/* main column sits over the bottom of the band */
+.themed .wrap { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+/* shared bottom link */
+.themed .back-link { display: block; text-align: center; margin-top: 18px; color: var(--ink-soft); text-decoration: none; font-size: 16px; }
+
+@media (max-width: 480px) {
+    .band .pill { padding: 9px 12px; font-size: 16px; }
+    .band-icon { width: 54px; height: 54px; font-size: 28px; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .themed *, .themed *::before, .themed *::after { animation: none !important; transition: none !important; }
+}
