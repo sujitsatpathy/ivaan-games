@@ -17,37 +17,36 @@
     <link rel="icon" type="image/png" href="../icons/icon-192.png">
     <script src="../pwa.js"></script>
     <title>🥷 Alphabet Ninja</title>
+    <link rel="stylesheet" href="shared/theme.css">
+    <script src="shared/theme.js"></script>
     <link rel="stylesheet" href="shared/learning-core.css">
     <style>
-        body { background: linear-gradient(135deg, #232526 0%, #414345 100%); }
         .belts { display: grid; gap: 12px; }
         .belt {
             display: flex; align-items: center; gap: 14px; width: 100%;
-            border: 3px solid #e2e8f0; border-radius: 18px; padding: 14px 16px;
-            background: #f8fafc; cursor: pointer; text-align: left; font-family: inherit;
+            border: 3px solid var(--surface-line); border-radius: 18px; padding: 14px 16px;
+            background: var(--tile); cursor: pointer; text-align: left; font-family: inherit;
             transition: transform 0.15s;
         }
-        .belt:hover:not(:disabled) { transform: translateX(4px); border-color: #94a3b8; }
+        .belt:hover:not(:disabled) { transform: translateX(4px); border-color: var(--ink-soft); }
         .belt:disabled { opacity: 0.55; cursor: default; }
         .belt .swatch { width: 54px; height: 22px; border-radius: 6px; border: 2px solid #333; flex-shrink: 0; position: relative; }
         .belt .swatch::after { content: ''; position: absolute; left: 22px; top: -4px; width: 8px; height: 26px; background: inherit; border: 2px solid #333; border-radius: 3px; }
         .belt .info { flex: 1; }
-        .belt .name { font-size: 19px; font-weight: bold; color: #222; }
-        .belt .what { font-size: 14px; color: #64748b; margin-top: 2px; }
-        .belt .best { font-size: 14px; font-weight: bold; color: #15803d; white-space: nowrap; }
-        .rule { text-align: center; color: #475569; font-size: 15px; margin-top: 14px; line-height: 1.5; }
+        .belt .name { font-size: 19px; font-weight: bold; color: var(--ink); }
+        .belt .what { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+        .belt .best { font-size: 14px; font-weight: bold; color: var(--done); white-space: nowrap; }
+        .rule { text-align: center; color: var(--ink-soft); font-size: 15px; margin-top: 14px; line-height: 1.5; }
         .alpha-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: -8px 0 16px; }
-        .alpha-strip span { width: 30px; text-align: center; font-weight: bold; font-size: 15px; background: #f1f5f9; border-radius: 6px; padding: 4px 0; color: #334155; }
-        .alpha-strip span small { display: block; font-size: 10px; color: #94a3b8; font-weight: normal; }
-        .alpha-strip span.check { background: #fef3c7; }
-        .peek { display: block; margin: -8px auto 14px; border: none; background: #f1f5f9; border-radius: 12px; padding: 8px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
+        .alpha-strip span { width: 30px; text-align: center; font-weight: bold; font-size: 15px; background: var(--tile); border-radius: 6px; padding: 4px 0; color: var(--ink); }
+        .alpha-strip span small { display: block; font-size: 10px; color: var(--ink-soft); font-weight: normal; }
+        .alpha-strip span.check { background: var(--tip); }
+        .peek { display: block; margin: -8px auto 14px; border: none; background: var(--tile); border-radius: 12px; padding: 8px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
     </style>
 </head>
 <body>
+<script>IvaanTheme.insert({ title: 'Alphabet Ninja', icon: '🥷', color: '#7135D8', sub: 'Master the alphabet and crack secret codes. Earn every belt!' });</script>
 <div class="wrap">
-    <div class="top-row"><a class="home-btn" href="../index.html">🏠 Home</a><span class="star-chip">⭐ <span id="star-total">0</span></span></div>
-    <h1 class="page-title">🥷 Alphabet Ninja</h1>
-    <p class="page-sub">Master the alphabet and crack secret codes. Earn every belt!</p>
 
     <div class="panel" id="menu">
         <div class="belts" id="belts"></div>
@@ -160,9 +159,6 @@ function finish(i, score) {
 }
 
 renderMenu();
-</script>
-<script>
-(function () { const el = document.getElementById('star-total'); const upd = () => { el.textContent = LC.totalStars(); }; upd(); setInterval(upd, 800); })();
 </script>
 </body>
 </html>

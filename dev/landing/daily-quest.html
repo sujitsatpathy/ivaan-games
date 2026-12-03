@@ -17,57 +17,56 @@
     <link rel="icon" type="image/png" href="../icons/icon-192.png">
     <script src="../pwa.js"></script>
     <title>🗺️ Daily Quest</title>
+    <link rel="stylesheet" href="shared/theme.css">
+    <script src="shared/theme.js"></script>
     <link rel="stylesheet" href="shared/learning-core.css">
     <style>
-        body { background: linear-gradient(160deg, #4facfe 0%, #00c9a7 100%); }
         .hero { text-align: center; }
         .avatar { font-size: 96px; line-height: 1; }
         .avatar-name { font-size: 22px; font-weight: bold; margin: 6px 0 14px; }
         .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-        .stat { background: #f8fafc; border-radius: 16px; padding: 10px 6px; }
+        .stat { background: var(--tile); border-radius: 16px; padding: 10px 6px; }
         .stat b { display: block; font-size: 26px; }
-        .stat span { font-size: 13px; color: #64748b; }
-        .next-unlock { font-size: 15px; color: #475569; margin-bottom: 16px; }
+        .stat span { font-size: 13px; color: var(--ink-soft); }
+        .next-unlock { font-size: 15px; color: var(--ink-soft); margin-bottom: 16px; }
         .week { display: flex; justify-content: space-between; margin-top: 16px; }
-        .day { text-align: center; font-size: 13px; color: #64748b; font-weight: bold; }
+        .day { text-align: center; font-size: 13px; color: var(--ink-soft); font-weight: bold; }
         .day i { display: block; font-style: normal; font-size: 24px; margin-top: 4px; }
-        .day.today { color: #0ea5e9; }
+        .day.today { color: var(--ink); }
         h3 { font-size: 21px; margin-bottom: 4px; }
-        .h3-sub { color: #64748b; font-size: 14px; margin-bottom: 14px; }
-        .map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; background: linear-gradient(180deg, #ecfeff, #f0fdf4); border-radius: 20px; padding: 14px; }
+        .h3-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 14px; }
+        .map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; background: var(--tile); border-radius: 20px; padding: 14px; }
         .stone {
             aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-weight: bold; font-size: 16px; background: #e2e8f0; color: #94a3b8; position: relative;
+            font-weight: bold; font-size: 16px; background: var(--surface-line); color: var(--ink-soft); position: relative;
             border: 3px solid transparent;
         }
         .stone.done { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #78350f; }
-        .stone.here { border-color: #0ea5e9; background: white; font-size: 30px; animation: bob 1.6s ease-in-out infinite; }
+        .stone.here { border-color: var(--sun); background: var(--surface); font-size: 30px; animation: bob 1.6s ease-in-out infinite; }
         .stone.prize { font-size: 24px; }
         .stone.prize:not(.done) { filter: grayscale(1); opacity: 0.6; }
         @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
         .islands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .island { display: block; text-decoration: none; color: #222; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 18px; padding: 14px; text-align: center; transition: transform 0.15s; }
+        .island { display: block; text-decoration: none; color: var(--ink); background: var(--tile); border: 2px solid var(--surface-line); border-radius: 18px; padding: 14px; text-align: center; transition: transform 0.15s; }
         .island:hover { transform: translateY(-3px); }
         .island .ico { font-size: 36px; }
         .island .nm { font-weight: bold; margin-top: 4px; }
-        .island .ds { font-size: 13px; color: #64748b; }
+        .island .ds { font-size: 13px; color: var(--ink-soft); }
         details.parent summary { cursor: pointer; font-size: 19px; font-weight: bold; list-style: none; }
         details.parent summary::-webkit-details-marker { display: none; }
         .topic { margin: 10px 0; }
         .topic-top { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; }
-        .bar { height: 12px; background: #f1f5f9; border-radius: 6px; overflow: hidden; }
+        .bar { height: 12px; background: var(--tile); border-radius: 6px; overflow: hidden; }
         .bar div { height: 100%; border-radius: 6px; }
-        .note { font-size: 14px; color: #475569; line-height: 1.5; margin-top: 12px; }
-        .flag { color: #b91c1c; font-weight: bold; font-size: 13px; }
+        .note { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin-top: 12px; }
+        .flag { color: var(--bad); font-weight: bold; font-size: 13px; }
         .history { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .history span { background: #f1f5f9; border-radius: 8px; padding: 4px 8px; font-size: 13px; }
+        .history span { background: var(--tile); border-radius: 8px; padding: 4px 8px; font-size: 13px; }
     </style>
 </head>
 <body>
+<script>IvaanTheme.insert({ title: 'Daily Quest', icon: '🗺️', color: '#0B766C', sub: '10 questions a day. Keep your streak going and grow your explorer!' });</script>
 <div class="wrap">
-    <div class="top-row"><a class="home-btn" href="../index.html">🏠 Home</a><span class="star-chip">⭐ <span id="star-total">0</span></span></div>
-    <h1 class="page-title">🗺️ Daily Quest</h1>
-    <p class="page-sub">10 questions a day. Keep your streak going and grow your explorer!</p>
 
     <div id="home">
         <div class="panel hero">
@@ -291,9 +290,6 @@ function finish(score) {
 
 document.getElementById('start').onclick = start;
 renderHome();
-</script>
-<script>
-(function () { const el = document.getElementById('star-total'); const upd = () => { el.textContent = LC.totalStars(); }; upd(); setInterval(upd, 800); })();
 </script>
 </body>
 </html>
