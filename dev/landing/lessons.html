@@ -30,13 +30,16 @@
         a { color: inherit; }
         .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
         header.top { padding: 18px 0 10px; display: flex; align-items: center; gap: 12px; }
-        header.top .back { text-decoration: none; font-size: 15px; color: var(--soft); padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,0.04); white-space: nowrap; }
+        header.top .back { text-decoration: none; font-size: 17px; font-weight: 800; color: var(--ink); padding: 10px 16px; border-radius: 14px; background: white; border: 1.5px solid var(--line); white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .stars { font-weight: 800; font-size: 16px; background: white; border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 12px; white-space: nowrap; }
+        .tell { background: #eef6ff; border: 1px solid #cfe3fb; }
+        .tell p { font-size: 18px; line-height: 1.5; }
         header.top h1 { font-size: 24px; letter-spacing: -0.01em; flex: 1; }
         .term-line { color: var(--soft); font-size: 15px; margin: 2px 0 14px; }
         .term-line b { color: var(--ink); }
         .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
         .card h2 { font-size: 18px; margin-bottom: 4px; }
-        .muted { color: var(--soft); font-size: 14px; }
+        .muted { color: var(--soft); font-size: 15px; }
         .continue { display: flex; gap: 16px; align-items: center; text-decoration: none; background: var(--accent); color: white; border: none; }
         .continue .ico { font-size: 44px; background: rgba(255,255,255,0.15); border-radius: 16px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .continue .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
@@ -49,7 +52,7 @@
         .tile { display: block; text-decoration: none; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; position: relative; min-height: 96px; }
         .tile .i { font-size: 26px; }
         .tile .n { font-weight: 700; font-size: 15px; margin-top: 4px; }
-        .tile .l { font-size: 13px; color: var(--soft); margin-top: 2px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .tile .l { font-size: 14px; color: var(--soft); margin-top: 2px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .tile.done { background: var(--done-soft); border-color: #b9dfc6; }
         .tile .tick { position: absolute; top: 10px; right: 10px; font-size: 13px; font-weight: 700; color: var(--done); }
         .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
@@ -110,6 +113,7 @@
     </div>
 </div>
 
+<script src="shared/learning-core.js"></script>
 <script src="shared/school-week.js"></script>
 <script>
 const S = window.IvaanSync;
@@ -149,7 +153,8 @@ function nowLine() {
 
 /* ── views ── */
 function header(title, backHref, backText) {
-    return `<header class="top"><a class="back" href="${backHref}">← ${backText}</a><h1>${title}</h1></header>`;
+    const label = backText === 'Home' ? '🏠 Home' : '← ' + backText;
+    return `<header class="top"><a class="back" href="${backHref}">${label}</a><h1>${title}</h1><span class="stars">⭐ ${LC.totalStars()}</span></header>`;
 }
 
 function nextLesson() {
@@ -206,6 +211,10 @@ function viewHome(termId) {
                 <div class="l">${n} of ${s.lessons.length} weeks done</div></a>`;
         }).join('')}</div></div>`;
 
+    h += `<a class="card tile" href="school-curriculum.html" style="display:flex;gap:14px;align-items:center;min-height:0">
+        <span class="i" style="font-size:34px">🧠</span><span><div class="n" style="font-size:17px">Practise quizzes</div>
+        <div class="muted">Year 2 questions for every subject — check what you learned in class.</div></span></a>`;
+
     // class book + school apps
     h += `<div class="card book"><div class="cover">📕</div><div><div class="muted">Class book this term</div>
         <h2>${esc(viewing.book.title)}</h2><div class="muted">by ${esc(viewing.book.author)} · read-alouds are in each English lesson</div></div></div>`;
@@ -252,6 +261,7 @@ function viewLesson(tid, sid, w) {
         });
         h += `<p class="muted" style="margin-top:6px">Websites open in a new window — tap <b>Done</b> to come back here.</p></div>`;
     }
+    h += `<div class="card tell"><div class="section-t">🗣️ Tell a grown-up</div><p>${esc(tellPrompt(sid, l.title))}</p></div>`;
     h += `<button class="done-btn ${d ? 'is-done' : ''}" id="done">${d ? '✓ Done! (tap to undo)' : '☐ I’ve finished this lesson'}</button>`;
     const prev = w > 1 ? `<a href="#lesson/${tid}/${sid}/${w - 1}">← Week ${w - 1}</a>` : '';
     const next = w < s.lessons.length ? `<a href="#lesson/${tid}/${sid}/${w + 1}">Week ${w + 1} →</a>` : '';
@@ -264,18 +274,31 @@ function viewLesson(tid, sid, w) {
     if (say) say.onclick = () => speak(l.task);
     document.getElementById('done').onclick = () => {
         const m = doneMap(), k = lkey(tid, sid, w);
-        if (m[k]) delete m[k]; else m[k] = SchoolWeek.key(new Date());
+        if (m[k]) { delete m[k]; LC.addStars(-3); } else { m[k] = SchoolWeek.key(new Date()); LC.addStars(3); }
         save(DONE_KEY, m);
         if (S) S.flush();             // send to the Parent Dashboard straight away
         if (m[k]) {
             // gently take him to the next thing to do
             const nx = NOW && NOW.term === tid ? nextLesson() : null;
             const btn = document.getElementById('done');
-            btn.classList.add('is-done'); btn.textContent = '✓ Well done!';
+            btn.classList.add('is-done'); btn.textContent = '✓ Well done! +3 ⭐';
             setTimeout(() => { location.hash = nx ? `lesson/${nx.t.id}/${nx.s.id}/${nx.w}` : `subject/${tid}/${sid}`; }, 900);
         } else viewLesson(tid, sid, w);
     };
     app.querySelectorAll('[data-video]').forEach(b => b.onclick = () => openVideo(l.links[Number(b.dataset.video)]));
+}
+
+/* Saying it out loud helps it stick: a short prompt to share with a grown-up. */
+function tellPrompt(sid, title) {
+    switch (sid) {
+        case 'maths': return 'Explain one of today’s questions to a grown-up, step by step.';
+        case 'phonics': return 'Read 5 words with today’s sounds to a grown-up. Can you use one in a sentence?';
+        case 'pe': return 'Show a grown-up your favourite move from today!';
+        case 'music': return 'Perform what you made, or sing a bit of today’s song to a grown-up.';
+        case 'art': case 'dt': return 'Show a grown-up what you made and explain how you did it.';
+        case 'english': return 'Tell a grown-up what happened in today’s part of the story, and what you wrote.';
+        default: return `Tell a grown-up 2 things you learned about “${title}”.`;
+    }
 }
 
 /* ── in-app YouTube player (privacy mode, no recommendations rabbit hole) ── */

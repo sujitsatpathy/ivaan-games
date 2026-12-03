@@ -70,3 +70,35 @@ body {
 .end .big-btn { margin-top: 14px; }
 .celebrate { animation: pop 0.6s ease; }
 @keyframes pop { 0% { transform: scale(0.4); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* ── timer bar (only when a grown-up turns the timer on) ── */
+.lc-timer { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin: -6px 0 14px; }
+.lc-timer-bar { height: 100%; width: 100%; background: #43e97b; transition: width 0.1s linear; }
+
+/* ── big Home button at the top of every game ── */
+.home-btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: rgba(255,255,255,0.92); color: #1f2937; font-weight: 800; font-size: 18px;
+    padding: 10px 18px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); margin-bottom: 14px;
+}
+.home-btn:active { transform: scale(0.97); }
+.top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.star-chip { background: rgba(255,255,255,0.92); border-radius: 16px; padding: 10px 14px; font-weight: 800; font-size: 17px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); margin-bottom: 14px; }
+/* larger, darker text for young readers */
+.lc-question { font-size: 24px; }
+.lc-explain { font-size: 18px; }
+.page-sub { font-size: 18px; }
+
+/* ── game setup screen ── */
+.setup-h { font-size: 24px; margin-bottom: 6px; text-align: center; }
+.setup-p { font-size: 17px; color: #475569; text-align: center; margin-bottom: 16px; line-height: 1.45; }
+.setup-label { font-size: 15px; font-weight: 800; color: #334155; margin: 18px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 2px solid #e2e8f0; background: #f8fafc; color: #334155; border-radius: 14px; padding: 10px 14px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.chip.on { border-color: #6366f1; background: #eef2ff; color: #3730a3; }
+.chip:disabled { opacity: 0.4; cursor: default; }
+.big-flag { font-size: 110px; line-height: 1.1; margin: 4px 0 8px; }
+.element-tile { display: inline-block; font-size: 40px; font-weight: 900; padding: 10px 22px; border-radius: 16px; background: #f5f3ff; color: #5b21b6; margin-bottom: 8px; }
+/* practice games sit on bright backgrounds: use dark text for the heading */
+.game-page .page-title { color: #111827; text-shadow: none; }
+.game-page .page-sub { color: #1f2937; font-weight: 600; }
