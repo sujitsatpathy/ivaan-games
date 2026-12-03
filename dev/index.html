@@ -306,6 +306,15 @@
         .tile.journey .tile-eyebrow { color: #0f766e; }
         .tile.journey .tile-subtitle { color: #6e6e73; }
 
+        .tile.lessons {
+            background: linear-gradient(180deg, #fbf8f1 0%, #f3efe4 100%);
+            color: #1d1d1f;
+        }
+        .tile.lessons .tile-eyebrow { color: #2f6f62; }
+        .tile.lessons .tile-subtitle { color: #6e6e73; }
+        .card.lessons .card-icon { background: #e5f0ec; }
+        .card.lessons .card-badge { color: #2f6f62; background: #e5f0ec; }
+
         /* ───── Card Grid ───── */
         .card-grid {
             display: grid;
@@ -531,6 +540,23 @@
         </div>
     </section>
 
+    <!-- ─── My School Lessons ─── -->
+    <section class="tile lessons" id="lessons">
+        <div class="tile-inner">
+            <p class="tile-eyebrow reveal">Study time</p>
+            <h2 class="reveal reveal-delay-1">My School Lessons.</h2>
+            <p class="tile-subtitle reveal reveal-delay-2">This week's lessons from school, subject by subject. Tick each one off when it's done.</p>
+            <div class="card-grid">
+                <a href="landing/lessons.html" class="card lessons reveal" id="card-lessons">
+                    <div class="card-icon">📚</div>
+                    <div class="card-title">This week's lessons</div>
+                    <div class="card-desc">Continue where you left off</div>
+                    <div class="card-badge" id="badge-lessons"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- ─── 11+ Journey ─── -->
     <section class="tile journey" id="journey">
         <div class="tile-inner">
@@ -744,6 +770,13 @@
             { id: 'best-words',          key: 'ivaan_best_words' },
             { id: 'best-ninja',          key: 'ivaan_best_ninja' },
         ];
+
+        /* ── School lessons badge ── */
+        try {
+            const done = JSON.parse(localStorage.getItem('ivaan_lessons') || '{}');
+            const n = Object.keys(done).length;
+            if (n) { const el = document.getElementById('badge-lessons'); el.textContent = `✓ ${n} lesson${n === 1 ? '' : 's'} done`; el.classList.add('visible'); }
+        } catch (e) { /* ignore */ }
 
         /* ── Daily Quest streak badge ── */
         try {

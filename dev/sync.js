@@ -287,7 +287,30 @@
         });
     }
 
+    /* ── family settings (school term & week), shared between devices ── */
+    const SETTINGS_KEY = 'ivaan_family_settings';
+    const cachedSettings = () => load(SETTINGS_KEY, {});
+    async function getSettings() {
+        const res = await api('family_settings?select=data,updated_at');
+        const rows = await res.json();
+        const data = (rows[0] && rows[0].data) || {};
+        save(SETTINGS_KEY, data);
+        return data;
+    }
+    async function saveSettings(patch) {
+        const s = getSession();
+        const data = Object.assign({}, cachedSettings(), patch);
+        await api('family_settings?on_conflict=user_id', {
+            method: 'POST',
+            headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+            body: JSON.stringify({ user_id: s.user.id, data, updated_at: new Date().toISOString() }),
+        });
+        save(SETTINGS_KEY, data);
+        return data;
+    }
+
     window.IvaanSync = {
+        getSettings, saveSettings, cachedSettings,
         SUPABASE_URL, GAME_NAMES,
         signIn, signOut, getSession, freshSession, api, selectAll,
         isRecording, setRecording, deviceName,
