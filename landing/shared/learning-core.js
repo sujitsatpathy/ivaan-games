@@ -101,6 +101,26 @@ const LC = (() => {
     }
     const getTopicStats = () => load(SKEY, {});
 
+    /* ── one star total for everything (games, quests, school lessons) ── */
+    const STAR_KEY = 'ivaan_stars';
+    function starState() {
+        let st = load(STAR_KEY, null);
+        if (!st) { st = { total: (load('ivaan_quest', {}).stars || 0), days: {} }; save(STAR_KEY, st); }
+        return st;
+    }
+    function addStars(n) {
+        const st = starState();
+        st.total = Math.max(0, st.total + n);
+        const k = todayKey();
+        st.days[k] = Math.max(0, (st.days[k] || 0) + n);
+        const ks = Object.keys(st.days).sort();
+        while (ks.length > 60) delete st.days[ks.shift()];
+        save(STAR_KEY, st);
+        return st.total;
+    }
+    const totalStars = () => starState().total;
+    const starsToday = () => starState().days[todayKey()] || 0;
+
     /* ═════════════ QUESTION GENERATORS ═════════════
        Each returns { topic, cat, q, visual?, options, answer, explain } */
     const gen = {};
@@ -308,6 +328,91 @@ const LC = (() => {
         };
     };
 
+    /* ---------- Levelled maths for the Addition / Subtraction / Times Tables games ----------
+       Levels follow the Year 2 → Year 3 curriculum. The game moves him up after 9+/10
+       and down after 4 or fewer, so questions stay "just hard enough". */
+    const LEVELS = {
+        add: ['Adding within 20', '2-digit + 1-digit', '2-digit + 1-digit, crossing 10', 'Adding tens · three small numbers',
+              'Two 2-digit numbers', 'Two 2-digit numbers, crossing 10'],
+        sub: ['Taking away within 20', '2-digit − 1-digit', '2-digit − 1-digit, crossing 10', 'Taking away tens',
+              'Two 2-digit numbers', 'Two 2-digit numbers, crossing 10'],
+        times: ['2, 5 and 10 times tables', '2, 5 and 10: multiply and divide', '3 and 4 times tables',
+                '6, 7, 8 and 9 times tables', 'All tables 2–12, multiply and divide'],
+    };
+    const num = (ans, q, pool, explain, topic, cat) => ({
+        topic, cat, q, answer: String(ans), explain,
+        options: makeOptions(String(ans), pool.concat([ans + 2, ans - 2, ans + 3, ans + 5, ans + 20]).filter(x => x >= 0 && x !== ans).map(String)),
+    });
+    gen.add = (level = 1) => {
+        const T = 'Maths: addition', C = '➕ ' + LEVELS.add[level - 1];
+        let a, b, ans, ex, pool;
+        switch (level) {
+            case 1: a = randInt(2, 12); b = randInt(2, 20 - a); ans = a + b;
+                ex = `Start at ${Math.max(a, b)} and count on ${Math.min(a, b)}: ${ans}.`; pool = [ans + 1, ans - 1, ans + 2, ans + 10]; break;
+            case 2: { const u = randInt(0, 7); a = randInt(1, 8) * 10 + u; b = randInt(1, 9 - u); ans = a + b;
+                ex = `Add the ones: ${u} + ${b} = ${u + b}. The tens stay the same, so ${a} + ${b} = ${ans}.`; pool = [ans + 1, ans - 1, ans + 10, ans - 10]; break; }
+            case 3: { const u = randInt(3, 9); a = randInt(1, 8) * 10 + u; b = randInt(10 - u, 9); ans = a + b; const up = 10 - u, rest = b - up;
+                ex = `Make the next ten first: ${a} + ${up} = ${a + up}, then + ${rest} = ${ans}.`; pool = [ans - 10, ans + 1, ans - 1, ans + 10]; break; }
+            case 4: if (Math.random() < 0.6) { a = randInt(11, 69); b = randInt(1, Math.floor((99 - a) / 10)) * 10; ans = a + b;
+                    ex = `Adding ${b / 10} ten${b > 10 ? 's' : ''}: only the tens digit changes. ${a} + ${b} = ${ans}.`; pool = [ans + 1, ans - 10, ans + 10, a + b / 10]; }
+                else { const x = randInt(2, 9), y = randInt(2, 9), z = 10 - x > 0 && Math.random() < 0.6 ? 10 - x : randInt(2, 9); ans = x + y + z;
+                    return num(ans, `${x} + ${y} + ${z} = ?`, [ans + 1, ans - 1, ans + 2, ans - 10],
+                        x + z === 10 ? `Look for a pair that makes 10: ${x} + ${z} = 10, then 10 + ${y} = ${ans}.` : `Add two first: ${x} + ${y} = ${x + y}, then + ${z} = ${ans}.`, T, C); }
+                break;
+            case 5: { const at = randInt(1, 7), bt = randInt(1, 8 - at), au = randInt(0, 8), bu = randInt(0, 9 - au);
+                a = at * 10 + au; b = bt * 10 + bu; ans = a + b;
+                ex = `Tens: ${at * 10} + ${bt * 10} = ${(at + bt) * 10}. Ones: ${au} + ${bu} = ${au + bu}. Together: ${ans}.`; pool = [ans + 1, ans - 1, ans + 10, ans - 10]; break; }
+            default: if (Math.random() < 0.25) return gen.missingNumber();
+                { const at = randInt(1, 7), bt = randInt(1, 8 - at), au = randInt(2, 9), bu = randInt(10 - au, 9);
+                a = at * 10 + au; b = bt * 10 + bu; ans = a + b;
+                ex = `Tens: ${at * 10} + ${bt * 10} = ${(at + bt) * 10}. Ones: ${au} + ${bu} = ${au + bu}. Then ${(at + bt) * 10} + ${au + bu} = ${ans}.`; pool = [ans - 10, ans + 10, ans + 1, ans - 1]; }
+        }
+        return num(ans, `${a} + ${b} = ?`, pool, ex, T, C);
+    };
+    gen.sub = (level = 1) => {
+        const T = 'Maths: subtraction', C = '➖ ' + LEVELS.sub[level - 1];
+        let a, b, ans, ex, pool;
+        switch (level) {
+            case 1: a = randInt(6, 20); b = randInt(1, a - 1); ans = a - b;
+                ex = `Start at ${a} and count back ${b}: ${ans}. Check: ${ans} + ${b} = ${a} ✔`; pool = [ans + 1, ans - 1, a + b, ans + 2]; break;
+            case 2: { const u = randInt(2, 9); a = randInt(1, 9) * 10 + u; b = randInt(1, u); ans = a - b;
+                ex = `Take away from the ones: ${u} − ${b} = ${u - b}. The tens stay the same, so ${ans}.`; pool = [ans + 1, ans - 1, ans - 10, ans + 10]; break; }
+            case 3: { const u = randInt(0, 7); a = randInt(2, 9) * 10 + u; b = randInt(u + 1, 9); ans = a - b; const down = u, rest = b - u;
+                ex = down ? `Jump back to the ten first: ${a} − ${down} = ${a - down}, then − ${rest} = ${ans}.` : `${a} − ${b}: from ${a}, count back ${b} → ${ans}.`;
+                pool = [ans + 10, ans + 1, ans - 1, Math.floor(a / 10) * 10 + Math.abs(u - b)]; break; }
+            case 4: a = randInt(31, 99); b = randInt(1, Math.floor(a / 10) - 1) * 10; ans = a - b;
+                ex = `Taking away ${b / 10} ten${b > 10 ? 's' : ''}: only the tens digit changes. ${a} − ${b} = ${ans}.`; pool = [ans + 1, ans - 1, ans + 10, a - b / 10]; break;
+            case 5: { const at = randInt(3, 9), bt = randInt(1, at - 1), au = randInt(1, 9), bu = randInt(0, au);
+                a = at * 10 + au; b = bt * 10 + bu; ans = a - b;
+                ex = `Tens: ${at * 10} − ${bt * 10} = ${(at - bt) * 10}. Ones: ${au} − ${bu} = ${au - bu}. Together: ${ans}.`; pool = [ans + 1, ans - 1, ans + 10, ans - 10]; break; }
+            default: if (Math.random() < 0.25) return num(...(() => { const x = randInt(20, 60), y = randInt(11, 39) + x; return [y - x, `What is the difference between ${y} and ${x}?`, [y - x + 1, y - x - 1, y - x + 10, y + x], `Difference means take away the smaller from the bigger: ${y} − ${x} = ${y - x}. Or count on from ${x} to ${y}.`]; })(), T, C);
+                { const at = randInt(3, 9), bt = randInt(1, at - 1), au = randInt(0, 7), bu = randInt(au + 1, 9);
+                a = at * 10 + au; b = bt * 10 + bu; ans = a - b;
+                ex = `Take away the tens: ${a} − ${bt * 10} = ${a - bt * 10}. Then take away ${bu}: ${a - bt * 10} − ${bu} = ${ans}.`;
+                pool = [ans + 10, ans - 10, ans + 1, (at - bt) * 10 + (bu - au)]; }
+        }
+        return num(ans, `${a} − ${b} = ?`, pool, ex, T, C);
+    };
+    gen.times = (level = 1, table = null) => {
+        const T = 'Maths: times tables';
+        const sets = [[2, 5, 10], [2, 5, 10], [3, 4], [6, 7, 8, 9], [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]];
+        const t = table || pick(sets[Math.min(level, 5) - 1]);
+        const n = randInt(1, 12);
+        const divide = table ? Math.random() < 0.4 : (level >= 2 && Math.random() < 0.45);
+        const C = '✖️ ' + (table ? `The ${t} times table` : LEVELS.times[level - 1]);
+        const countUp = k => Array.from({ length: k }, (_, i) => t * (i + 1)).join(', ');
+        if (!divide) {
+            const ans = t * n;
+            const tip = t === 10 ? `Times 10: the digits move one place left. ${n} × 10 = ${ans}.`
+                : n <= 6 ? `Count in ${t}s, ${n} times: ${countUp(n)}.` : `${n} × ${t} = ${ans}. Tip: 5 × ${t} = ${5 * t}, then count on ${n - 5} more ${t}s.`;
+            const q = Math.random() < 0.5 ? `${n} × ${t} = ?` : `${t} × ${n} = ?`;
+            return num(ans, q, [t * (n + 1), t * (n - 1), ans + 1, t + n, ans - 1], tip, T, C);
+        }
+        const total = t * n;
+        return num(n, `${total} ÷ ${t} = ?`, [n + 1, n - 1, n + 2, total - t],
+            `How many ${t}s make ${total}? ${n}, because ${n} × ${t} = ${total}.`, T, C);
+    };
+
     /* ---------- Clocks ---------- */
     function timeLabel(h, m) {
         const next = h % 12 + 1;
@@ -410,6 +515,7 @@ const LC = (() => {
         root.innerHTML = `
             <div class="lc-top"><span class="lc-score">⭐ <b>0</b></span><span class="lc-count">Q <b>1</b> / ${questions.length}</span></div>
             <div class="lc-progress"><div class="lc-fill"></div></div>
+            ${opts.timer ? '<div class="lc-timer"><div class="lc-timer-bar"></div></div>' : ''}
             <div class="lc-badge"></div>
             <div class="lc-visual"></div>
             <div class="lc-qrow"><div class="lc-question"></div><button class="lc-speak" title="Read it to me" aria-label="Read the question aloud">🔊</button></div>
@@ -420,7 +526,19 @@ const LC = (() => {
             <button class="lc-next">Next ➜</button>`;
         const $ = s => root.querySelector(s);
 
-        let shownAt = Date.now();
+        let shownAt = Date.now(), tick = null;
+        function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+        function startTimer() {
+            if (!opts.timer) return;
+            stopTimer();
+            const bar = $('.lc-timer-bar'), end = Date.now() + opts.timer * 1000;
+            tick = setInterval(() => {
+                const left = Math.max(0, end - Date.now()), pct = left / (opts.timer * 1000) * 100;
+                bar.style.width = pct + '%';
+                bar.style.background = pct > 50 ? '#43e97b' : pct > 25 ? '#fda085' : '#dc3545';
+                if (!left) { stopTimer(); answer(null, null); }
+            }, 100);
+        }
         function show() {
             locked = false;
             shownAt = Date.now();
@@ -446,10 +564,12 @@ const LC = (() => {
                 b.onclick = () => answer(b, opt);
                 box.appendChild(b);
             });
+            startTimer();
         }
         function answer(btn, opt) {
             if (locked) return;
             locked = true;
+            stopTimer();
             const q = questions[idx];
             const ok = opt === q.answer;
             root.querySelectorAll('.lc-opt').forEach(b => {
@@ -461,20 +581,21 @@ const LC = (() => {
             if (window.IvaanSync) {
                 window.IvaanSync.logAnswer({
                     game: opts.game, topic: q.topic, category: q.cat, question: q.q,
-                    chosen: opt, correct_answer: q.answer, is_correct: ok,
+                    chosen: opt == null ? '(ran out of time)' : opt, correct_answer: q.answer, is_correct: ok,
                     seconds: (Date.now() - shownAt) / 1000, rematch: !!q.fromMistakes,
                 });
             }
             if (ok) {
                 score++;
                 $('.lc-score b').textContent = score;
+                if (!opts.noStars) addStars(1);
                 $('.lc-feedback').textContent = q.fromMistakes ? '🔁 You beat it this time! 💪' : pick(PRAISE);
                 $('.lc-feedback').classList.add('good');
                 removeMistake(q);
                 setTimeout(advance, 1200);
             } else {
-                btn.classList.add('wrong');
-                $('.lc-feedback').textContent = `Not quite — the answer is ${q.answer}`;
+                if (btn) btn.classList.add('wrong');
+                $('.lc-feedback').textContent = btn ? `Not quite — the answer is ${q.answer}` : `⏰ Time's up — the answer is ${q.answer}`;
                 $('.lc-feedback').classList.add('bad');
                 $('.lc-explain').textContent = '💡 ' + q.explain;
                 $('.lc-explain').style.display = 'block';
@@ -483,6 +604,7 @@ const LC = (() => {
             }
         }
         function advance() {
+            stopTimer();
             idx++;
             if (idx >= questions.length) {
                 $('.lc-fill').style.width = '100%';
@@ -514,6 +636,7 @@ const LC = (() => {
         ALPHA, POS, randInt, pick, shuffle, makeOptions, esc,
         todayKey, daysAgoKey, dateKey, dayNumber, load, save, speak,
         addMistake, removeMistake, getMistakes, recordTopic, getTopicStats,
-        gen, timeLabel, clockSVG, runQuiz, starsFor, bumpBest,
+        gen, LEVELS, timeLabel, clockSVG, runQuiz, starsFor, bumpBest,
+        addStars, totalStars, starsToday,
     };
 })();
