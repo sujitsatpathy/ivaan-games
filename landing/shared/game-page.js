@@ -23,19 +23,21 @@
     const stripEmoji = s => (s || '').replace(/\p{Extended_Pictographic}|️/gu, '').trim();
 
     document.title = `${G.icon} ${G.title}`;
-    document.body.style.background = G.bg;
-    document.body.classList.add('game-page');
+    /* same colours as the game blocks on the home page */
+    const COLOURS = {
+        'addition': '#1D5FD1', 'subtraction': '#B4235F', 'multiplication': '#C2401A', 'country-capitals': '#0B766C',
+        'flags': '#C2401A', 'periodic-table': '#B4235F', 'verbal-reasoning': '#7135D8', 'non-verbal-reasoning': '#1D5FD1',
+        'school-curriculum': '#13804A',
+    };
     document.body.innerHTML = `
         <div class="wrap">
-            <div class="top-row"><a class="home-btn" href="../index.html">🏠 Home</a><span class="star-chip">⭐ <span id="stars">0</span></span></div>
-            <h1 class="page-title">${G.icon} ${esc(G.title)}</h1>
-            <p class="page-sub">${esc(G.intro || '')}</p>
             <div class="panel" id="setup"></div>
             <div class="panel hidden" id="quiz"></div>
             <div class="panel end hidden" id="end"></div>
         </div>`;
+    IvaanTheme.insert({ title: G.title, icon: G.icon, color: G.color || COLOURS[G.id], sub: G.intro });
     const $ = id => document.getElementById(id);
-    const showStars = () => { $('stars').textContent = LC.totalStars(); };
+    const showStars = () => { document.querySelectorAll('[data-stars]').forEach(el => { el.textContent = LC.totalStars(); }); };
     showStars();
     function show(which) {
         ['setup', 'quiz', 'end'].forEach(id => $(id).classList.toggle('hidden', id !== which));

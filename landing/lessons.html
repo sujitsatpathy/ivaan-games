@@ -14,12 +14,14 @@
     <link rel="icon" type="image/png" href="../icons/icon-192.png">
     <script src="../sync.js"></script>
     <script src="../pwa.js"></script>
+    <link rel="stylesheet" href="shared/theme.css">
+    <script src="shared/theme.js"></script>
     <title>📚 My School Lessons</title>
     <style>
-        :root {
-            --paper: #fbf8f1; --card: #ffffff; --ink: #2b2a28; --soft: #6b6760; --line: #e9e3d6;
-            --accent: #2f6f62; --accent-soft: #e5f0ec; --done: #2f855a; --done-soft: #e6f4ea; --now: #b7791f; --now-soft: #fdf3e1;
-        }
+        /* notebook colours, built on the shared theme (light and dark) */
+        :root, [data-theme="light"] { --accent: #2f6f62; --accent-soft: #e5f0ec; }
+        [data-theme="dark"] { --accent: #6FD6BE; --accent-soft: #1D3E46; }
+        :root { --paper: var(--page); --card: var(--surface); --soft: var(--ink-soft); --line: var(--surface-line); --now: var(--sun-deep); --now-soft: var(--tip); }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: var(--ink);
@@ -30,17 +32,17 @@
         a { color: inherit; }
         .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
         header.top { padding: 18px 0 10px; display: flex; align-items: center; gap: 12px; }
-        header.top .back { text-decoration: none; font-size: 17px; font-weight: 800; color: var(--ink); padding: 10px 16px; border-radius: 14px; background: white; border: 1.5px solid var(--line); white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        header.top .back { text-decoration: none; font-size: 17px; font-weight: 800; color: var(--ink); padding: 10px 16px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line); white-space: nowrap; box-shadow: var(--shadow); font-family: 'Baloo 2', sans-serif; }
         .stars { font-weight: 800; font-size: 16px; background: white; border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 12px; white-space: nowrap; }
-        .tell { background: #eef6ff; border: 1px solid #cfe3fb; }
+        .tell { background: var(--tile); border: 1px solid var(--line); }
         .tell p { font-size: 18px; line-height: 1.5; }
-        header.top h1 { font-size: 24px; letter-spacing: -0.01em; flex: 1; }
+        header.top h1 { font-size: 30px; flex: 1; }
         .term-line { color: var(--soft); font-size: 15px; margin: 2px 0 14px; }
         .term-line b { color: var(--ink); }
         .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
         .card h2 { font-size: 18px; margin-bottom: 4px; }
         .muted { color: var(--soft); font-size: 15px; }
-        .continue { display: flex; gap: 16px; align-items: center; text-decoration: none; background: var(--accent); color: white; border: none; }
+        .continue { display: flex; gap: 16px; align-items: center; text-decoration: none; background: #2f6f62; color: white; border: none; box-shadow: 0 6px 0 #1d4a40; }
         .continue .ico { font-size: 44px; background: rgba(255,255,255,0.15); border-radius: 16px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .continue .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
         .continue .t { font-size: 20px; font-weight: 700; margin: 2px 0; line-height: 1.3; }
@@ -53,15 +55,15 @@
         .tile .i { font-size: 26px; }
         .tile .n { font-weight: 700; font-size: 15px; margin-top: 4px; }
         .tile .l { font-size: 14px; color: var(--soft); margin-top: 2px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .tile.done { background: var(--done-soft); border-color: #b9dfc6; }
+        .tile.done { background: var(--done-soft); border-color: var(--done); }
         .tile .tick { position: absolute; top: 10px; right: 10px; font-size: 13px; font-weight: 700; color: var(--done); }
         .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
         .tabs button { border: 1.5px solid var(--line); background: var(--card); color: var(--soft); border-radius: 20px; padding: 7px 14px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
-        .tabs button.on { background: var(--accent); border-color: var(--accent); color: white; }
+        .tabs button.on { background: var(--sun); border-color: var(--sun-deep); color: var(--sun-ink); }
         .weeks { list-style: none; }
         .weeks a { display: flex; align-items: center; gap: 12px; padding: 13px 4px; border-top: 1px solid var(--line); text-decoration: none; }
         .weeks li:first-child a { border-top: none; }
-        .wk { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; background: #f1ede4; color: var(--soft); flex-shrink: 0; }
+        .wk { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; background: var(--tile); color: var(--soft); flex-shrink: 0; }
         .wk.done { background: var(--done); color: white; }
         .wk.now { background: var(--now); color: white; box-shadow: 0 0 0 4px var(--now-soft); }
         .weeks .t { font-weight: 600; font-size: 16px; line-height: 1.3; }
@@ -75,21 +77,21 @@
         .points { list-style: none; }
         .points li { padding: 6px 0 6px 28px; position: relative; font-size: 17px; line-height: 1.45; }
         .points li::before { content: '✏️'; position: absolute; left: 0; top: 6px; font-size: 15px; }
-        .task { font-size: 18px; line-height: 1.55; background: #fffbea; border-left: 5px solid #f2c94c; padding: 12px 14px; border-radius: 0 12px 12px 0; }
+        .task { font-size: 19px; line-height: 1.55; background: var(--tip); color: var(--tip-ink); border-left: 5px solid var(--tip-line); padding: 12px 14px; border-radius: 0 12px 12px 0; }
         .say { border: none; background: var(--accent-soft); color: var(--accent); border-radius: 20px; padding: 4px 10px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
         .res { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; text-decoration: none; padding: 13px 14px; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--ink); line-height: 1.35; }
         .res:hover { border-color: var(--accent); }
         .res .arrow { margin-left: auto; color: var(--soft); font-size: 14px; white-space: nowrap; }
-        .done-btn { display: block; width: 100%; padding: 16px; border-radius: 16px; border: 2px solid var(--done); background: white; color: var(--done); font-size: 18px; font-weight: 800; cursor: pointer; font-family: inherit; margin-top: 6px; }
+        .done-btn { display: block; width: 100%; padding: 16px; border-radius: 16px; border: 2px solid var(--done); background: var(--surface); color: var(--done); font-size: 20px; font-weight: 800; cursor: pointer; font-family: 'Baloo 2', sans-serif; margin-top: 6px; box-shadow: 0 5px 0 var(--done); }
         .done-btn.is-done { background: var(--done); color: white; }
         .row-btns { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
         .row-btns a, .row-btns button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; padding: 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; color: var(--ink); }
-        .row-btns .quiz { background: var(--accent-soft); border-color: #bfdcd3; color: var(--accent); }
+        .row-btns .quiz { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
         .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .apps a { text-decoration: none; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; }
         .book { display: flex; gap: 14px; align-items: center; }
         .book .cover { width: 56px; height: 76px; border-radius: 6px; background: linear-gradient(135deg, #2f6f62, #1e3a8a); color: white; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; box-shadow: 2px 3px 0 rgba(0,0,0,0.12); }
-        .banner { background: var(--now-soft); border: 1px solid #f1d9a8; color: #7a5310; border-radius: 14px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; line-height: 1.45; }
+        .banner { background: var(--tip); border: 1px solid var(--tip-line); color: var(--tip-ink); border-radius: 14px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; line-height: 1.45; }
         .note { font-size: 14px; color: var(--soft); font-style: italic; margin-top: 6px; }
         /* video player */
         .player { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
@@ -104,6 +106,7 @@
     </style>
 </head>
 <body>
+<script>IvaanTheme.insert({ title: 'My School Lessons', icon: '📚', color: '#2f6f62', sub: 'This week’s lessons from school. Tick each one off when it’s done.', overlap: false });</script>
 <div class="wrap" id="app"><div class="empty">Opening your lessons…</div></div>
 
 <div class="player" id="player" role="dialog" aria-label="Video">
@@ -153,8 +156,8 @@ function nowLine() {
 
 /* ── views ── */
 function header(title, backHref, backText) {
-    const label = backText === 'Home' ? '🏠 Home' : '← ' + backText;
-    return `<header class="top"><a class="back" href="${backHref}">${label}</a><h1>${title}</h1><span class="stars">⭐ ${LC.totalStars()}</span></header>`;
+    if (backText === 'Home') return '';   // the page header already has Home and the title
+    return `<header class="top"><a class="back" href="${backHref}">← ${backText}</a><h1>${title}</h1></header>`;
 }
 
 function nextLesson() {
