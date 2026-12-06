@@ -65,7 +65,8 @@ const LC = (() => {
         const clean = String(text)
             .replace(/\p{Extended_Pictographic}/gu, '')
             .replace(/[_□?]{1,}/g, m => m.includes('?') ? '?' : ' blank ')
-            .replace(/\n/g, '. ');
+            .replace(/\n/g, '. ')
+            .replace(/(\d) r (\d)/g, '$1 remainder $2').replace(/÷/g, ' divided by ');
         const u = new SpeechSynthesisUtterance(clean);
         if (voice) u.voice = voice;
         u.lang = 'en-GB';
@@ -338,6 +339,8 @@ const LC = (() => {
               'Two 2-digit numbers', 'Two 2-digit numbers, crossing 10'],
         times: ['2, 5 and 10 times tables', '2, 5 and 10: multiply and divide', '3 and 4 times tables',
                 '6, 7, 8 and 9 times tables', 'All tables 2–12, multiply and divide'],
+        div: ['Sharing equally (pictures)', 'Dividing by 2, 5 and 10', 'Halves, groups, ÷3 and ÷4',
+              '÷6, ÷7, ÷8, ÷9 and missing numbers', 'Division word problems', 'Remainders', 'Bigger numbers ÷ 1 digit'],
     };
     const num = (ans, q, pool, explain, topic, cat) => ({
         topic, cat, q, answer: String(ans), explain,
@@ -411,6 +414,73 @@ const LC = (() => {
         const total = t * n;
         return num(n, `${total} ÷ ${t} = ?`, [n + 1, n - 1, n + 2, total - t],
             `How many ${t}s make ${total}? ${n}, because ${n} × ${t} = ${total}.`, T, C);
+    };
+
+    /* Division: sharing → facts → missing numbers → word problems → remainders → 2-digit ÷ 1-digit */
+    const SHARE = [['🍓', 'strawberries'], ['🍪', 'biscuits'], ['⚽', 'balls'], ['🍎', 'apples'], ['⭐', 'stickers'], ['🧁', 'cupcakes'], ['🍬', 'sweets']];
+    const STORIES = [
+        (t, d, n) => [`${t} children get into teams of ${d}. How many teams are there?`, `${t} ÷ ${d} = ${n} teams.`],
+        (t, d, n) => [`${t} pencils are put into boxes of ${d}. How many boxes are filled?`, `${t} ÷ ${d} = ${n} boxes.`],
+        (t, d, n) => [`${t} sweets are shared equally between ${d} friends. How many does each friend get?`, `${t} ÷ ${d} = ${n} each.`],
+        (t, d, n) => [`A baker puts ${t} cakes onto ${d} plates, the same number on each. How many on each plate?`, `${t} ÷ ${d} = ${n} on each plate.`],
+        (t, d, n) => d === 4 ? [`Some cars have ${t} wheels altogether. Each car has 4 wheels. How many cars?`, `${t} ÷ 4 = ${n} cars.`] : null,
+        (t, d, n) => d === 8 ? [`Some spiders have ${t} legs altogether. A spider has 8 legs. How many spiders?`, `${t} ÷ 8 = ${n} spiders.`] : null,
+        (t, d, n) => d === 7 ? [`How many weeks are there in ${t} days?`, `There are 7 days in a week, so ${t} ÷ 7 = ${n} weeks.`] : null,
+        (t, d, n) => d === 6 ? [`Eggs come in boxes of 6. How many boxes do you need for ${t} eggs?`, `${t} ÷ 6 = ${n} boxes.`] : null,
+    ];
+    gen.div = (level = 1) => {
+        const T = 'Maths: division', C = '➗ ' + LEVELS.div[level - 1];
+        const fact = (d, n) => `${n} × ${d} = ${d * n}`;
+        switch (level) {
+            case 1: {
+                const d = pick([2, 2, 3, 4, 5]), n = randInt(2, d === 2 ? 8 : 4), t = d * n, [e, name] = pick(SHARE);
+                const groups = Array.from({ length: d }, () => e.repeat(n)).join('  |  ');
+                return Object.assign(num(n, `Share ${t} ${name} equally between ${d} friends. How many does each friend get?`, [n + 1, n - 1, t - d, d],
+                    `Deal them out one at a time into ${d} groups: ${groups}. Each friend gets ${n}.`, T, C),
+                    { visual: `<div style="font-size:34px;line-height:1.35;max-width:440px;margin:0 auto 12px;word-break:break-all">${e.repeat(t)}</div><div style="font-size:34px;margin-bottom:8px">${'🧒'.repeat(d)}</div>` });
+            }
+            case 2: {
+                const d = pick([2, 5, 10]), n = randInt(1, 12), t = d * n;
+                const tip = d === 10 ? `Dividing by 10: the digits move one place right. ${t} ÷ 10 = ${n}.`
+                    : d === 2 ? `Dividing by 2 is halving. Half of ${t} is ${n}.` : `Count in 5s up to ${t}: that is ${n} jumps. ${fact(d, n)}.`;
+                return num(n, `${t} ÷ ${d} = ?`, [n + 1, n - 1, n + 2, t - d], tip, T, C);
+            }
+            case 3: {
+                const r = Math.random();
+                if (r < 0.3) { const n = randInt(3, 25), t = 2 * n;
+                    return num(n, `What is half of ${t}?`, [n + 1, n - 1, t - 2, n + 10], `Half means share between 2. ${t} ÷ 2 = ${n}, because ${n} + ${n} = ${t}.`, T, C); }
+                const d = pick([3, 4]), n = randInt(1, 12), t = d * n;
+                if (r < 0.6) return num(n, `How many groups of ${d} are in ${t}?`, [n + 1, n - 1, d, t - d], `Count in ${d}s up to ${t}: ${Array.from({ length: n }, (_, i) => d * (i + 1)).join(', ')}. That is ${n} groups.`, T, C);
+                return num(n, `${t} ÷ ${d} = ?`, [n + 1, n - 1, n + 2, d], `Think of the ${d} times table: ${fact(d, n)}, so ${t} ÷ ${d} = ${n}.`, T, C);
+            }
+            case 4: {
+                const d = pick([6, 7, 8, 9]), n = randInt(2, 12), t = d * n, r = Math.random();
+                if (r < 0.25) return num(t, `? ÷ ${d} = ${n}`, [t + d, t - d, d + n, t + 1], `Work backwards with multiplying: ${fact(d, n)}, so ${t} ÷ ${d} = ${n}.`, T, C);
+                if (r < 0.5) return num(d, `${t} ÷ ? = ${n}`, [d + 1, d - 1, n, d + 2], `Which number times ${n} makes ${t}? ${n} × ${d} = ${t}, so the answer is ${d}.`, T, C);
+                return num(n, `${t} ÷ ${d} = ?`, [n + 1, n - 1, n + 2, d], `Use the ${d} times table: ${fact(d, n)}, so ${t} ÷ ${d} = ${n}.`, T, C);
+            }
+            case 5: {
+                let story = null, d, n, t;
+                while (!story) { d = randInt(2, 9); n = randInt(2, 12); t = d * n; story = pick(STORIES)(t, d, n); }
+                return num(n, story[0], [n + 1, n - 1, t - d, d, t + d], `${story[1]} Check: ${fact(d, n)} ✔`, T, C);
+            }
+            case 6: {
+                const d = randInt(2, 9), n = randInt(2, 10), rem = randInt(1, d - 1), t = d * n + rem;
+                const ans = `${n} r ${rem}`;
+                const pool = [`${n} r ${rem === d - 1 ? rem - 1 : rem + 1}`, `${n + 1} r ${rem}`, `${n - 1} r ${rem}`, `${n} r ${d}`, String(n), `${n + 1}`];
+                const q = Math.random() < 0.3
+                    ? (() => { const tm = d; return { q: `${t} children sit at tables of ${tm}. How many full tables, and how many children are left over?`, ex: `${fact(d, n)}, and ${t} − ${d * n} = ${rem} left over. So ${ans}: ${n} full tables and ${rem} left over.` }; })()
+                    : { q: `${t} ÷ ${d} = ?`, ex: `The biggest number in the ${d} times table that fits in ${t} is ${d * n} (${fact(d, n)}). ${t} − ${d * n} = ${rem} left over, so ${ans}.` };
+                return { topic: T, cat: C, q: q.q, answer: ans, explain: q.ex + ' The remainder is always smaller than the number you divide by.', options: makeOptions(ans, pool.filter(x => x !== ans)) };
+            }
+            default: {
+                const d = pick([2, 3, 4, 5, 6]), ans = randInt(11, Math.floor(99 / d)), t = d * ans;
+                const big = Math.floor(t / (10 * d)) * 10 * d, rest = t - big;
+                return num(ans, `${t} ÷ ${d} = ?`, [ans + 1, ans - 1, ans + 10, ans - 10, big / d + rest],
+                    rest ? `Split ${t} into ${big} and ${rest}. ${big} ÷ ${d} = ${big / d} and ${rest} ÷ ${d} = ${rest / d}. Together: ${big / d} + ${rest / d} = ${ans}.`
+                         : `${t} ÷ ${d}: ${t / 10} ÷ ${d} = ${ans / 10}, so ${t} ÷ ${d} = ${ans}.`, T, C);
+            }
+        }
     };
 
     /* ---------- Clocks ---------- */

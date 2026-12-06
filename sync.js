@@ -31,7 +31,7 @@
 
     const GAME_NAMES = {
         'daily-quest': 'Daily Quest', 'word-of-the-day': 'Word of the Day', 'alphabet-ninja': 'Alphabet Ninja',
-        'addition': 'Addition', 'subtraction': 'Subtraction', 'multiplication': 'Multiplication',
+        'addition': 'Addition', 'subtraction': 'Subtraction', 'multiplication': 'Multiplication', 'division': 'Division',
         'country-capitals': 'Country Capitals', 'flags': 'Flag Quiz', 'periodic-table': 'Periodic Table',
         'verbal-reasoning': 'Verbal Reasoning', 'non-verbal-reasoning': 'Non-Verbal Reasoning',
         'school-curriculum': 'School Curriculum', 'talking-time': 'Talking Time',
