@@ -337,6 +337,7 @@ const AVATARS = [
 const GAMES = [
     { href: 'landing/daily-quest.html', icon: '🗺️', name: 'Daily Quest', c: 'b-teal' },
     { href: 'landing/word-of-the-day.html', icon: '📖', name: 'Word of the Day', c: 'b-green', best: 'ivaan_best_words' },
+    { href: 'landing/talking-time.html', icon: '💬', name: 'Talking Time', c: 'b-pink', best: 'ivaan_best_social', of: 5 },
     { href: 'landing/alphabet-ninja.html', icon: '🥷', name: 'Alphabet Ninja', c: 'b-violet', best: 'ivaan_best_ninja' },
     { href: 'landing/multiplication.html', icon: '✖️', name: 'Times Tables', c: 'b-coral', best: 'ivaan_best_multiplication', level: 'multiplication' },
     { href: 'landing/addition.html', icon: '➕', name: 'Addition', c: 'b-blue', best: 'ivaan_best_addition', level: 'addition' },
@@ -433,7 +434,7 @@ function render() {
     $('games').innerHTML = GAMES.map(g => {
         const best = g.best ? LC.load(g.best, null) : null;
         const lvl = g.level ? LC.load('ivaan_level_' + g.level, null) : null;
-        const badge = lvl ? `Level ${lvl.level}` : best && best.games ? `Best ${best.best}/10` : '';
+        const badge = lvl ? `Level ${lvl.level}` : best && best.games ? `Best ${best.best}/${g.of || 10}` : '';
         return `<a class="block ${g.c}" href="${g.href}"><div class="emo" aria-hidden="true">${g.icon}</div><div class="nm">${esc(g.name)}</div><div class="bd">${badge}</div></a>`;
     }).join('');
 }
