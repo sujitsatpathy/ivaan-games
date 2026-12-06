@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- iPad app (home-screen) setup -->
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0f3460">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ivaan's Learning">
+    <link rel="apple-touch-icon" href="../icons/icon-180.png">
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <script src="../pwa.js"></script>
+    <title>➗ Division</title>
+    <link rel="stylesheet" href="shared/theme.css">
+    <script src="shared/theme.js"></script>
+    <link rel="stylesheet" href="shared/learning-core.css">
+</head>
+<body>
+<script src="shared/learning-core.js"></script>
+<script>
+window.GAME = {
+    id: 'division', title: 'Division', icon: '➗', bestKey: 'ivaan_best_division',
+    bg: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
+    intro: 'Share, group and divide. Start by sharing sweets, then unlock remainders and big numbers!',
+    kind: 'levels', startLevel: 1, levels: LC.LEVELS.div, make: level => LC.gen.div(level),
+};
+</script>
+<script src="shared/game-page.js"></script>
+</body>
+</html>
