@@ -34,7 +34,7 @@
         'addition': 'Addition', 'subtraction': 'Subtraction', 'multiplication': 'Multiplication',
         'country-capitals': 'Country Capitals', 'flags': 'Flag Quiz', 'periodic-table': 'Periodic Table',
         'verbal-reasoning': 'Verbal Reasoning', 'non-verbal-reasoning': 'Non-Verbal Reasoning',
-        'school-curriculum': 'School Curriculum',
+        'school-curriculum': 'School Curriculum', 'talking-time': 'Talking Time',
     };
     const pageSlug = () => (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
 

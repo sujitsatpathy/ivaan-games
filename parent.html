@@ -197,12 +197,14 @@ const AREAS = [
     { id: 'verbal',  name: 'Verbal reasoning',         test: t => t.startsWith('Alphabet:') || t.startsWith('Verbal:') },
     { id: 'nvr',     name: 'Non-verbal reasoning',     test: t => t.startsWith('Non-verbal:') },
     { id: 'school',  name: 'School & general knowledge', test: t => t.startsWith('Knowledge:') || t.startsWith('Curriculum:') },
+    { id: 'social',  name: 'Social skills',            test: t => t.startsWith('Social:') },
 ];
 const areaOf = t => (AREAS.find(a => a.test(t || '')) || { name: 'Other' }).name;
 /* where to practise a topic */
 function practiceLink(topic) {
     const t = topic || '';
     if (t.startsWith('Words:')) return ['word-of-the-day.html', '📖 Word of the Day'];
+    if (t.startsWith('Social:')) return ['talking-time.html', '💬 Talking Time'];
     if (t.startsWith('Alphabet:')) return ['alphabet-ninja.html', '🥷 Alphabet Ninja'];
     if (t === 'Maths: addition') return ['addition.html', '➕ Addition'];
     if (t === 'Maths: subtraction') return ['subtraction.html', '➖ Subtraction'];
