@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- iPad app (home-screen) setup -->
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0f3460">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ivaan's Learning">
+    <link rel="apple-touch-icon" href="../icons/icon-180.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <script src="../pwa.js"></script>
+    <title>💬 Talking Time</title>
+    <link rel="stylesheet" href="shared/theme.css">
+    <script src="shared/theme.js"></script>
+    <link rel="stylesheet" href="shared/learning-core.css">
+    <style>
+        /* ── picture scenes ── */
+        .scene { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; background: #CFEEFF; box-shadow: inset 0 0 0 3px rgba(27,42,78,0.08); }
+        .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        [data-theme="dark"] .scene svg { filter: brightness(0.86) saturate(0.95); }
+        .bubble {
+            position: absolute; z-index: 2; max-width: 58%; padding: 10px 16px; border-radius: 22px;
+            background: #fff; color: #1B2A4E; border: 3px solid #1B2A4E;
+            font-family: 'Baloo 2', 'Nunito', sans-serif; font-weight: 800; line-height: 1.15;
+            font-size: clamp(16px, 3.6vw, 27px); box-shadow: 0 4px 0 rgba(27,42,78,0.18);
+        }
+        .bubble::after { content: ''; position: absolute; width: 18px; height: 18px; background: inherit; border: inherit; border-top: 0; border-left: 0; bottom: -11px; transform: rotate(45deg); }
+        .bubble.them { left: 3%; top: 4%; }
+        .bubble.them::after { left: 22%; transform: rotate(45deg) skew(8deg, 8deg); }
+        .bubble.me { right: 3%; top: 27%; background: #FFE27A; }
+        .bubble.me::after { right: 26%; }
+        .bubble.pop { animation: pop 0.35s cubic-bezier(.3,1.7,.5,1); }
+        .bubble .dots span { display: inline-block; animation: dot 1.2s infinite; }
+        .bubble .dots span:nth-child(2) { animation-delay: .15s; } .bubble .dots span:nth-child(3) { animation-delay: .3s; }
+        @keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+        @keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .caption {
+            position: absolute; z-index: 2; left: 3%; right: 3%; bottom: 3.5%; padding: 8px 14px; border-radius: 16px;
+            background: rgba(27, 42, 78, 0.86); color: #fff; font-size: clamp(14px, 2.7vw, 19px); text-align: center;
+        }
+        .prop { animation: bob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes bob { 50% { transform: translateY(-6px); } }
+        @media (prefers-reduced-motion: reduce) { .prop, .bubble .dots span, .bubble.pop { animation: none; } }
+
+        /* ── nose bridge tip ── */
+        .nose { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; background: var(--tip); border: 3px solid var(--tip-line); color: var(--tip-ink); border-radius: 24px; padding: 14px 18px; margin-bottom: 18px; }
+        .nose h2 { font-size: 23px; margin-bottom: 4px; color: var(--tip-ink); }
+        .nose p { font-size: 17px; line-height: 1.45; }
+        .nose svg { width: 150px; height: 150px; display: block; }
+        .nose .glow { animation: glow 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes glow { 50% { transform: scale(1.35); opacity: 0.45; } }
+        @media (max-width: 520px) { .nose { grid-template-columns: 96px 1fr; } .nose svg { width: 96px; height: 96px; } .nose p { font-size: 15px; } }
+
+        /* ── worlds ── */
+        .worlds { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+        .world { display: block; border: none; padding: 0; text-align: left; cursor: pointer; background: var(--surface); color: var(--ink); border-radius: 24px; overflow: hidden; box-shadow: 0 6px 0 var(--surface-line); font: inherit; }
+        .world .mini { aspect-ratio: 16 / 9; position: relative; }
+        .world .mini svg { width: 100%; height: 100%; display: block; }
+        [data-theme="dark"] .world .mini svg { filter: brightness(0.86); }
+        .world .mini .ic { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 46px; width: 76px; height: 76px; display: grid; place-items: center; background: rgba(255,255,255,0.92); border-radius: 50%; box-shadow: 0 4px 0 rgba(27,42,78,0.15); }
+        .world .tx { padding: 10px 14px 14px; }
+        .world .nm { font-family: 'Baloo 2', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.1; }
+        .world .bl { font-size: 14px; color: var(--ink-soft); margin: 2px 0 6px; }
+        .meter { height: 10px; background: var(--tile); border-radius: 6px; overflow: hidden; }
+        .meter i { display: block; height: 100%; background: var(--sun); border-radius: 6px; }
+        .world .ct { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+        .actions { display: grid; gap: 14px; }
+
+        /* ── learn ── */
+        .topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+        .back { border: none; background: var(--tile); color: var(--ink); border-radius: 14px; padding: 10px 14px; font: inherit; font-size: 16px; cursor: pointer; }
+        .wtitle { font-family: 'Baloo 2', sans-serif; font-size: 24px; font-weight: 800; }
+        .dotsrow { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 14px 0 4px; }
+        .dotsrow b { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-line); }
+        .dotsrow b.done { background: var(--sun); } .dotsrow b.now { outline: 3px solid var(--focus); outline-offset: 1px; }
+        .ans { margin-top: 14px; }
+        .ans .say { font-size: 15px; color: var(--ink-soft); }
+        .ans .lines { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+        .ans .line { background: #FFE27A; color: #1B2A4E; border-radius: 16px; padding: 8px 14px; font-family: 'Baloo 2', sans-serif; font-size: 22px; font-weight: 800; }
+        .ans .or { align-self: center; color: var(--ink-soft); font-size: 15px; }
+        .blank { display: inline-block; border-bottom: 3px dashed currentColor; padding: 0 4px; font-style: italic; opacity: .8; }
+        .why { background: var(--done-soft); border-left: 6px solid var(--done); border-radius: 12px; padding: 10px 14px; font-size: 17px; line-height: 1.4; }
+        .look { display: inline-block; margin-top: 10px; background: var(--tip); color: var(--tip-ink); border: 2px solid var(--tip-line); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+        .navrow { display: grid; grid-template-columns: 64px 1fr 64px; gap: 12px; margin-top: 16px; align-items: center; }
+        .navrow .back { font-size: 24px; padding: 12px 0; }
+        .navrow .back:disabled { opacity: .3; }
+        .row2 { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+        .row2 .big-btn { flex: 1; }
+
+        /* ── quiz ── */
+        .qtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .qdots { display: flex; gap: 8px; }
+        .qdots b { width: 22px; height: 22px; border-radius: 50%; background: var(--tile); border: 3px solid var(--surface-line); }
+        .qdots b.ok { background: var(--done); border-color: var(--done); } .qdots b.no { background: var(--bad); border-color: var(--bad); } .qdots b.now { border-color: var(--focus); }
+        .ask { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 10px; }
+        .ask h2 { font-size: 24px; }
+        .opts { display: grid; gap: 12px; }
+        .opt {
+            position: relative; border: 3px solid #1B2A4E; background: #fff; color: #1B2A4E; border-radius: 22px; padding: 14px 18px 14px 58px; text-align: left;
+            font-family: 'Baloo 2', 'Nunito', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.2; cursor: pointer; box-shadow: 0 5px 0 rgba(27,42,78,0.25);
+        }
+        .opt::before { content: '💬'; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 26px; }
+        .opt.right { background: #C9F2D7; border-color: #1C8A4A; } .opt.right::before { content: '✅'; }
+        .opt.wrong { background: #FFD9D9; border-color: #B42E2E; animation: shake .4s; } .opt.wrong::before { content: '❌'; }
+        .opt:disabled { cursor: default; }
+        .opt:disabled:not(.right):not(.wrong) { opacity: .55; }
+        @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+        .fb { min-height: 34px; text-align: center; font-family: 'Baloo 2', sans-serif; font-size: 24px; font-weight: 800; margin: 12px 0 6px; }
+        .fb.good { color: var(--done); } .fb.bad { color: var(--bad); }
+        .end { text-align: center; }
+        .end svg { width: 190px; height: 190px; }
+        .end h2 { font-size: 32px; margin: 4px 0; }
+        .end .stars-row { font-size: 34px; margin: 6px 0 12px; }
+        .end .nose { text-align: left; margin-top: 16px; }
+    </style>
+</head>
+<body>
+<script>IvaanTheme.insert({ title: 'Talking Time', icon: '💬', color: '#B4235F', sub: 'When someone says something, what do I say back?' });</script>
+<div class="wrap" id="app"></div>
+
+<script src="questions/social.js"></script>
+<script src="shared/learning-core.js"></script>
+<script>
+const { worlds: WORLDS, items: ITEMS } = window.SOCIAL;
+const PROG_KEY = 'ivaan_social', TRICKY_KEY = 'ivaan_social_tricky', BEST_KEY = 'ivaan_best_social';
+const app = document.getElementById('app');
+const esc = LC.esc;
+const worldOf = id => WORLDS.find(w => w.id === id);
+const prog = () => LC.load(PROG_KEY, {});
+const mastered = id => ((prog()[id] || {}).right || 0) >= 2;
+
+/* ═══════════ drawing ═══════════ */
+const INK = '#1B2A4E';
+const PEOPLE = {
+    me:        { kind: 'kid',   skin: '#C98A5E', hair: '#1E1A1A', style: 'short', top: '#2E7BF6', legs: '#27406B', me: true },
+    friend:    { kind: 'kid',   skin: '#8D5A3B', hair: '#1E1A1A', style: 'puffs', top: '#FF6FA8', legs: '#6B3FA0', name: 'Maya' },
+    buddy:     { kind: 'kid',   skin: '#F5CFA9', hair: '#D9692B', style: 'short', top: '#FFB020', legs: '#2F5D50', name: 'Leo' },
+    teacher:   { kind: 'adult', skin: '#F1C7A3', hair: '#6B3E1F', style: 'bun', top: '#22A55A', legs: '#34405E', glasses: true, lanyard: true, name: 'Miss' },
+    grandma:   { kind: 'adult', skin: '#E2AE84', hair: '#C9CBD6', style: 'bun', top: '#8E5BD8', legs: '#4B3B6E', glasses: true, name: 'Grandma' },
+    neighbour: { kind: 'adult', skin: '#B7774E', hair: '#2A2A2A', style: 'short', top: '#0EA5A0', legs: '#3A3F55', tache: true },
+    lady:      { kind: 'adult', skin: '#A86A45', hair: '#1E1A1A', style: 'long', top: '#F0643C', legs: '#5A3A6E' },
+};
+
+function person(who, x, opt = {}) {
+    const p = PEOPLE[who], kid = p.kind === 'kid', G = 288;
+    const legH = kid ? 40 : 62, bodyH = kid ? 54 : 74, bw = kid ? 50 : 56, r = kid ? 27 : 25;
+    const hip = G - legH, sh = hip - bodyH, hy = sh - r + 4;
+    const mood = opt.mood || 'happy';
+    let s = `<g>`;
+    /* hair behind the head */
+    if (p.style === 'long') s += `<rect x="${x - r - 4}" y="${hy - r + 2}" width="${2 * r + 8}" height="${r * 2 + 26}" rx="${r}" fill="${p.hair}"/>`;
+    /* legs + shoes */
+    s += `<rect x="${x - 16}" y="${hip - 4}" width="13" height="${legH}" rx="6" fill="${p.legs}"/><rect x="${x + 3}" y="${hip - 4}" width="13" height="${legH}" rx="6" fill="${p.legs}"/>`;
+    s += `<ellipse cx="${x - 11}" cy="${G - 3}" rx="12" ry="6" fill="#2B2B3A"/><ellipse cx="${x + 11}" cy="${G - 3}" rx="12" ry="6" fill="#2B2B3A"/>`;
+    /* arms */
+    const armL = [x - bw / 2 + 5, sh + 12], armR = [x + bw / 2 - 5, sh + 12];
+    const handDown = (a, dx) => [a[0] + dx, a[1] + bodyH - 14];
+    const hands = [];
+    const arm = (from, to) => { hands.push(to); return `<line x1="${from[0]}" y1="${from[1]}" x2="${to[0]}" y2="${to[1]}" stroke="${p.top}" stroke-width="13" stroke-linecap="round"/>`; };
+    if (opt.cheer) { s += arm(armL, [armL[0] - 18, sh - 26]) + arm(armR, [armR[0] + 18, sh - 26]); }
+    else if (opt.wave) { s += arm(armL, handDown(armL, -9)) + arm(armR, [armR[0] + 20, sh - 24]); }
+    else { s += arm(armL, handDown(armL, -9)) + arm(armR, handDown(armR, 9)); }
+    /* body */
+    s += `<rect x="${x - bw / 2}" y="${sh}" width="${bw}" height="${bodyH + 4}" rx="${kid ? 18 : 20}" fill="${p.top}"/>`;
+    if (p.lanyard) s += `<path d="M${x - 9} ${sh + 2} L${x} ${sh + 26} L${x + 9} ${sh + 2}" stroke="#1B2A4E" stroke-width="2.5" fill="none"/><rect x="${x - 8}" y="${sh + 24}" width="16" height="20" rx="3" fill="#fff" stroke="#1B2A4E" stroke-width="2"/>`;
+    if (p.me) s += `<rect x="${x - 17}" y="${sh + 16}" width="34" height="20" rx="8" fill="#fff"/><text x="${x}" y="${sh + 31}" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="14" text-anchor="middle" fill="${INK}">Me</text>`;
+    hands.forEach(h => { s += `<circle cx="${h[0]}" cy="${h[1]}" r="7.5" fill="${p.skin}"/>`; });
+    /* neck + head */
+    s += `<rect x="${x - 7}" y="${sh - 8}" width="14" height="12" fill="${p.skin}"/>`;
+    if (p.style === 'puffs') s += `<circle cx="${x - r + 1}" cy="${hy - r * 0.55}" r="13" fill="${p.hair}"/><circle cx="${x + r - 1}" cy="${hy - r * 0.55}" r="13" fill="${p.hair}"/>`;
+    if (p.style === 'bun') s += `<circle cx="${x}" cy="${hy - r - 4}" r="11" fill="${p.hair}"/>`;
+    s += `<circle cx="${x}" cy="${hy}" r="${r}" fill="${p.skin}"/>`;
+    s += `<circle cx="${x - r + 1}" cy="${hy + 3}" r="5" fill="${p.skin}"/><circle cx="${x + r - 1}" cy="${hy + 3}" r="5" fill="${p.skin}"/>`;
+    /* hair cap */
+    s += `<path d="M${x - r - 1} ${hy - 1} A${r + 1} ${r + 1} 0 0 1 ${x + r + 1} ${hy - 1} Q${x + r * 0.5} ${hy - r * 0.62} ${x - r * 0.15} ${hy - r * 0.5} Q${x - r * 0.7} ${hy - r * 0.45} ${x - r - 1} ${hy - 1} Z" fill="${p.hair}"/>`;
+    /* face */
+    const ey = hy + 2;
+    if (mood === 'oops') {
+        s += `<circle cx="${x - 9}" cy="${ey}" r="3.6" fill="${INK}"/><circle cx="${x + 9}" cy="${ey}" r="3.6" fill="${INK}"/><ellipse cx="${x}" cy="${hy + 14}" rx="4.5" ry="5.5" fill="${INK}"/>`;
+    } else if (mood === 'sad') {
+        s += `<circle cx="${x - 9}" cy="${ey + 1}" r="3.4" fill="${INK}"/><circle cx="${x + 9}" cy="${ey + 1}" r="3.4" fill="${INK}"/>`;
+        s += `<path d="M${x - 14} ${ey - 6} L${x - 5} ${ey - 10} M${x + 14} ${ey - 6} L${x + 5} ${ey - 10}" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+        s += `<path d="M${x - 7} ${hy + 16} Q${x} ${hy + 10} ${x + 7} ${hy + 16}" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        s += `<path d="M${x + 12} ${ey + 6} q3 6 0 9 q-3 -3 0 -9" fill="#5BC0F8"/>`;
+        s += `<rect x="${x + 18}" y="${hip + 8}" width="14" height="8" rx="3" fill="#F7C9A5" transform="rotate(-20 ${x + 25} ${hip + 12})"/>`;
+    } else {
+        s += `<circle cx="${x - 9}" cy="${ey}" r="3.4" fill="${INK}"/><circle cx="${x + 9}" cy="${ey}" r="3.4" fill="${INK}"/>`;
+        s += `<path d="M${x - 8} ${hy + 11} Q${x} ${hy + 19} ${x + 8} ${hy + 11}" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    }
+    s += `<circle cx="${x - 16}" cy="${hy + 10}" r="4.5" fill="#FF7E9A" opacity="0.45"/><circle cx="${x + 16}" cy="${hy + 10}" r="4.5" fill="#FF7E9A" opacity="0.45"/>`;
+    if (p.glasses) s += `<g stroke="${INK}" stroke-width="2" fill="none"><circle cx="${x - 9}" cy="${ey}" r="7"/><circle cx="${x + 9}" cy="${ey}" r="7"/><path d="M${x - 2} ${ey} h4"/></g>`;
+    if (p.tache) s += `<path d="M${x - 9} ${hy + 9} Q${x} ${hy + 5} ${x + 9} ${hy + 9} Q${x} ${hy + 12} ${x - 9} ${hy + 9} Z" fill="${p.hair}"/>`;
+    return s + `</g>`;
+}
+
+function sky(time) {
+    const c = time === 'evening' ? ['#FF9A76', '#FFD3A5'] : time === 'morning' ? ['#8FD3FF', '#E4F6FF'] : ['#6EC4FF', '#CDEBFF'];
+    let s = `<defs><linearGradient id="sky-${time}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>`;
+    s += `<rect width="400" height="300" fill="url(#sky-${time})"/>`;
+    if (time === 'evening') s += `<circle cx="340" cy="46" r="20" fill="#FFF5D6"/><circle cx="349" cy="40" r="17" fill="#FFB98F"/><circle cx="60" cy="30" r="2" fill="#fff"/><circle cx="250" cy="22" r="2" fill="#fff"/><circle cx="300" cy="70" r="1.6" fill="#fff"/>`;
+    else s += `<circle cx="${time === 'morning' ? 52 : 340}" cy="${time === 'morning' ? 70 : 42}" r="24" fill="#FFD84D"/><circle cx="${time === 'morning' ? 52 : 340}" cy="${time === 'morning' ? 70 : 42}" r="34" fill="#FFD84D" opacity="0.25"/>`;
+    s += `<g fill="#fff" opacity="0.9"><ellipse cx="200" cy="40" rx="34" ry="12"/><ellipse cx="220" cy="33" rx="22" ry="12"/><ellipse cx="110" cy="64" rx="26" ry="9"/></g>`;
+    return s;
+}
+function backdrop(world, time = 'afternoon') {
+    let s = '';
+    if (world === 'greet') {
+        s += sky(time);
+        s += `<rect x="150" y="128" width="120" height="122" fill="#FFE3B8"/><path d="M140 132 L210 78 L280 132 Z" fill="#E4573D"/>`;
+        s += `<rect x="196" y="190" width="30" height="60" rx="4" fill="#3E7BD9"/><circle cx="220" cy="222" r="2.5" fill="#FFD84D"/>`;
+        s += `<rect x="162" y="148" width="28" height="26" rx="3" fill="${time === 'evening' ? '#FFE27A' : '#BFE6FF'}" stroke="#fff" stroke-width="3"/><rect x="234" y="148" width="28" height="26" rx="3" fill="${time === 'evening' ? '#FFE27A' : '#BFE6FF'}" stroke="#fff" stroke-width="3"/>`;
+        s += `<rect y="238" width="400" height="62" fill="#6CCB6A"/><rect y="262" width="400" height="38" fill="#E9DCC4"/>`;
+        let f = ''; for (let i = 0; i < 400; i += 22) f += `<rect x="${i + 4}" y="222" width="10" height="34" rx="4" fill="#fff"/>`;
+        s += `<g opacity="0.95">${f}<rect y="232" width="400" height="6" fill="#fff"/></g>`;
+    } else if (world === 'manners') {
+        s += `<rect width="400" height="300" fill="#FFF1DA"/><rect y="0" width="400" height="300" fill="url(#none)"/>`;
+        s += `<rect x="150" y="34" width="100" height="92" rx="8" fill="#9ED8FF" stroke="#fff" stroke-width="6"/><path d="M200 34 V126 M150 80 H250" stroke="#fff" stroke-width="5"/>`;
+        s += `<circle cx="226" cy="58" r="10" fill="#FFD84D"/>`;
+        s += `<rect x="20" y="40" width="64" height="48" rx="6" fill="#FFB3C7" stroke="#C98A5E" stroke-width="5"/><path d="M30 80 L46 62 L58 74 L66 66 L76 80 Z" fill="#7AC86F"/>`;
+        s += `<rect x="318" y="50" width="56" height="56" rx="28" fill="#fff" stroke="#E0A100" stroke-width="4"/><path d="M346 60 V78 L358 84" stroke="${INK}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+        s += `<rect y="236" width="400" height="64" fill="#E3B77E"/><rect y="232" width="400" height="8" fill="#C98A5E"/>`;
+        for (let i = 0; i < 400; i += 64) s += `<path d="M${i} 260 H${i + 60} M${i + 30} 282 H${i + 92}" stroke="#C99A5E" stroke-width="2"/>`;
+    } else if (world === 'special') {
+        s += `<rect width="400" height="300" fill="#F1E6FF"/>`;
+        const cols = ['#FF6FA8', '#FFD84D', '#2E7BF6', '#22A55A', '#F0643C', '#8E5BD8'];
+        s += `<path d="M0 18 Q100 52 200 22 Q300 52 400 18" stroke="#8E5BD8" stroke-width="2" fill="none"/>`;
+        for (let i = 0; i < 13; i++) { const x = 8 + i * 31, y = 18 + Math.sin((x / 400) * Math.PI * 2 + 0.2) * -1 + (x < 200 ? Math.sin(x / 200 * Math.PI) * 26 : Math.sin((x - 200) / 200 * Math.PI) * 26); s += `<path d="M${x - 10} ${y} L${x + 10} ${y} L${x} ${y + 20} Z" fill="${cols[i % 6]}"/>`; }
+        s += `<g><ellipse cx="34" cy="120" rx="20" ry="25" fill="#FF6FA8"/><path d="M34 145 q-6 30 4 70" stroke="#8E5BD8" stroke-width="2" fill="none"/><ellipse cx="62" cy="96" rx="18" ry="22" fill="#FFD84D"/><path d="M62 118 q6 40 -4 90" stroke="#8E5BD8" stroke-width="2" fill="none"/></g>`;
+        s += `<g><ellipse cx="366" cy="110" rx="20" ry="25" fill="#2E7BF6"/><path d="M366 135 q6 30 -4 70" stroke="#8E5BD8" stroke-width="2" fill="none"/><ellipse cx="338" cy="90" rx="17" ry="21" fill="#22A55A"/><path d="M338 111 q-6 40 4 90" stroke="#8E5BD8" stroke-width="2" fill="none"/></g>`;
+        for (let i = 0; i < 24; i++) s += `<rect x="${(i * 53) % 390 + 5}" y="${60 + (i * 37) % 150}" width="6" height="6" rx="1" fill="${cols[i % 6]}" transform="rotate(${i * 25} ${(i * 53) % 390 + 8} ${60 + (i * 37) % 150 + 3})" opacity="0.7"/>`;
+        s += `<rect y="240" width="400" height="60" fill="#D6C1F7"/>`;
+    } else {
+        s += sky('afternoon');
+        s += `<rect x="128" y="96" width="170" height="146" fill="#E8795A"/><path d="M118 100 L213 58 L308 100 Z" fill="#7A4A3A"/>`;
+        s += `<circle cx="213" cy="86" r="11" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M213 80 V86 L218 89" stroke="${INK}" stroke-width="2" fill="none"/>`;
+        for (const wx of [142, 178, 230, 266]) s += `<rect x="${wx}" y="${wx === 178 || wx === 230 ? 116 : 116}" width="22" height="22" rx="3" fill="#BFE6FF" stroke="#fff" stroke-width="3"/>`;
+        s += `<rect x="198" y="182" width="30" height="60" rx="4" fill="#2E7BF6"/>`;
+        s += `<g stroke="#FFB020" stroke-width="5" stroke-linecap="round"><path d="M18 244 V160 M70 244 V160 M14 160 H74 M18 190 H70 M18 216 H70"/></g>`;
+        s += `<rect y="240" width="400" height="60" fill="#9DB3C8"/>`;
+        s += `<g fill="none" stroke="#fff" stroke-width="3" opacity="0.8"><rect x="300" y="250" width="22" height="18"/><rect x="322" y="250" width="22" height="18"/><rect x="311" y="268" width="22" height="18"/></g>`;
+    }
+    return s;
+}
+
+/* one scene: backdrop + speaker + me + prop, with HTML speech bubbles on top */
+function scene(v, meText) {
+    const greet = v.w === 'greet';
+    let svg = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${backdrop(v.w, v.time)}`;
+    svg += person(v.who, 108, { wave: greet && !v.act, mood: v.mood === 'sad' ? 'sad' : 'happy' });
+    svg += person('me', 292, { mood: v.mood === 'oops' ? 'oops' : 'happy' });
+    if (v.prop) svg += `<g class="prop"><circle cx="200" cy="196" r="27" fill="#fff" stroke="${INK}" stroke-width="3"/><text x="200" y="207" font-size="31" text-anchor="middle">${v.prop}</text></g>`;
+    svg += `</svg>`;
+    let html = `<div class="scene" role="img" aria-label="${esc((v.act ? v.act + '. ' : '') + (v.say ? 'They say: ' + v.say : ''))}">${svg}`;
+    if (v.say) html += `<div class="bubble them">${esc(v.say)}</div>`;
+    if (meText != null) html += `<div class="bubble me">${meText}</div>`;
+    if (v.act) html += `<div class="caption">🎬 ${esc(v.act)}</div>`;
+    return html + `</div>`;
+}
+const thinking = '<span class="dots"><span>●</span><span>●</span><span>●</span></span>';
+const withBlanks = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="blank">$1</span>');
+const speakText = t => String(t).replace(/\[([^\]]+)\]/g, '$1').replace(/ \/ /g, ', or, ');
+
+/* two voices: the other person, then me */
+function sayAloud(parts) {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const voices = speechSynthesis.getVoices();
+    const gb = voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+    parts.forEach(([text, pitch]) => {
+        const u = new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}/gu, ''));
+        if (gb) u.voice = gb;
+        u.lang = 'en-GB'; u.rate = 0.9; u.pitch = pitch;
+        speechSynthesis.speak(u);
+    });
+}
+
+const noseSVG = `<svg viewBox="0 0 150 150" aria-hidden="true">
+    <circle cx="75" cy="78" r="56" fill="#F1C7A3"/>
+    <path d="M19 72 A56 56 0 0 1 131 72 Q110 42 75 44 Q42 42 19 72 Z" fill="#6B3E1F"/>
+    <circle cx="52" cy="76" r="6" fill="${INK}"/><circle cx="98" cy="76" r="6" fill="${INK}"/>
+    <path d="M60 106 Q75 118 90 106" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="44" cy="96" r="7" fill="#FF7E9A" opacity=".45"/><circle cx="106" cy="96" r="7" fill="#FF7E9A" opacity=".45"/>
+    <circle class="glow" cx="75" cy="74" r="9" fill="#FFD84D"/><circle cx="75" cy="74" r="5" fill="#FFB020"/>
+    <path d="M75 30 V56" stroke="#E0A100" stroke-width="4" stroke-linecap="round"/><path d="M68 49 L75 58 L82 49" stroke="#E0A100" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+const noseCard = `<div class="nose">${noseSVG}<div><h2>The nose bridge trick</h2>
+    <p>When someone talks to you, look at the spot <b>between their eyes</b> for 1 second (count "one banana"). Then you can look away, smile and answer.</p></div></div>`;
+
+/* ═══════════ screens ═══════════ */
+function home() {
+    const p = prog(), tricky = LC.load(TRICKY_KEY, []);
+    let h = noseCard + `<div class="worlds">`;
+    WORLDS.forEach(w => {
+        const its = ITEMS.filter(i => i.w === w.id), done = its.filter(i => mastered(i.id)).length;
+        h += `<button class="world" data-world="${w.id}"><div class="mini"><svg viewBox="0 20 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${backdrop(w.id)}</svg><span class="ic">${w.icon}</span></div>
+            <div class="tx"><div class="nm">${esc(w.name)}</div><div class="bl">${esc(w.blurb)}</div>
+            <div class="meter"><i style="width:${done / its.length * 100}%"></i></div><div class="ct">⭐ ${done} of ${its.length} learnt</div></div></button>`;
+    });
+    h += `</div><div class="actions">
+        <button class="big-btn" id="mixed">💬 Quick 5: mixed quiz</button>
+        ${tricky.length ? `<button class="big-btn secondary" id="tricky">🔁 Practise the tricky ones (${tricky.length})</button>` : ''}
+    </div>`;
+    app.innerHTML = h;
+    app.querySelectorAll('[data-world]').forEach(b => b.onclick = () => learn(b.dataset.world, 0));
+    document.getElementById('mixed').onclick = () => quiz(pickItems(ITEMS), 'Mixed', () => ITEMS);
+    const t = document.getElementById('tricky');
+    const trickyPool = () => { const ids = LC.load(TRICKY_KEY, []); return ITEMS.filter(i => ids.includes(i.id)); };
+    if (t) t.onclick = () => quiz(pickItems(trickyPool()), 'Tricky ones', trickyPool);
+    window.scrollTo(0, 0);
+}
+
+function learn(wid, idx) {
+    const w = worldOf(wid), its = ITEMS.filter(i => i.w === wid), it = its[idx];
+    const dots = its.map((x, k) => `<b class="${mastered(x.id) ? 'done' : ''} ${k === idx ? 'now' : ''}"></b>`).join('');
+    app.innerHTML = `
+        <div class="topline"><button class="back" id="home">◀ All places</button><span class="wtitle">${w.icon} ${esc(w.name)}</span></div>
+        <div class="panel">
+            <div id="pic">${scene(it, it.act && !it.say ? thinking : '?')}</div>
+            <div id="ans"></div>
+            <div class="row2"><button class="big-btn" id="reveal">What do I say? 👆</button><button class="lc-speak" id="speak" aria-label="Read it to me">🔊</button></div>
+            <div class="dotsrow">${dots}</div>
+            <div class="navrow"><button class="back" id="prev" aria-label="Previous" ${idx === 0 ? 'disabled' : ''}>◀</button>
+                <span style="text-align:center;color:var(--ink-soft)">${idx + 1} of ${its.length}</span>
+                <button class="back" id="next" aria-label="Next">▶</button></div>
+        </div>
+        <button class="big-btn" id="quizme">🎯 Quiz me on ${esc(w.name)} (5 questions)</button>`;
+    let shown = false;
+    const reveal = () => {
+        if (shown) return;
+        shown = true;
+        document.getElementById('pic').innerHTML = scene(it, esc(it.reply[0].replace(/\[([^\]]+)\]/g, '…')));
+        document.querySelector('#pic .bubble.me').classList.add('pop');
+        const lines = it.reply.map(r => `<span class="line">${withBlanks(r)}</span>`).join('<span class="or">or</span>');
+        document.getElementById('ans').innerHTML = `<div class="ans"><div class="say">I can say:</div><div class="lines">${lines}</div>
+            <div class="why">💡 ${esc(it.why)}</div><span class="look">👀 Quick look at the nose bridge, then say it</span></div>`;
+        document.getElementById('reveal').textContent = 'Say it with me 🔊';
+        document.getElementById('reveal').onclick = read;
+    };
+    const read = () => {
+        const parts = [];
+        if (it.act) parts.push([it.act + '.', 1]);
+        if (it.say) parts.push([speakText(it.say), 1.15]);
+        if (shown) parts.push(['I say: ' + speakText(it.reply.join(' / ')), 1.35]);
+        else parts.push(['What do you say back?', 1]);
+        sayAloud(parts);
+    };
+    document.getElementById('reveal').onclick = reveal;
+    document.getElementById('speak').onclick = read;
+    document.getElementById('home').onclick = home;
+    document.getElementById('prev').onclick = () => learn(wid, idx - 1);
+    document.getElementById('next').onclick = () => idx + 1 < its.length ? learn(wid, idx + 1) : home();
+    document.getElementById('quizme').onclick = () => quiz(pickItems(its), w.name, () => its);
+    window.scrollTo(0, 0);
+}
+
+/* choose 5: the ones not learnt yet come first */
+function pickItems(pool, n = 5) {
+    const p = prog();
+    return LC.shuffle(pool.slice()).sort((a, b) => ((p[a.id] || {}).right || 0) - ((p[b.id] || {}).right || 0)).slice(0, n);
+}
+
+function quiz(items, label, again) {
+    const qs = LC.shuffle(items).map(it => {
+        const v = Object.assign({}, it, LC.pick(it.q));
+        return { it, v, options: LC.shuffle([v.reply, ...v.wrong]) };
+    });
+    let i = 0, score = 0, shownAt = 0;
+    const marks = [];
+    function show() {
+        const q = qs[i];
+        shownAt = Date.now();
+        app.innerHTML = `
+            <div class="topline"><button class="back" id="home">◀ Stop</button><span class="wtitle">🎯 ${esc(label)}</span></div>
+            <div class="panel">
+                <div class="qtop"><div class="qdots">${qs.map((x, k) => `<b class="${marks[k] === true ? 'ok' : marks[k] === false ? 'no' : k === i ? 'now' : ''}"></b>`).join('')}</div>
+                    <span class="lc-score">⭐ <b>${score}</b></span></div>
+                <div id="pic">${scene(q.v, thinking)}</div>
+                <div class="ask"><h2>What do you say back?</h2><button class="lc-speak" id="speak" aria-label="Read it to me">🔊</button></div>
+                <div class="opts">${q.options.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div>
+                <div class="fb" id="fb"></div><div id="why"></div>
+                <button class="big-btn hidden" id="next" style="margin-top:12px">Next ➜</button>
+            </div>`;
+        document.getElementById('home').onclick = home;
+        document.getElementById('speak').onclick = () => sayAloud([
+            ...(q.v.act ? [[q.v.act + '.', 1]] : []), ...(q.v.say ? [[q.v.say, 1.15]] : []),
+            ['What do you say back? ' + q.options.join(', or, '), 1]]);
+        app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b));
+        document.getElementById('next').onclick = advance;
+        window.scrollTo(0, 0);
+    }
+    function answer(btn) {
+        const q = qs[i], chosen = btn.textContent, ok = chosen === q.v.reply, w = worldOf(q.it.w);
+        app.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.textContent === q.v.reply) b.classList.add('right'); });
+        document.getElementById('pic').innerHTML = scene(q.v, esc(q.v.reply));
+        document.querySelector('#pic .bubble.me').classList.add('pop');
+        marks[i] = ok;
+        const dot = app.querySelectorAll('.qdots b')[i]; dot.className = ok ? 'ok' : 'no';
+        const p = prog(), rec = p[q.it.id] || { right: 0, tries: 0 };
+        rec.tries++; if (ok) rec.right++;
+        p[q.it.id] = rec; LC.save(PROG_KEY, p);
+        let tricky = LC.load(TRICKY_KEY, []).filter(id => id !== q.it.id);
+        if (!ok) tricky.push(q.it.id);
+        LC.save(TRICKY_KEY, tricky);
+        LC.recordTopic(w.topic, ok);
+        if (window.IvaanSync) window.IvaanSync.logAnswer({
+            game: 'talking-time', topic: w.topic, category: w.name,
+            question: [q.v.act, q.v.say ? `"${q.v.say}"` : ''].filter(Boolean).join(': '),
+            chosen, correct_answer: q.v.reply, is_correct: ok, seconds: (Date.now() - shownAt) / 1000,
+        });
+        const fb = document.getElementById('fb');
+        if (ok) {
+            score++; LC.addStars(1);
+            app.querySelector('.lc-score b').textContent = score;
+            fb.textContent = LC.pick(['🎉 Brilliant!', '🌟 Perfect words!', '😊 So polite!', '⭐ Spot on!', '💬 Great talking!']);
+            fb.className = 'fb good';
+            setTimeout(advance, 1500);
+        } else {
+            btn.classList.add('wrong');
+            fb.textContent = 'Nearly! The best words are in green.';
+            fb.className = 'fb bad';
+            document.getElementById('why').innerHTML = `<div class="why">💡 ${esc(q.v.why)}</div>`;
+            document.getElementById('next').classList.remove('hidden');
+        }
+    }
+    let moved = -1;
+    function advance() {
+        if (moved === i) return;
+        moved = i; i++;
+        if (i < qs.length) show(); else finish();
+    }
+    function finish() {
+        const { isNew } = LC.bumpBest(BEST_KEY, score);
+        const cheer = `<svg viewBox="200 80 190 215" aria-hidden="true">${person('me', 292, { cheer: true })}</svg>`;
+        app.innerHTML = `<div class="panel end">${cheer}
+            <h2>${score === qs.length ? 'Super talker!' : score >= 3 ? 'Great talking!' : 'Good practice!'}</h2>
+            <div class="stars-row">${'⭐'.repeat(score)}${'☆'.repeat(qs.length - score)}</div>
+            <p style="font-size:19px">You got <b>${score} out of ${qs.length}</b>${isNew ? ' — a new best! 🏆' : ''}</p>
+            <div class="actions" style="margin-top:16px"><button class="big-btn" id="again">🔄 Another 5</button><button class="big-btn secondary" id="home">🏠 Back to Talking Time</button></div>
+            ${noseCard}</div>`;
+        document.getElementById('again').onclick = () => { const pool = again(); pool.length ? quiz(pickItems(pool), label, again) : home(); };
+        document.getElementById('home').onclick = home;
+        window.scrollTo(0, 0);
+    }
+    show();
+}
+
+home();
+</script>
+</body>
+</html>
