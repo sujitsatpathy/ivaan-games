@@ -25,7 +25,7 @@
     document.title = `${G.icon} ${G.title}`;
     /* same colours as the game blocks on the home page */
     const COLOURS = {
-        'addition': '#1D5FD1', 'subtraction': '#B4235F', 'multiplication': '#C2401A', 'country-capitals': '#0B766C',
+        'addition': '#1D5FD1', 'subtraction': '#B4235F', 'multiplication': '#C2401A', 'division': '#0B766C', 'country-capitals': '#0B766C',
         'flags': '#C2401A', 'periodic-table': '#B4235F', 'verbal-reasoning': '#7135D8', 'non-verbal-reasoning': '#1D5FD1',
         'school-curriculum': '#13804A',
     };
